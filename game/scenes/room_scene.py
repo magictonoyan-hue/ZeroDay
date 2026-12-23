@@ -143,9 +143,10 @@ class RoomScene:
                 self.state = "idle"
 
     def draw(self, surf: pygame.Surface) -> None:
+        from app.core.achievements import list_unlocked
         xp = int(self.engine.db.get_profile().get("xp", 0))
         monitors = 3 if xp >= 1200 else (2 if xp >= 300 else 1)
-        stickers = [k.upper()[:5] for k, v in self.engine.db.get_tools_progress().items() if v.get("completed")]
+        stickers = [a.sticker for a in list_unlocked(self.engine.db)]
         draw_pixel_room(surf, self._t, self._rain, self._steam, monitors=monitors, stickers=stickers, hover_zone=self.hover)
         draw_pixel_character(surf, self.char_x, self.FLOOR_Y, state=self.state, t=self._t, facing=self.facing)
 

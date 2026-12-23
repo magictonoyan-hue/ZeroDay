@@ -1,15 +1,18 @@
 """DesktopScene (HD 1280x720): Full native ATX-OS Desktop with all 271 missions, real Editor, 4-tab Guide & live labs."""
 from __future__ import annotations
 
+import random
 import re
 from datetime import datetime
 from pathlib import Path
 import pygame
 
+from app.core.achievements import format_achievements_report, unlock_achievement
 from app.core.career_tracks import format_career_report
 from app.core.dirty_data import DirtyDataset, generate_messy_auth_log, generate_messy_csv, generate_messy_jsonl
 from app.core.exam_generator import ExamGenerator
 from app.core.live_tools import compile_and_run_c, format_tools_report
+from app.core.portfolio_export import export_github_portfolio
 from app.core.rag_engine import RagEngine
 from app.core.shell_emu import run_emu_command
 from game.gfx import (
@@ -76,6 +79,7 @@ BUILTIN_CMDS = [
     "grep", "find", "echo", "chmod", "python3", "clear", "help",
     "missions", "start", "hint", "verify", "check", "notes",
     "exam", "answer", "interview", "tools", "dirty", "career", "difficulty",
+    "attack", "block", "ask", "export", "achievements", "sound",
 ]
 
 LOCAL_PAGES = {
@@ -197,9 +201,19 @@ class DesktopScene:
         self.browser_url = "http://web.lab.local/health"
         self.browser_body = list(LOCAL_PAGES[self.browser_url])
 
-        # NetMap interactive state
+        # NetMap interactive + live Red vs Blue attack state
         self.firewall_blocking = False
         self.netmap_note = "Click FIREWALL node to toggle blocking BOT/SRC traffic."
+        self.attack_active = False
+        self.attacker_ip = ""
+        self.attack_wave = 0
+        self.attack_timer = 0.0
+        self.uptime = 100.0
+        self.pulses: list[float] = []
+
+        # Achievement toast banner state
+        self.toast_text = ""
+        self.toast_timer = 0.0
 
         # Files state
         self._file_entries: list[Path] = []
@@ -333,6 +347,46 @@ class DesktopScene:
                 return cand
         return matches[0]
 
+    def _unlock(self, ach_id: str) -> None:
+        got = unlock_achievement(self.engine.db, ach_id)
+        if got:
+            self.toast_text = f"★ ACHIEVEMENT: {got.title} — {got.desc}"
+            self.toast_timer = 4.0
+            self.engine.sfx.play("level_up")
+            self.engine.spawn_sparks(VIRTUAL_W // 2, 60, PALETTE["amber"], 24)
+
+    def _start_attack(self) -> None:
+        self.attack_active = True
+        self.firewall_blocking = False
+        self.attacker_ip = f"198.51.100.{random.randint(15, 240)}"
+        self.attack_wave = 0
+        self.attack_timer = 0.5
+        self.uptime = 100.0
+        self.pulses = [0.0]
+        self.netmap_note = f"ALERT! Active wave from {self.attacker_ip} — click FIREWALL or run: block {self.attacker_ip}"
+        self.term_lines.extend([
+            f"=== [ALERT] LIVE ATTACK FROM {self.attacker_ip} ===",
+            "Stop it: click FIREWALL in NetMap or run 'block <ip>'!",
+        ])
+        self._focus_win(self._get_win("netmap"))
+        self.engine.sfx.play("alarm")
+
+    def _stop_attack(self, by: str) -> None:
+        if not self.attack_active:
+            return
+        self.attack_active = False
+        self.firewall_blocking = True
+        self.pulses.clear()
+        dxp = self._award_xp(f"defense_{self.attacker_ip}", 250)
+        self.netmap_note = f"BLOCKED {self.attacker_ip}! Attack stopped (+{dxp} XP)"
+        self.term_lines.append(f"[PASS] Attack from {self.attacker_ip} stopped ({by})! +{dxp} XP")
+        self._unlock("defender")
+        self._check_z2m()
+
+    def _check_z2m(self) -> None:
+        if int(self.engine.db.get_profile().get("xp", 0)) >= 1000:
+            self._unlock("zero_to_master")
+
     def _award_xp(self, mission_id: str, base_xp: int) -> int:
         needs = self.engine.db.get_needs()
         mult = 1.15 if needs.get("focus", 0) >= 80 else 1.0
@@ -341,6 +395,7 @@ class DesktopScene:
         elif self.difficulty == "master":
             mult *= 1.75
         dxp = self.engine.db.record_attempt(mission_id, self.difficulty, True, 1, 1, base_xp, mult, [])
+        self._check_z2m()
         return dxp
 
     def _autocomplete_terminal(self) -> None:
@@ -378,9 +433,65 @@ class DesktopScene:
             self.term_lines.extend([
                 "Missions: missions | start <1..271|id> | hint | verify | notes",
                 "Practice: exam [1-13] | answer <v> | interview <txt> | career",
-                "Labs:     tools | dirty auth|jsonl|csv | dirty check <val>",
-                "System:   difficulty zero|bachelor|master | clear | pwd ls cd cat...",
+                "20/10:    attack | block <ip> | ask <q> | export | achievements | sound",
+                "Labs:     tools | dirty auth|jsonl|csv | dirty check <val> | difficulty",
             ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "attack":
+            self._start_attack()
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("block "):
+            ip = cmd.split(" ", 1)[1].strip()
+            if self.attack_active and ip == self.attacker_ip:
+                self._stop_attack(f"block {ip}")
+            elif self.attack_active:
+                self.term_lines.append(f"[MISS] {ip} is not the attacking source. Check logs!")
+                self.engine.sfx.play("error")
+            else:
+                self.term_lines.append(f"[OK] Rule added: DROP {ip} (no active wave).")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("ask "):
+            q = cmd.split(" ", 1)[1].strip()
+            hits = self.rag.search(q, preferred_lang=self.engine.i18n.lang, limit=2)
+            if not hits:
+                self.term_lines.append(f"[VEX] No local RAG match for '{q}'.")
+            else:
+                for h in hits:
+                    self.term_lines.append(f"[VEX · {h.source_type.upper()}] {h.title[:48]}")
+                    snippet = h.content.replace("\n", " ").strip()
+                    self.term_lines.append("  " + snippet[:62])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "export":
+            out_dir, count = export_github_portfolio(self.engine.db)
+            self.term_lines.extend([
+                f"[OK] Exported {count} Capstone/CR projects to:",
+                f"  {out_dir}",
+            ])
+            self._unlock("portfolio")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "achievements":
+            self.term_lines.extend(format_achievements_report(self.engine.db))
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "sound" or low.startswith("sound "):
+            arg = cmd.split()[1].lower() if len(cmd.split()) > 1 else "toggle"
+            if arg == "off":
+                self.engine.sfx.set_enabled(False)
+                self.term_lines.append("[OK] Sound & rain ambient: OFF")
+            elif arg == "on":
+                self.engine.sfx.set_enabled(True)
+                self.term_lines.append("[OK] Sound: ON (use 'sound rain' for ambient)")
+            elif arg == "rain":
+                on = self.engine.sfx.toggle_ambient()
+                self.term_lines.append(f"[OK] Rain ambient: {'ON' if on else 'OFF'}")
+            else:
+                self.engine.sfx.set_enabled(not self.engine.sfx.enabled)
+                self.term_lines.append(f"[OK] Sound: {'ON' if self.engine.sfx.enabled else 'OFF'}")
             self.term_lines = self.term_lines[-24:]
             return
         if low.startswith("difficulty"):
@@ -469,6 +580,8 @@ class DesktopScene:
             if ok:
                 dxp = self._award_xp(f"iv_s{self.active_exam.stage}_{self.active_exam.seed}", 60)
                 self.term_lines.append(f"[PASS] Interview ({hits}/{total}) +{dxp} XP saved!")
+                self._unlock("exam_ace")
+                self._unlock("first_blood")
                 self.engine.sfx.play("level_up")
             else:
                 self.term_lines.append(f"[INFO] Keywords matched: {hits}/{total}")
@@ -492,6 +605,7 @@ class DesktopScene:
             if ok:
                 dxp = self._award_xp(f"dirty_{self.active_dirty.name}", 150)
                 self.term_lines.append(f"[PASS] Exact match! +{dxp} XP saved.")
+                self._unlock("dirty_survivor")
                 self.engine.sfx.play("level_up")
             else:
                 self.term_lines.append("[FAIL] Incorrect. Re-check the messy dataset in ~/lab/.")
@@ -561,6 +675,10 @@ class DesktopScene:
             )
             bonus_tag = " (Focus×1.15)" if needs.get("focus", 0) >= 80 else ""
             self.verify_msg = f"PASS ({res.score}/{res.max_score}) +{dxp} XP{bonus_tag}"
+            self._unlock("first_blood")
+            if m.id.startswith("cr"):
+                self._unlock("bug_hunter")
+            self._check_z2m()
             self.engine.sfx.play("level_up")
             self.engine.spawn_sparks(1040, 440, PALETTE["green"], 26)
         else:
@@ -923,8 +1041,11 @@ class DesktopScene:
         elif w.app_id == "netmap":
             fw_rect = pygame.Rect(b.x + 214, b.y + 156, 132, 48)
             if fw_rect.collidepoint(mpos):
-                self.firewall_blocking = not self.firewall_blocking
-                self.netmap_note = "FIREWALL: BLOCKING BOT/SRC traffic!" if self.firewall_blocking else "FIREWALL: OPEN (click to block BOT/SRC)."
+                if self.attack_active:
+                    self._stop_attack("FIREWALL click")
+                else:
+                    self.firewall_blocking = not self.firewall_blocking
+                    self.netmap_note = "FIREWALL: BLOCKING BOT/SRC traffic!" if self.firewall_blocking else "FIREWALL: OPEN (click to block BOT/SRC)."
                 self.engine.sfx.play("click")
         elif w.app_id == "editor":
             if pygame.Rect(b.right - 92, b.y + 6, 80, 24).collidepoint(mpos):
@@ -952,6 +1073,32 @@ class DesktopScene:
 
     def update(self, dt: float) -> None:
         self._t += dt
+        if self.toast_timer > 0:
+            self.toast_timer = max(0.0, self.toast_timer - dt)
+        if self.attack_active:
+            self.uptime = max(0.0, self.uptime - dt * 2.2)
+            self.attack_timer -= dt
+            # Move red pulses across NetMap
+            self.pulses = [p + dt * 0.9 for p in self.pulses if p + dt * 0.9 < 1.0]
+            if self.attack_timer <= 0:
+                waves = [
+                    f"[WAVE 1] Port Scan from {self.attacker_ip} -> ports 22,80,443",
+                    f"[WAVE 2] SSH Brute Force from {self.attacker_ip} (14 fails)",
+                    f"[WAVE 3] SQLi Probe from {self.attacker_ip} on /user?name=...",
+                    f"[WAVE 4] Data Exfiltration attempt from {self.attacker_ip}!",
+                ]
+                msg = waves[min(self.attack_wave, len(waves) - 1)]
+                self.attack_wave += 1
+                self.attack_timer = 2.4
+                self.pulses.append(0.0)
+                self.term_lines.append(msg[:66])
+                self.term_lines = self.term_lines[-24:]
+                self.engine.sfx.play("alarm")
+            if self.uptime <= 0:
+                self.attack_active = False
+                self.pulses.clear()
+                self.netmap_note = "SERVICE DOWN (0% Uptime). Run 'attack' to retry!"
+                self.term_lines.append("[FAIL] Uptime hit 0%! Service compromised. Run 'attack' to retry.")
 
     def draw(self, surf: pygame.Surface) -> None:
         mpos = pygame.mouse.get_pos()
@@ -1060,6 +1207,14 @@ class DesktopScene:
                     pygame.draw.circle(surf, PALETTE["amber"], (row_r.x + 18, row_r.centery), 2)
                 surf.blit(get_font(13, bold=row_r.collidepoint(mpos)).render(lbl, True, PALETTE["text"]), (row_r.x + 38, row_r.y + 8))
 
+        if self.toast_timer > 0 and self.toast_text:
+            tr = pygame.Rect(VIRTUAL_W // 2 - 250, 14, 500, 40)
+            draw_glow_rect(surf, tr, PALETTE["amber"], radius=8, layers=3, spread=3, max_alpha=44)
+            pygame.draw.rect(surf, (24, 20, 10), tr, border_radius=8)
+            pygame.draw.rect(surf, PALETTE["amber"], tr, 1, border_radius=8)
+            tt = get_font(12, bold=True).render(self.toast_text[:66], True, PALETTE["amber"])
+            surf.blit(tt, tt.get_rect(center=tr.center))
+
     def _draw_window(self, surf: pygame.Surface, w: GameWindow, focused: bool, mpos: tuple[int, int] = (0, 0)) -> None:
         draw_glass_window_chrome(surf, w.rect, w.title, focused, w.min_rect(), w.max_rect(), w.close_rect(), mpos)
         b = w.body_rect()
@@ -1153,10 +1308,25 @@ class DesktopScene:
             (b.x + 470, b.y + 110, "web.lab.local", PALETTE["cyan"]),
             (b.x + 470, b.y + 250, "auth-db", PALETTE["green"]),
         ]
-        line_col = PALETTE["red"] if not self.firewall_blocking else PALETTE["dim"]
+        line_col = PALETTE["red"] if (self.attack_active or not self.firewall_blocking) else PALETTE["dim"]
         pygame.draw.line(surf, line_col, (nodes[0][0], nodes[0][1]), (nodes[1][0], nodes[1][1]), 2)
         pygame.draw.line(surf, PALETTE["border_hi"], (nodes[1][0], nodes[1][1]), (nodes[2][0], nodes[2][1]), 2)
         pygame.draw.line(surf, PALETTE["border_hi"], (nodes[1][0], nodes[1][1]), (nodes[3][0], nodes[3][1]), 2)
+        # Animated live red attack pulses!
+        for p in self.pulses:
+            px = int(nodes[0][0] + (nodes[1][0] - nodes[0][0]) * p)
+            py = int(nodes[0][1] + (nodes[1][1] - nodes[0][1]) * p)
+            pygame.draw.circle(surf, PALETTE["red"], (px, py), 6)
+            pygame.draw.circle(surf, (255, 220, 220), (px, py), 2)
+        # UPTIME bar
+        if self.attack_active or self.uptime < 100.0:
+            ub = pygame.Rect(b.x + 20, b.y + 18, b.w - 40, 14)
+            pygame.draw.rect(surf, (24, 16, 22), ub, border_radius=5)
+            up_col = PALETTE["green"] if self.uptime > 60 else (PALETTE["amber"] if self.uptime > 30 else PALETTE["red"])
+            fw = int(ub.w * self.uptime / 100.0)
+            if fw > 0:
+                pygame.draw.rect(surf, up_col, (ub.x, ub.y, fw, ub.h), border_radius=5)
+            surf.blit(get_font(11, bold=True).render(f"UPTIME: {self.uptime:.0f}%", True, (8, 12, 18) if self.uptime > 20 else PALETTE["text"]), (ub.x + 10, ub.y + 1))
         for nx, ny, lbl, col in nodes:
             nr = pygame.Rect(nx - 66, ny - 24, 132, 48)
             pygame.draw.rect(surf, PALETTE["panel_alt"], nr, border_radius=8)

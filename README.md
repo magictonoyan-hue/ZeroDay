@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v3.1-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v3.1" />
+    <img src="https://img.shields.io/badge/Release-v4.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v4.0" />
   </a>
   <a href="#-скачать-готовую-игру">
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
@@ -91,6 +91,11 @@
 | **🌧️ «Грязные» данные** | `messy_auth.log` (5 000 строк + non-UTF-8), `messy_events.jsonl` (битый JSON), `messy_users.csv` (BOM/дубли) | `dirty auth\|jsonl\|csv` → `dirty check <val>` |
 | **🎯 Карьерные треки** | Точный `%` готовности по ролям: **SOC Analyst**, **Python/Backend**, **AppSec**, **DevSecOps** | `career` |
 | **☕ Система `Focus` и сложность** | При `Focus >= 80%` бонус **`×1.15 XP`**, при `< 45%` — мягкое напоминание о кофе; режимы `zero/bachelor/master` | `difficulty bachelor` |
+| **⚔️ Живая атака (Red vs Blue)** | Красные импульсы на `NetMap`, живые волны атак, падающий **`UPTIME %`**, блокировка кликом по `FIREWALL` или командой | `attack` → `block <ip>` |
+| **🕵️ Мгновенный `VEX` в терминале** | Поиск по локальному `SQLite FTS5` RAG прямо из строки терминала (`< 1 ms`, без интернета) | `ask chmod` |
+| **📦 Экспорт GitHub-портфолио** | Собирает **18 Capstone/CR проектов** с `verify.py` и `README.md` в `~/ZeroDay_Portfolio/` | `export` |
+| **🏆 Достижения и живые стикеры** | 7 ачивок с тост-уведомлением и светящимися наклейками на стене в `RoomScene` | `achievements` |
+| **🎧 Процедурный эмбиент дождя** | Мягкий шум дождя и звуки тревоги/клавиатуры/успеха (чистый Python) | `sound on\|off\|rain` |
 
 ---
 

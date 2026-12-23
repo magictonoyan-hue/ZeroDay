@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import array
 import math
+import random
 import time
 import pygame
 
@@ -37,15 +38,61 @@ class SoundEngine:
                     + (math.sin(2 * math.pi * 659.25 * t) * math.exp(-(t - 0.16) * 4.0) if t > 0.16 else 0.0)
                 )),
                 "error": (0.16, lambda t: 0.16 * math.sin(2 * math.pi * 190 * t) * math.exp(-t * 12)),
+                "alarm": (0.28, lambda t: 0.12 * math.sin(2 * math.pi * (520 if t < 0.14 else 380) * t) * math.exp(-(t % 0.14) * 6)),
             }
             for name, (dur, fn) in specs.items():
                 n = int(sr * dur)
                 s = _make_sound([fn(i / sr) for i in range(n)], sr)
                 if s is not None:
                     self._sounds[name] = s
+            # Procedural soft filtered rain ambient loop (1.2s seamless-ish low-pass noise)
+            rain_n = int(sr * 1.2)
+            prev = 0.0
+            rain_samples = []
+            rng = random.Random(42)
+            for _ in range(rain_n):
+                white = rng.uniform(-1.0, 1.0)
+                prev = prev * 0.88 + white * 0.12
+                rain_samples.append(prev * 0.055)
+            self._rain_sound = _make_sound(rain_samples, sr)
+            self._rain_channel: pygame.mixer.Channel | None = None
+            self.ambient_on = False
             self.ready = bool(self._sounds)
         except Exception:
+            self._rain_sound = None
+            self._rain_channel = None
+            self.ambient_on = False
             self.ready = False
+
+    def set_enabled(self, flag: bool) -> None:
+        self.enabled = bool(flag)
+        if not self.enabled:
+            self.stop_ambient()
+
+    def start_ambient(self) -> None:
+        if not self.enabled or not self.ready or not self._rain_sound:
+            return
+        try:
+            self._rain_channel = self._rain_sound.play(loops=-1)
+            self.ambient_on = True
+        except Exception:
+            self.ambient_on = False
+
+    def stop_ambient(self) -> None:
+        try:
+            if self._rain_channel:
+                self._rain_channel.stop()
+        except Exception:
+            pass
+        self._rain_channel = None
+        self.ambient_on = False
+
+    def toggle_ambient(self) -> bool:
+        if self.ambient_on:
+            self.stop_ambient()
+        else:
+            self.start_ambient()
+        return self.ambient_on
 
     def play(self, name: str) -> None:
         if not self.enabled or not self.ready or name not in self._sounds:
