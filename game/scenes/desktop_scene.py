@@ -135,6 +135,8 @@ class DesktopScene:
         self._last_click_id = ""
         self._wallpaper = build_desktop_wallpaper(VIRTUAL_W, VIRTUAL_H)
         self.rag = RagEngine(engine.db.db_path)
+        if sum(self.rag.get_stats().values()) == 0:
+            self.rag.reindex_all(engine.loader)
         self.exam_gen = ExamGenerator()
         self.active_exam = None
         self.active_dirty: DirtyDataset | None = None
