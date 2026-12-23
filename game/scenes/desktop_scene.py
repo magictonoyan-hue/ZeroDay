@@ -9,7 +9,7 @@ import pygame
 from app.core.career_tracks import format_career_report
 from app.core.dirty_data import DirtyDataset, generate_messy_auth_log, generate_messy_csv, generate_messy_jsonl
 from app.core.exam_generator import ExamGenerator
-from app.core.live_tools import format_tools_report
+from app.core.live_tools import compile_and_run_c, format_tools_report
 from app.core.rag_engine import RagEngine
 from app.core.shell_emu import run_emu_command
 from game.gfx import (
@@ -179,12 +179,14 @@ class DesktopScene:
         self.verify_msg = ""
         self.verify_ok = False
 
-        # Editor state (real cursor + scroll + real file backing!)
+        # Editor state (real cursor + Undo + h/v scroll + Run!)
         self.editor_file: Path | None = None
         self.editor_lines: list[str] = ["# Double-click a file in Files or start a code mission", ""]
         self.ed_row = 0
         self.ed_col = 0
         self.ed_scroll = 0
+        self.ed_hscroll = 0
+        self.ed_undo: list[tuple[list[str], int, int]] = []
         self.editor_dirty = False
 
         # VEX Local RAG state
@@ -578,11 +580,61 @@ class DesktopScene:
             out.append("")
         self.vex_results = out
 
+    def _tx(self, ru: str, en: str) -> str:
+        return ru if self.engine.i18n.lang == "ru" else en
+
+    def _push_undo(self) -> None:
+        self.ed_undo.append((list(self.editor_lines), self.ed_row, self.ed_col))
+        if len(self.ed_undo) > 60:
+            self.ed_undo.pop(0)
+
+    def _pop_undo(self) -> None:
+        if not self.ed_undo:
+            return
+        lines, r, c = self.ed_undo.pop()
+        self.editor_lines = lines
+        self.ed_row = r
+        self.ed_col = c
+        self.editor_dirty = True
+        self._ensure_ed_visible()
+
+    def _run_editor_file(self) -> None:
+        if not self.editor_file:
+            return
+        if self.editor_dirty:
+            self._save_editor_file()
+        import subprocess, sys
+        tw = self._get_win("terminal")
+        if self.editor_file.suffix == ".c":
+            res = compile_and_run_c(self.editor_file)
+            out = (res.stdout + ("\n" + res.stderr if res.stderr else "")).strip()
+            self.term_lines.append(f"=== gcc [{res.mode}] {self.editor_file.name} ===")
+        elif self.editor_file.suffix == ".py":
+            try:
+                r = subprocess.run([sys.executable, "-B", str(self.editor_file)], capture_output=True, text=True, timeout=5, cwd=str(self.editor_file.parent))
+                out = (r.stdout + ("\n" + r.stderr if r.stderr else "")).strip()
+            except subprocess.TimeoutExpired:
+                out = "[TIMEOUT] Execution exceeded 5s."
+            self.term_lines.append(f"=== python3 {self.editor_file.name} ===")
+        else:
+            self.term_lines.append(f"[INFO] Saved {self.editor_file.name} (click Verify to check).")
+            self._focus_win(tw)
+            return
+        for ln in (out.splitlines()[:10] or ["(no output)"]):
+            self.term_lines.append(ln[:66])
+        self.term_lines = self.term_lines[-24:]
+        self._focus_win(tw)
+        self.engine.sfx.play("click")
+
     def _ensure_ed_visible(self) -> None:
         if self.ed_row < self.ed_scroll:
             self.ed_scroll = self.ed_row
         elif self.ed_row >= self.ed_scroll + 22:
             self.ed_scroll = self.ed_row - 21
+        if self.ed_col < self.ed_hscroll:
+            self.ed_hscroll = self.ed_col
+        elif self.ed_col >= self.ed_hscroll + 66:
+            self.ed_hscroll = self.ed_col - 65
 
     def handle_event(self, event: pygame.event.Event, mpos: tuple[int, int]) -> None:
         mx, my = mpos
@@ -628,6 +680,10 @@ class DesktopScene:
                     self.editor_lines = [""]
                 if (mods & pygame.KMOD_CTRL) and event.key == pygame.K_s:
                     self._save_editor_file()
+                elif (mods & pygame.KMOD_CTRL) and event.key == pygame.K_z:
+                    self._pop_undo()
+                elif (mods & pygame.KMOD_CTRL) and event.key == pygame.K_r:
+                    self._run_editor_file()
                 elif event.key == pygame.K_LEFT:
                     if self.ed_col > 0:
                         self.ed_col -= 1
@@ -651,11 +707,13 @@ class DesktopScene:
                 elif event.key == pygame.K_END:
                     self.ed_col = len(self.editor_lines[self.ed_row])
                 elif event.key == pygame.K_TAB:
+                    self._push_undo()
                     ln = self.editor_lines[self.ed_row]
                     self.editor_lines[self.ed_row] = ln[:self.ed_col] + "    " + ln[self.ed_col:]
                     self.ed_col += 4
                     self.editor_dirty = True
                 elif event.key == pygame.K_RETURN:
+                    self._push_undo()
                     ln = self.editor_lines[self.ed_row]
                     self.editor_lines[self.ed_row] = ln[:self.ed_col]
                     self.editor_lines.insert(self.ed_row + 1, ln[self.ed_col:])
@@ -663,6 +721,7 @@ class DesktopScene:
                     self.ed_col = 0
                     self.editor_dirty = True
                 elif event.key == pygame.K_BACKSPACE:
+                    self._push_undo()
                     if self.ed_col > 0:
                         ln = self.editor_lines[self.ed_row]
                         self.editor_lines[self.ed_row] = ln[:self.ed_col - 1] + ln[self.ed_col:]
@@ -675,6 +734,7 @@ class DesktopScene:
                         self.ed_row -= 1
                         self.editor_dirty = True
                 elif event.unicode and ord(event.unicode) >= 32:
+                    self._push_undo()
                     ln = self.editor_lines[self.ed_row]
                     self.editor_lines[self.ed_row] = ln[:self.ed_col] + event.unicode + ln[self.ed_col:]
                     self.ed_col += 1
@@ -867,8 +927,28 @@ class DesktopScene:
                 self.netmap_note = "FIREWALL: BLOCKING BOT/SRC traffic!" if self.firewall_blocking else "FIREWALL: OPEN (click to block BOT/SRC)."
                 self.engine.sfx.play("click")
         elif w.app_id == "editor":
-            if pygame.Rect(b.right - 120, b.y + 6, 106, 24).collidepoint(mpos):
+            if pygame.Rect(b.right - 92, b.y + 6, 80, 24).collidepoint(mpos):
                 self._save_editor_file()
+                return
+            if pygame.Rect(b.right - 180, b.y + 6, 80, 24).collidepoint(mpos):
+                self._run_editor_file()
+                return
+            # Click anywhere inside code area to place cursor!
+            if mpos[1] >= b.y + 44 and self.editor_lines:
+                row = self.ed_scroll + (mpos[1] - (b.y + 44)) // 22
+                row = max(0, min(len(self.editor_lines) - 1, row))
+                ft = get_font(14)
+                ln = self.editor_lines[row]
+                rel_x = max(0, mpos[0] - (b.x + 42))
+                best_col = self.ed_hscroll
+                for c in range(self.ed_hscroll, len(ln) + 1):
+                    if ft.size(ln[self.ed_hscroll:c])[0] <= rel_x + 4:
+                        best_col = c
+                    else:
+                        break
+                self.ed_row = row
+                self.ed_col = best_col
+                self._ensure_ed_visible()
 
     def update(self, dt: float) -> None:
         self._t += dt
@@ -947,6 +1027,14 @@ class DesktopScene:
         draw_game_button(surf, lb, self.engine.i18n.lang.upper(), PALETTE["cyan"], hovered=lb.collidepoint(mpos), font_size=11)
         surf.blit(f12b.render(datetime.now().strftime("%H:%M"), True, PALETTE["text"]), (VIRTUAL_W - 68, ty + 15))
 
+        # Subtle Focus break reminder pill if Focus drops below 45%
+        needs = self.engine.db.get_needs()
+        if needs.get("focus", 100) < 45:
+            fp_r = pygame.Rect(VIRTUAL_W - 560, ty + 8, 220, 28)
+            pygame.draw.rect(surf, (44, 30, 12), fp_r, border_radius=6)
+            pygame.draw.rect(surf, PALETTE["amber"], fp_r, 1, border_radius=6)
+            surf.blit(get_font(11, bold=True).render(self._tx("☕ Выпей кофе (+15% XP)", "☕ Drink coffee (+15% XP)"), True, PALETTE["amber"]), (fp_r.x + 12, fp_r.y + 7))
+
         if self.start_open:
             items = [
                 ("terminal", "Terminal"), ("missions", "Missions"), ("files", "Files"),
@@ -1023,10 +1111,12 @@ class DesktopScene:
             surf.blit(f13.render(f"{icon}  {entry.name}", True, col), (b.x + 14, b.y + 76 + i * 26))
 
     def _draw_editor(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
-        tag = f"{self.editor_file.name if self.editor_file else 'untitled'}{' *' if self.editor_dirty else ''}   Ln {self.ed_row + 1}, Col {self.ed_col + 1}   (Ctrl+S)"
+        tag = f"{self.editor_file.name if self.editor_file else 'untitled'}{' *' if self.editor_dirty else ''}  Ln {self.ed_row + 1}, Col {self.ed_col + 1}  (Ctrl+S/Z/R)"
         surf.blit(get_font(12, bold=True).render(tag, True, PALETTE["amber"] if self.editor_dirty else PALETTE["cyan"]), (b.x + 14, b.y + 10))
-        sr = pygame.Rect(b.right - 120, b.y + 6, 106, 24)
-        draw_game_button(surf, sr, "Save", PALETTE["green"], hovered=sr.collidepoint(mpos), font_size=11)
+        rr = pygame.Rect(b.right - 180, b.y + 6, 80, 24)
+        sr = pygame.Rect(b.right - 92, b.y + 6, 80, 24)
+        draw_game_button(surf, rr, self._tx("▶ Run", "▶ Run"), PALETTE["cyan"], hovered=rr.collidepoint(mpos), font_size=11)
+        draw_game_button(surf, sr, self._tx("Save", "Save"), PALETTE["green"], hovered=sr.collidepoint(mpos), font_size=11)
         pygame.draw.line(surf, PALETTE["border"], (b.x, b.y + 36), (b.right, b.y + 36))
         pygame.draw.rect(surf, PALETTE["term_bg"], (b.x, b.y + 37, b.w, b.h - 37))
         ft = get_font(14)
@@ -1040,9 +1130,10 @@ class DesktopScene:
                 pygame.draw.rect(surf, (16, 28, 42), (b.x, y - 2, b.w, 22))
             surf.blit(get_font(12).render(f"{idx + 1:03d}", True, PALETTE["cyan"] if idx == self.ed_row else PALETTE["dim"]), (b.x + 8, y + 2))
             ln = self.editor_lines[idx]
-            surf.blit(ft.render(ln, True, PALETTE["text"]), (b.x + 42, y))
+            vis_ln = ln[self.ed_hscroll:]
+            surf.blit(ft.render(vis_ln, True, PALETTE["text"]), (b.x + 42, y))
             if show_cur and idx == self.ed_row:
-                cx = b.x + 42 + ft.size(ln[:self.ed_col])[0]
+                cx = b.x + 42 + ft.size(ln[self.ed_hscroll:self.ed_col])[0]
                 pygame.draw.line(surf, PALETTE["green"], (cx, y), (cx, y + 18), 2)
 
     def _draw_browser(self, surf: pygame.Surface, b: pygame.Rect) -> None:
@@ -1088,7 +1179,12 @@ class DesktopScene:
         if not m:
             return
         # 4 full-content tabs!
-        tab_defs = (("step", "Шаг"), ("theory", "Теория"), ("example", "Пример"), ("life", "Жизнь"))
+        tab_defs = (
+            ("step", self._tx("Шаг", "Step")),
+            ("theory", self._tx("Теория", "Theory")),
+            ("example", self._tx("Пример", "Example")),
+            ("life", self._tx("Жизнь", "Life")),
+        )
         tw = (b.w - 36) // 4
         for i, (tid, lbl) in enumerate(tab_defs):
             tr = pygame.Rect(b.x + 18 + i * tw, b.y + 12, tw - 4, 28)
@@ -1125,7 +1221,7 @@ class DesktopScene:
             pygame.draw.rect(surf, (16, 24, 36), s_box, border_radius=8)
             pygame.draw.rect(surf, PALETTE["green"] if done_here else PALETTE["border_hi"], s_box, 1, border_radius=8)
             draw_corner_ticks(surf, s_box, PALETTE["green"] if done_here else PALETTE["cyan"], length=8, thickness=1)
-            surf.blit(get_font(12, bold=True).render("✓ ШАГ ВЫПОЛНЕН" if done_here else "ЧТО СДЕЛАТЬ ПРЯМО СЕЙЧАС", True, PALETTE["green"]), (s_box.x + 14, s_box.y + 12))
+            surf.blit(get_font(12, bold=True).render(self._tx("✓ ШАГ ВЫПОЛНЕН", "✓ STEP DONE") if done_here else self._tx("ЧТО СДЕЛАТЬ ПРЯМО СЕЙЧАС", "DO THIS NOW"), True, PALETTE["green"]), (s_box.x + 14, s_box.y + 12))
             sy = s_box.y + 40
             for ln in wrap_text(strip_md(steps[self.step_idx]), get_font(14), s_box.w - 28)[:3]:
                 surf.blit(get_font(14).render(ln, True, PALETTE["text"]), (s_box.x + 14, sy))
@@ -1136,7 +1232,7 @@ class DesktopScene:
             draw_game_button(surf, pr, f"▸  Paste: {cmd}" if cmd else "Выполни шаг", PALETTE["cyan"], hovered=pr.collidepoint(mpos), font_size=13)
 
             hr = pygame.Rect(b.x + 18, b.y + 372, b.w - 36, 34)
-            draw_game_button(surf, hr, "▾  Скрыть подсказку" if self.hint_open else "▸  Показать подсказку", PALETTE["amber"], hovered=hr.collidepoint(mpos), font_size=12)
+            draw_game_button(surf, hr, self._tx("▾  Скрыть подсказку", "▾  Hide hint") if self.hint_open else self._tx("▸  Показать подсказку", "▸  Show hint"), PALETTE["amber"], hovered=hr.collidepoint(mpos), font_size=12)
             if self.hint_open and m.hints:
                 ht = strip_md(m.hints[min(self.step_idx, len(m.hints) - 1)])
                 hy = hr.bottom + 10
@@ -1153,7 +1249,7 @@ class DesktopScene:
         if self.verify_msg:
             surf.blit(get_font(13, bold=True).render(self.verify_msg, True, PALETTE["green"] if self.verify_ok else PALETTE["red"]), (b.x + 18, b.bottom - 84))
         vr = pygame.Rect(b.right - 160, b.bottom - 52, 142, 36)
-        draw_game_button(surf, vr, "✓  Проверить", PALETTE["green"], hovered=vr.collidepoint(mpos), primary=True, font_size=12)
+        draw_game_button(surf, vr, self._tx("✓  Проверить", "✓  Verify"), PALETTE["green"], hovered=vr.collidepoint(mpos), primary=True, font_size=12)
 
     def _draw_missions(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
         stages = self._all_stages()

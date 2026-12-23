@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v2.0" />
+    <img src="https://img.shields.io/badge/Release-v3.1-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v3.1" />
   </a>
   <a href="#-скачать-готовую-игру">
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
@@ -76,6 +76,21 @@
     </td>
   </tr>
 </table>
+
+---
+
+## 🔥 Что нового в `v3.1` (нативный HD-клиент `ATX-OS`)
+
+| Система | Что делает | Команда в терминале `ATX-OS` |
+| :--- | :--- | :--- |
+| **🎨 Terminal Noir HD UI** | Glow-кнопки с анимацией, 7 векторных иконок, стеклянные окна без просвечивания | Автоматически при запуске |
+| **✍️ Полноценный `Editor`** | Клик-курсор, `←/→/↑/↓`, `Ctrl+Z` (Undo), `Tab`, скролл H/V, `Ctrl+S` и кнопка **`▶ Run`** (`python3` / `gcc`) | `start 254` / `start 258` |
+| **📖 4-вкладочный `Mission Guide`** | Вкладки **`Шаг` \| `Теория` \| `Пример` \| `Жизнь`** — виден весь урок рядом с кодом | Открывается с любой миссией |
+| **🎲 Анти-зазубривание (Экзамены)** | Свежий `seed` для всех 13 этапов + **мини-интервью** с проверкой и сохранением XP в SQLite | `exam 6` → `answer <val>` → `interview <txt>` |
+| **🧪 Реальный компилятор и утилиты** | Автодетект и запуск реальных `gcc` (ASan/UBSan), `tshark`, `openssl`, `sqlite3`, `git` с fallback | `tools` |
+| **🌧️ «Грязные» данные** | `messy_auth.log` (5 000 строк + non-UTF-8), `messy_events.jsonl` (битый JSON), `messy_users.csv` (BOM/дубли) | `dirty auth\|jsonl\|csv` → `dirty check <val>` |
+| **🎯 Карьерные треки** | Точный `%` готовности по ролям: **SOC Analyst**, **Python/Backend**, **AppSec**, **DevSecOps** | `career` |
+| **☕ Система `Focus` и сложность** | При `Focus >= 80%` бонус **`×1.15 XP`**, при `< 45%` — мягкое напоминание о кофе; режимы `zero/bachelor/master` | `difficulty bachelor` |
 
 ---
 
