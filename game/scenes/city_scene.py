@@ -135,6 +135,21 @@ class CityScene:
         self.near_npc: dict | None = None
         self.near_drop: dict | None = None
 
+        # Load painted street backgrounds & cars
+        self._bg_pngs: list[pygame.Surface | None] = [None, None, None]
+        self._car_pngs: dict[int, pygame.Surface] = {}
+        try:
+            for idx, bname in enumerate(("bg_neon_row.png", "bg_cyber_plaza.png", "bg_black_docks.png")):
+                bp = resource_path("assets", "city", bname)
+                if bp.exists():
+                    self._bg_pngs[idx] = pygame.transform.smoothscale(pygame.image.load(str(bp)).convert(), (VIRTUAL_W, VIRTUAL_H))
+            for dir_k, cname in ((1, "car_cyan.png"), (-1, "car_amber.png")):
+                cp_car = resource_path("assets", "city", cname)
+                if cp_car.exists():
+                    self._car_pngs[dir_k] = pygame.image.load(str(cp_car)).convert_alpha()
+        except Exception:
+            pass
+
         # Optional painted player sprite & NPC sprites (same style as operator.png)
         self._char_png = None
         self._char_flip = None
@@ -779,81 +794,31 @@ class CityScene:
         sy = int(random.uniform(-self.shake_mag, self.shake_mag)) if self.shake_t > 0 else 0
         target = pygame.Surface((VIRTUAL_W, VIRTUAL_H)) if (sx or sy) else surf
 
-        # District-tuned night sky palette
-        tint = [(6, 9, 18), (8, 12, 24), (7, 10, 14)][self.district]
-        for y in range(VIRTUAL_H):
-            t = y / VIRTUAL_H
-            pygame.draw.line(target, (int(tint[0] + 10 * t), int(tint[1] + 14 * t), int(tint[2] + 20 * t)), (0, y), (VIRTUAL_W, y))
+        # Painted 1280x720 cyberpunk street background (real buildings, wet asphalt, neon puddles)
+        bg = self._bg_pngs[self.district]
+        if bg is not None:
+            target.blit(bg, (0, 0))
+            for key, sign, sub, col, r in DISTRICT_ZONES[self.district]:
+                hov = (self.near_zone == key) and (self.near_npc is None) and (self.near_drop is None)
+                if hov:
+                    tt = get_font(12, bold=True).render(f"[E] {sub}", True, col)
+                    pr = tt.get_rect(center=(r.centerx, r.y + 4)).inflate(16, 8)
+                    pygame.draw.rect(target, (10, 16, 26), pr, border_radius=6)
+                    pygame.draw.rect(target, col, pr, 1, border_radius=6)
+                    target.blit(tt, tt.get_rect(center=pr.center))
+        else:
+            # Fallback procedural sky/street
+            tint = [(6, 9, 18), (8, 12, 24), (7, 10, 14)][self.district]
+            for y in range(VIRTUAL_H):
+                t = y / VIRTUAL_H
+                pygame.draw.line(target, (int(tint[0] + 10 * t), int(tint[1] + 14 * t), int(tint[2] + 20 * t)), (0, y), (VIRTUAL_W, y))
+            pygame.draw.rect(target, (18, 24, 34), (0, 505, VIRTUAL_W, 83))
+            pygame.draw.rect(target, (9, 13, 20), (0, 588, VIRTUAL_W, 98))
+            pygame.draw.rect(target, (16, 22, 32), (0, 686, VIRTUAL_W, VIRTUAL_H - 686))
 
-        # Skyline silhouettes
-        for i, (bx, bw, bh) in enumerate(((20, 120, 270), (160, 90, 330), (280, 140, 235), (470, 110, 355), (620, 150, 295), (830, 120, 345), (1010, 140, 265), (1160, 110, 315))):
-            pygame.draw.rect(target, (11, 17, 28), (bx + self.district * 12 % 40, 525 - bh, bw, bh))
-            for wy in range(525 - bh + 22, 410, 28):
-                for wx in range(bx + 14, bx + bw - 14, 24):
-                    if (wx + wy + i + self.district) % 3 == 0:
-                        pygame.draw.rect(target, (0, 180, 210) if (wx + i) % 2 == 0 else (255, 170, 40), (wx, wy, 7, 10))
-
-        # Sidewalk, road, crosswalk, manhole
-        pygame.draw.rect(target, (18, 24, 34), (0, 505, VIRTUAL_W, 83))
-        for tx in range(0, VIRTUAL_W, 64):
-            pygame.draw.line(target, (25, 33, 46), (tx, 505), (tx, 588), 1)
-        pygame.draw.line(target, PALETTE["border_hi"], (0, 588), (VIRTUAL_W, 588), 2)
-        pygame.draw.rect(target, (9, 13, 20), (0, 588, VIRTUAL_W, 98))
-        for cx in range(592, 668, 18):
-            pygame.draw.rect(target, (44, 54, 68), (cx, 594, 10, 86), border_radius=2)
-        for lx in range(0, VIRTUAL_W, 88):
-            pygame.draw.rect(target, (72, 82, 98), (lx + 10, 634, 46, 4), border_radius=2)
-        pygame.draw.ellipse(target, (20, 26, 36), (610, 628, 34, 16))
-        pygame.draw.rect(target, (16, 22, 32), (0, 686, VIRTUAL_W, VIRTUAL_H - 686))
-        pygame.draw.line(target, PALETTE["border_hi"], (0, 686), (VIRTUAL_W, 686), 2)
-
-        # Buildings
-        for key, sign, sub, col, r in DISTRICT_ZONES[self.district]:
-            hov = (self.near_zone == key) and (self.near_npc is None) and (self.near_drop is None)
-            if hov:
-                draw_glow_rect(target, r, col, radius=10, layers=3, spread=4, max_alpha=36)
-            pygame.draw.rect(target, (14, 20, 31), r, border_top_left_radius=8, border_top_right_radius=8)
-            pygame.draw.rect(target, col if hov else PALETTE["border_hi"], r, 2 if hov else 1, border_top_left_radius=8, border_top_right_radius=8)
-            sr = pygame.Rect(r.x + 20, r.y + 18, r.w - 40, 40)
-            draw_glow_rect(target, sr, col, radius=6, layers=2, spread=3, max_alpha=36)
-            pygame.draw.rect(target, (10, 16, 26), sr, border_radius=6)
-            pygame.draw.rect(target, col, sr, 2, border_radius=6)
-            st = get_font(17, bold=True).render(sign, True, col)
-            target.blit(st, st.get_rect(center=sr.center))
-            if key in ("alley", "pier"):
-                arch = pygame.Rect(r.x + 34, r.y + 76, r.w - 68, r.bottom - (r.y + 76))
-                pygame.draw.rect(target, (5, 7, 12), arch, border_top_left_radius=18, border_top_right_radius=18)
-                pygame.draw.rect(target, (44, 16, 26), arch, 1, border_top_left_radius=18, border_top_right_radius=18)
-            else:
-                awning = pygame.Rect(r.x + 12, r.y + 70, r.w - 24, 12)
-                pygame.draw.rect(target, (18, 26, 38), awning, border_radius=3)
-                pygame.draw.line(target, col, (awning.x, awning.bottom), (awning.right, awning.bottom), 2)
-                win_r = pygame.Rect(r.x + 22, r.y + 96, r.w - 102, 74)
-                pygame.draw.rect(target, (18, 28, 42), win_r, border_radius=4)
-                pygame.draw.rect(target, col, win_r, 1, border_radius=4)
-                door = pygame.Rect(r.right - 66, r.bottom - 108, 44, 108)
-                pygame.draw.rect(target, (8, 13, 21), door, border_top_left_radius=4, border_top_right_radius=4)
-                pygame.draw.rect(target, col, door, 1, border_top_left_radius=4, border_top_right_radius=4)
-                pygame.draw.circle(target, PALETTE["amber"], (door.x + 9, door.centery + 8), 3)
-            refl = pygame.Surface((r.w - 20, 26), pygame.SRCALPHA)
-            pygame.draw.ellipse(refl, (*col, 22), refl.get_rect())
-            target.blit(refl, (r.x + 10, 592))
-            if hov:
-                tt = get_font(12, bold=True).render(f"[E] {sub}", True, col)
-                pr = tt.get_rect(center=(r.centerx, r.y - 16)).inflate(16, 8)
-                pygame.draw.rect(target, (10, 16, 26), pr, border_radius=6)
-                pygame.draw.rect(target, col, pr, 1, border_radius=6)
-                target.blit(tt, tt.get_rect(center=pr.center))
-
-        # Street lamps & steam
-        for lx in self._lamp_xs:
-            pygame.draw.rect(target, (34, 44, 60), (lx - 3, 396, 6, 130))
-            pygame.draw.rect(target, PALETTE["cyan"], (lx - 10, 392, 20, 5), border_radius=2)
-            cone = pygame.Surface((120, 145), pygame.SRCALPHA)
-            pygame.draw.polygon(cone, (110, 220, 255, 16), [(50, 0), (70, 0), (120, 145), (0, 145)])
-            target.blit(cone, (lx - 60, 396))
+        # Ambient manhole steam wisps
         for sx_p, sy_p, life in self._steam:
-            alpha = int((1.0 - life) * 42)
+            alpha = int((1.0 - life) * 38)
             if alpha > 2:
                 sm = pygame.Surface((32, 32), pygame.SRCALPHA)
                 pygame.draw.circle(sm, (190, 210, 230, alpha), (16, 16), int(6 + life * 9))
@@ -880,12 +845,10 @@ class CityScene:
             rt = fe.render(f"{DISTRICT_NAMES[self.district + 1]} ▸", True, PALETTE["cyan"])
             target.blit(rt, (VIRTUAL_W - rt.get_width() - 16, 540))
 
-        # Depth-sort actors & cars
+        # Depth-sort actors & cars (no primitive stick-figure pedestrians!)
         drawables: list[tuple[float, callable]] = []
         for car in self._cars:
             drawables.append((car["y"] + 26, lambda c=car: self._draw_car(target, c)))
-        for ped in self.peds:
-            drawables.append((ped["y"], lambda p=ped: self._draw_ped(target, p)))
         for npc in self.npcs:
             drawables.append((npc["y"], lambda n=npc: self._draw_npc(target, n)))
         e = self._enemies.get(self.district)
@@ -969,23 +932,28 @@ class CityScene:
             surf.blit(target, (sx, sy))
 
     def _draw_car(self, surf: pygame.Surface, car: dict) -> None:
+        sp = self._car_pngs.get(car["dir"])
+        if sp is not None:
+            cw, ch = sp.get_size()
+            cx = int(car["x"])
+            cy = int(car["y"]) + 42 - ch
+            sh = pygame.Surface((cw + 16, 16), pygame.SRCALPHA)
+            pygame.draw.ellipse(sh, (0, 0, 0, 145), sh.get_rect())
+            surf.blit(sh, (cx - 8, cy + ch - 11))
+            # Soft headlight cone on wet asphalt
+            hx = cx + cw - 10 if car["dir"] > 0 else cx + 10
+            beam = pygame.Surface((110, 36), pygame.SRCALPHA)
+            pts = [(0, 12), (110, 0), (110, 36), (0, 24)] if car["dir"] > 0 else [(110, 12), (0, 0), (0, 36), (110, 24)]
+            pygame.draw.polygon(beam, (*car["col"], 36), pts)
+            surf.blit(beam, (hx if car["dir"] > 0 else hx - 110, cy + ch - 42))
+            surf.blit(sp, (cx, cy))
+            return
         r = pygame.Rect(int(car["x"]), int(car["y"]), car["w"], 34)
         sh = pygame.Surface((r.w + 8, 12), pygame.SRCALPHA)
         pygame.draw.ellipse(sh, (0, 0, 0, 130), sh.get_rect())
         surf.blit(sh, (r.x - 4, r.bottom - 5))
         pygame.draw.rect(surf, (14, 20, 32), r, border_radius=8)
         pygame.draw.rect(surf, car["col"], r, 2, border_radius=8)
-        cab = pygame.Rect(r.x + 24, r.y - 12, r.w - 48, 16)
-        pygame.draw.rect(surf, (22, 34, 52), cab, border_top_left_radius=6, border_top_right_radius=6)
-        pygame.draw.rect(surf, car["col"], cab, 1, border_top_left_radius=6, border_top_right_radius=6)
-        pygame.draw.circle(surf, (10, 12, 16), (r.x + 24, r.bottom), 8)
-        pygame.draw.circle(surf, (10, 12, 16), (r.right - 24, r.bottom), 8)
-        hx = r.right if car["dir"] > 0 else r.x
-        tx = r.x if car["dir"] > 0 else r.right - 6
-        pygame.draw.rect(surf, PALETTE["red"], (tx, r.y + 8, 6, 12), border_radius=2)
-        beam = pygame.Surface((78, 28), pygame.SRCALPHA)
-        pygame.draw.polygon(beam, (*car["col"], 42), [(0, 8), (78, 0), (78, 28), (0, 20)] if car["dir"] > 0 else [(78, 8), (0, 0), (0, 28), (78, 20)])
-        surf.blit(beam, (hx if car["dir"] > 0 else hx - 78, r.y + 3))
 
     def _draw_ped(self, surf: pygame.Surface, p: dict) -> None:
         px, py = int(p["x"]), int(p["y"])
