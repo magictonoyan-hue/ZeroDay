@@ -1,7 +1,7 @@
 ; Inno Setup script for ZERO-DAY PROTOCOL Windows Installer (ZeroDayProtocol-Setup.exe)
 [Setup]
 AppName=ZERO-DAY PROTOCOL
-AppVersion=2.0
+AppVersion=9.0
 DefaultDirName={localappdata}\Programs\ZeroDayProtocol
 DefaultGroupName=ZERO-DAY PROTOCOL
 OutputDir=..\dist

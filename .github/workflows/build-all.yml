@@ -6,9 +6,14 @@ on:
     tags:
       - "v*"
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-linux:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +32,7 @@ jobs:
 
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,9 +45,13 @@ jobs:
       - name: Build with PyInstaller
         run: pyinstaller --noconfirm build/zero_day_protocol.spec
       - name: Build Inno Setup installer
+        shell: pwsh
         run: |
-          choco install innosetup -y --no-progress
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" build/installer_win.iss
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress --execution-timeout=300
+          }
+          & $iscc build/installer_win.iss
       - uses: actions/upload-artifact@v4
         with:
           name: ZeroDayProtocol-Windows
@@ -49,6 +59,7 @@ jobs:
 
   build-macos:
     runs-on: macos-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
