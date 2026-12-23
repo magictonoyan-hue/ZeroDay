@@ -7,6 +7,10 @@ from datetime import datetime
 from pathlib import Path
 import pygame
 
+from app.core.career_tracks import format_career_report
+from app.core.dirty_data import generate_messy_auth_log, generate_messy_csv, generate_messy_jsonl
+from app.core.exam_generator import ExamGenerator
+from app.core.live_tools import format_tools_report
 from app.core.rag_engine import RagEngine
 from app.core.shell_emu import run_emu_command
 from game.gfx import (
@@ -72,6 +76,7 @@ BUILTIN_CMDS = [
     "pwd", "ls", "cd", "cat", "mkdir", "touch", "rm", "cp", "mv",
     "grep", "find", "echo", "chmod", "python3", "clear", "help",
     "missions", "start", "hint", "verify", "check", "notes",
+    "exam", "answer", "interview", "tools", "dirty", "career",
 ]
 
 
@@ -86,6 +91,8 @@ class DesktopScene:
         self._last_click_id = ""
         self._wallpaper = build_desktop_wallpaper(VIRTUAL_W, VIRTUAL_H)
         self.rag = RagEngine(engine.db.db_path)
+        self.exam_gen = ExamGenerator()
+        self.active_exam = None
 
         # Windows (z-order: last element is topmost/focused)
         self.windows: list[GameWindow] = [
@@ -286,8 +293,78 @@ class DesktopScene:
         if low == "help":
             self.term_lines.extend([
                 "OS cmds: missions | start 01 | hint | verify | notes",
+                "Pro:     exam [1-13] | answer <v> | interview <txt>",
+                "Labs:    tools | dirty auth|jsonl|csv | career",
                 "Shell:   pwd ls cd cat mkdir touch rm cp mv grep find echo chmod python3",
             ])
+            return
+        if low == "tools":
+            self.term_lines.extend(format_tools_report())
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "career":
+            prog = self.engine.db.get_all_progress()
+            self.term_lines.extend(format_career_report(prog))
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "exam" or low.startswith("exam "):
+            parts = cmd.split()
+            stage = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 1
+            stage = max(1, min(13, stage))
+            ch = self.exam_gen.generate(stage)
+            self.active_exam = ch
+            self.term_lines.extend([
+                f"=== {ch.title} (seed #{ch.seed}) ===",
+                ch.prompt[:66],
+                f"Hint: {ch.unit_hint}  |  Use: answer <value>",
+            ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("answer "):
+            if not self.active_exam:
+                self.term_lines.append("No active exam. Run: exam 1")
+                return
+            ans = cmd.split(" ", 1)[1]
+            if self.active_exam.check_answer(ans):
+                self.term_lines.extend([
+                    "[PASS] Correct! Now mini-interview:",
+                    self.active_exam.interview_q[:66],
+                    "Use: interview <your explanation>",
+                ])
+                self.engine.sfx.play("level_up")
+                self.engine.spawn_sparks(480, 320, PALETTE["green"], 20)
+            else:
+                self.term_lines.append("[FAIL] Not quite. Try again or run: exam <stage> (new seed)")
+                self.engine.sfx.play("error")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("interview "):
+            if not self.active_exam:
+                self.term_lines.append("No active exam. Run: exam 1")
+                return
+            ans = cmd.split(" ", 1)[1]
+            ok, hits, total = self.active_exam.check_interview(ans)
+            status = "[PASS]" if ok else "[INFO]"
+            self.term_lines.extend([
+                f"{status} Interview keywords matched: {hits}/{total}",
+                self.active_exam.interview_explanation[:66],
+            ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "dirty" or low.startswith("dirty "):
+            kind = cmd.split()[1].lower() if len(cmd.split()) > 1 else "auth"
+            if kind == "jsonl":
+                ds = generate_messy_jsonl(self.cwd)
+            elif kind == "csv":
+                ds = generate_messy_csv(self.cwd)
+            else:
+                ds = generate_messy_auth_log(self.cwd)
+            self.term_lines.extend([
+                f"[OK] Generated {ds.name} ({ds.line_count} lines) in ~/lab/",
+                ds.summary[:66],
+            ])
+            self._refresh_files()
+            self.term_lines = self.term_lines[-24:]
             return
         if low == "missions":
             prog = self.engine.db.get_all_progress()
