@@ -30,6 +30,10 @@ HOSTS: dict[str, VirtualHost] = {
     "10.10.0.99": VirtualHost("10.10.0.99", "vault.lab", "22/ssh, 8200/vault", "ATX Vault Server", {
         "flag.txt": "FLAG{multi_host_pivot_master_2026}",
     }),
+    "10.10.0.55": VirtualHost("10.10.0.55", "rival.lab", "22/ssh, 8081/http", "KAI Street Rig (fictional lab)", {
+        "note.txt": "Revenge arc complete! You traced KAI's mock rig safely inside the sandbox.",
+        "flag.txt": "FLAG{neo_district_revenge_closed}",
+    }),
 }
 
 
@@ -44,7 +48,7 @@ def find_host(ref: str) -> VirtualHost | None:
 
 
 def format_netscan() -> list[str]:
-    lines = ["=== NETSCAN 10.10.0.0/24 (5 hosts alive) ==="]
+    lines = [f"=== NETSCAN 10.10.0.0/24 ({len(HOSTS)} hosts alive) ==="]
     for h in HOSTS.values():
         lines.append(f"  {h.ip:<12s} {h.hostname:<12s}  ports: {h.ports}")
     lines.append("Connect: ssh <ip|host>  (e.g. ssh vault.lab)")

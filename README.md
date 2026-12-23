@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v8.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v8.0" />
+    <img src="https://img.shields.io/badge/Release-v8.5-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v8.5" />
   </a>
   <a href="#-скачать-готовую-игру">
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
@@ -93,7 +93,7 @@
 | **☕ Система `Focus` и сложность** | При `Focus >= 80%` бонус **`×1.15 XP`**, при `< 45%` — мягкое напоминание о кофе; режимы `zero/bachelor/master` | `difficulty bachelor` |
 | **⚔️ Живая атака (Red vs Blue)** | Красные импульсы на `NetMap`, живые волны атак, падающий **`UPTIME %`**, блокировка кликом по `FIREWALL` или командой | `attack` → `block <ip>` |
 | **🕵️ Мгновенный `VEX` в терминале** | Поиск по локальному `SQLite FTS5` RAG прямо из строки терминала (`< 1 ms`, без интернета) | `ask chmod` |
-| **📦 Экспорт GitHub-портфолио** | Собирает **18 Capstone/CR проектов** с `verify.py` и `README.md` в `~/ZeroDay_Portfolio/` | `export` |
+| **📦 Экспорт GitHub-портфолио** | Собирает **30 Capstone/CR/EH проектов** с `verify.py` и `README.md` в `~/ZeroDay_Portfolio/` | `export` |
 | **🏆 Достижения и живые стикеры** | 7 ачивок с тост-уведомлением и светящимися наклейками на стене в `RoomScene` | `achievements` |
 | **🎧 Процедурный эмбиент дождя** | Мягкий шум дождя и звуки тревоги/клавиатуры/успеха (чистый Python) | `sound on\|off\|rain` |
 | **⌨️ Палитра команд (`Ctrl+K` / `F1`)** | Мгновенный запуск любого окна, атаки, экспорта портфолио, треков и звука | `Ctrl+K` или `F1` |
@@ -102,7 +102,8 @@
 | **🎵 Саундтрек `ATX-Radio` (5 треков)** | Synthwave, Lo-Fi, **Old-School Boom-Bap (Rap 90 BPM)**, Cyber Ambient, авто-`Red Alert` при атаке | `music 1..5` / `music vol 0..100` |
 | **🎨 Нарисованная комната и персонаж** | Полноценный PNG-фон *Terminal Noir* + прозрачный PNG-спрайт оператора, дождь, кот, стикеры | В `RoomScene` |
 | **🛒 Магазин апгрейдов (`ATX-Shop`)** | Трата `CR` на 2/3 монитора, **неонового кота-питомца**, тёплую лампу и цвет худи | `shop` / `buy <id>` / `outfit` |
-| **🌐 Многомашинная сеть (HTB-стиль)** | 5 виртуальных хостов (`gateway`, `web`, `api`, `db`, `vault.lab`) с флагами | `netscan` / `ssh vault.lab` |
+| **🌐 Многомашинная сеть (HTB-стиль)** | 6 виртуальных хостов (`gateway`, `web`, `api`, `db`, `vault.lab`, `rival.lab`) с флагами | `netscan` / `ssh vault.lab` |
+| **🌃 Улица `Neo-District` (GTA-режим)** | Свободный 2D-променад (`WASD`, бег `Shift`, вход `E`, удар `F/Space/LMB`, уклон `C/RMB`), миникарта, трафик, `BARBER`, `24/7 MART`, бой с `KAI` и ветка мести в `rival.lab` | Кнопка `▸ Улица [G]` в комнате |
 | **🔧 Пайпы в эмуляторе bash** | Настоящие `\|`, `>`, `>>`, `grep`, `wc`, `head`, `tail`, `sort`, `uniq -c`, `cut`, `awk`, `sed`, `sha256sum`, `diff` | Везде в `Terminal` |
 
 ---

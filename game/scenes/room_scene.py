@@ -58,6 +58,10 @@ class RoomScene:
         self.bubble_t = dur
 
     def handle_event(self, event: pygame.event.Event, mpos: tuple[int, int]) -> None:
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_g:
+            self.engine.sfx.play("click")
+            self.engine.switch_scene("city")
+            return
         if event.type == pygame.MOUSEMOTION:
             self.hover = ""
             for name, r in self.zones.items():
@@ -65,6 +69,10 @@ class RoomScene:
                     self.hover = name
                     break
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if pygame.Rect(VIRTUAL_W - 196, 16, 178, 36).collidepoint(mpos):
+                self.engine.sfx.play("click")
+                self.engine.switch_scene("city")
+                return
             for name, r in self.zones.items():
                 if r.collidepoint(mpos):
                     self.engine.sfx.play("click")
@@ -259,3 +267,6 @@ class RoomScene:
         pygame.draw.rect(surf, PALETTE["cyan"], (60, 50, int(118 * needs["focus"] / 100), 10), border_radius=4)
         surf.blit(f12.render(f"{xp} XP", True, PALETTE["green"]), (200, 26))
         surf.blit(f12.render(f"{cr} CR", True, PALETTE["amber"]), (200, 48))
+        out_r = pygame.Rect(VIRTUAL_W - 196, 16, 178, 36)
+        from game.gfx import draw_game_button
+        draw_game_button(surf, out_r, "▸ Улица [G]", PALETTE["amber"], font_size=12)

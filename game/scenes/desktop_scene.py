@@ -260,6 +260,11 @@ class DesktopScene:
         if self.engine.active_workspace:
             self.cwd = self.engine.active_workspace.resolve()
         self._refresh_files()
+        if self.engine.db.get_setting("rival_revenge", "0") == "1":
+            alert = "[STREET ALERT] KAI traced near 10.10.0.55 (rival.lab) -> run: netscan, then: ssh rival.lab"
+            if alert not in self.term_lines:
+                self.term_lines.append(alert)
+                self.term_lines = self.term_lines[-24:]
 
     def _all_stages(self):
         return [s for t in self.engine.loader.tiers for s in t.stages]
