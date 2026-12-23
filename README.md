@@ -1,85 +1,203 @@
-# ZERO-DAY PROTOCOL: Zero-to-Master Edition (ATX-OS)
+<div align="center">
 
-Нативная десктопная обучающая игра-симулятор на **Python + PySide6 (Qt6)** с тёмным киберпанк-интерфейсом, локальной базой данных **SQLite**, встроенным терминалом, редактором кода, системой автотестов `verify.py` и ИИ-наставником **VEX**.
+<img src="assets/logo/zero_day_logo_256.png" alt="ZERO-DAY PROTOCOL Logo" width="140" />
 
-Программа ведёт ученика **с полного нуля** (файлы, терминал Linux, Python) через **фундамент CS/сетей** и **инженерию безопасности** до **магистерской защиты** (4 ступени · 8 этапов · 48 модулей).
+# ⚡ ZERO-DAY PROTOCOL
+### *Zero-to-Master Cybersecurity & Programming Simulator (`ATX-OS`)*
 
-## Быстрый старт
+**Нативная 2D-игра и виртуальная операционная система, которая ведёт с полного нуля до уверенного уровня магистратуры по программированию и кибербезопасности.**  
+Никакой «магической симуляции взлома» — только реальный код, команды терминала, логи, автопроверка `verify.py` и офлайн-наставник **VEX**.
 
-### 1. Требования
-- Python 3.11+ (проверено на Python 3.14)
-- PySide6 6.6+
-- PyYAML 6.0+
-- (Опционально) Docker — для изолированных сетевых, веб- и бинарных лабораторий Ступеней 1–3.
+<p>
+  <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
+    <img src="https://img.shields.io/badge/Release-v2.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v2.0" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-ffb800?style=for-the-badge&labelColor=070a0f" alt="Python" />
+  <img src="https://img.shields.io/badge/Mentor-Offline%20RAG%20(FTS5)-00f59b?style=for-the-badge&labelColor=070a0f" alt="Offline RAG" />
+  <img src="https://img.shields.io/badge/Lang-RU%20%7C%20EN-ff3366?style=for-the-badge&labelColor=070a0f" alt="Languages" />
+</p>
 
-### 2. Установка зависимостей
-```bash
-pip install -r requirements.txt
+<p>
+  <a href="#-скачать-готовую-игру"><b>📥 Скачать</b></a> •
+  <a href="#-что-внутри"><b>🎮 Что внутри</b></a> •
+  <a href="#-примеры-игрового-процесса"><b>💻 Примеры</b></a> •
+  <a href="#-программа-обучения-12-этапов"><b>🗺️ Программа</b></a> •
+  <a href="#-запуск-из-исходников"><b>🛠️ Исходники</b></a>
+</p>
+
+</div>
+
+---
+
+## 📥 Скачать готовую игру
+
+Выбирай свою операционную систему и скачивай последний релиз со страницы [**GitHub Releases (`v2.0`)**](https://github.com/magictonoyan-hue/ZeroDay/releases/latest):
+
+| Платформа | Файл установщика | Как запустить |
+| :--- | :--- | :--- |
+| 🐧 **Linux** | `ZeroDayProtocol-Linux-Setup.run` | `chmod +x ZeroDayProtocol-Linux-Setup.run && ./ZeroDayProtocol-Linux-Setup.run` |
+| 🪟 **Windows** | `ZeroDayProtocol-Windows-Setup.exe` | Запусти установщик — ярлык с логотипом появится на рабочем столе |
+| 🍎 **macOS** | `ZeroDayProtocol-macOS.dmg` | Открой образ и перетащи **ZeroDayProtocol** в папку `Applications` |
+
+> 💡 **100% автономно:** игра не требует интернета, GPU или ключей API. Прогресс, код и сохранения лежат локально в стандартной папке пользователя вашей ОС (`SQLite`).
+
+---
+
+## 🎮 Что внутри
+
+- 🌃 **Живая комната в стиле *Terminal Noir*** — персонаж, смена дня/ночи, дождь за окном, пар от кофе, индикаторы серверной стойки, показатели `Energy`, `Focus`, `Mood` и `Caffeine`.
+- 🖥️ **Настоящий рабочий стол `ATX-OS` (HD `1280×720`)** — плавающие окна (`_ □ ×`), перетаскивание, изменение размера, панель задач, файловый менеджер, редактор кода и терминал на чистом Python (работает одинаково на Linux, Windows и macOS).
+- 🧠 **Офлайн-наставник `VEX` (Local RAG)** — мгновенный поиск по **SQLite FTS5 + BM25** без LLM и интернета: объясняет `Traceback`, подсказывает команды и флаги, ведёт по шагам без слива готового ответа.
+- 🌍 **Двуязычность `RU | EN`** — мгновенное переключение интерфейса, теории, глоссария и RAG-поиска на лету (код, команды и реальные ошибки остаются на английском).
+- 🛡️ **Практическая кибербезопасность** — адаптер инструментов `Arsenal` (`nmap`, `sqlmap`, `tshark`, `ffuf`, `hydra`, `openssl`, `gdb`, `strace`, `iptables`, `curl`), встроенный `HTTP Repeater / Proxy`, карта сети `NetMap`, режим живой атаки **Red vs Blue**.
+- 🕵️ **Продвинутые модули** — доска расследований `Evidence Board` (MITRE ATT&CK), `Detection Lab` (правила **Sigma**), `Threat Modeling` (**STRIDE**), `OSINT & Phishing Lab`, `Bounty Board` и собственная библиотека скриптов `~/my_toolkit/`.
+- ♾️ **Бесконечный тренажёр (`Endless Labs`)** — процедурные задачи по логам, Python, SQL/SQLi, сетям/CIDR и криптографии.
+
+---
+
+## 💻 Примеры игрового процесса
+
+### 1. Работа в терминале `ATX-OS` (как на настоящем Linux)
+```text
+atx@zero-day:~$ missions
+[01] Что такое файл, папка и путь             [READY]  +100 XP
+[02] Навигация: pwd, ls, cd                   [READY]  +120 XP
+[03] Поиск в логах: cat, grep, find           [READY]  +150 XP
+...
+
+atx@zero-day:~/lab/m01$ start 01
+> Открываю миссию M01 и компактный Guide справа...
+
+atx@zero-day:~/lab/m01$ ls -la
+notes/   welcome.txt
+
+atx@zero-day:~/lab/m01$ cat welcome.txt
+FLAG{first_step_into_terminal}
+
+atx@zero-day:~/lab/m01$ verify
+[PASS] Отлично! Все проверки пройдены (+100 XP, +50 CR)
 ```
 
-### 3. Запуск десктопного приложения
+### 2. Реальная задача по анализу безопасности (Python / Blue Team)
+```python
+# Миссия: найди IP-адрес, с которого было >= 5 неудачных попыток входа
+from collections import Counter
+
+failed = [
+    line.split("from ")[1].split()[0]
+    for line in open("auth.log")
+    if "Failed password" in line
+]
+attackers = [ip for ip, count in Counter(failed).items() if count >= 5]
+print("Blocked:", attackers)
+```
+
+### 3. Правило обнаружения в `Detection Lab (Sigma)`
+```yaml
+title: Potential SSH Brute Force
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    event: "Failed password"
+  condition: selection | count() > 5
+```
+
+### 4. Мгновенный разбор ошибки от `VEX` (без интернета и нейросетей)
+```text
+[VEX // Local RAG • 0.3 ms]
+Ошибка: KeyError: 'user'
+Почему это произошло: ты обращаешься к ключу, которого нет в словаре.
+Как исправить: проверь наличие ключа или используй data.get('user', 'guest').
+Подсказка (1/5): посмотри на ключи через print(data.keys()).
+```
+
+---
+
+## 🗺️ Программа обучения (12 этапов)
+
+Полная карта в `content/roadmap.json` охватывает **12 основных тем + экзамены** (**253 карточки**, с фильтрами, поиском и прогрессом):
+
+| # | Этап | Направление |
+| :-: | :--- | :--- |
+| 1 | 🐧 Цифровая грамотность, Linux и терминал | 15 уроков + экзамен *(полностью играбельно)* |
+| 2 | 🐍 Python с нуля до уверенного разработчика | 25 уроков + экзамен *(первые миссии уже доступны)* |
+| 3 | 🧮 Алгоритмы, структуры данных и дискретная математика | 20 уроков + экзамен |
+| 4 | 🗄️ Git, инженерия и базы данных / SQL | 15 уроков + экзамен |
+| 5 | ⚙️ Архитектура ОС и системное программирование на C | 20 уроков + экзамен |
+| 6 | 🌐 Компьютерные сети и анализ трафика | 20 уроков + экзамен |
+| 7 | 🔥 Веб-разработка и AppSec: Red & Blue | 25 уроков + экзамен |
+| 8 | 🔐 Прикладная и математическая криптография | 20 уроков + экзамен |
+| 9 | 🧩 Реверс-инжиниринг и бинарная эксплуатация | 20 уроков + экзамен |
+| 10 | 🦠 Анализ вредоносного ПО (Malware Analysis) | 15 уроков + экзамен |
+| 11 | ☁️ Cloud, Docker/Kubernetes и DevSecOps | 15 уроков + экзамен |
+| 12 | 🕵️ DFIR, SIEM, Threat Modeling и магистерская защита | 15 уроков + дипломный полигон |
+
+---
+
+## 🎚️ Адаптивная сложность (переключается в любой момент)
+
+| Режим | Теория и подсказки | Проверки и данные | Множитель XP |
+| :--- | :--- | :--- | :-: |
+| **🟢 Zero / Beginner** | Подробно «на пальцах», чек-лист, 5 подсказок от `VEX` | Чистые логи, разбор ошибок на русском | `×1.0` |
+| **🟡 Bachelor / Standard** | Короткая выжимка, 2 подсказки | Реалистичные данные с шумом | `×1.35` |
+| **🔴 Master / Zero-Day** | Без подсказок и чек-листов | Жёсткие edge cases, проверка безопасности и скорости | `×1.75` |
+
+---
+
+## 🛠️ Запуск из исходников
+
+В проекте сохранены **два клиента**, использующих общее ядро (`app/core/`), базу SQLite и RAG-движок:
+
 ```bash
+git clone https://github.com/magictonoyan-hue/ZeroDay.git
+cd ZeroDay
+pip install -r requirements.txt
+
+# 1. Игровой HD-клиент 1280×720 (Pygame — рекомендуемый)
+python3 main_pygame.py
+
+# 2. Полная десктопная станция (PySide6 / Qt6)
 python3 main.py
 ```
 
-После запуска:
-1. В разделе **1. Roadmap** видна вся карта из 48 модулей (первые **12 модулей Ступени 0** полностью готовы к прохождению).
-2. Выбери **M01: Что такое файл, папка и путь** и нажми **ОТКРЫТЬ**.
-3. Переключись на **2. Theory & Glossary** для изучения теории и кликабельного словаря терминов.
-4. Выполняй задания в **3. Lab / Terminal** и/или **4. Code IDE**, нажимай **RUN** и **ПРОВЕРИТЬ (`verify.py`)**.
-5. Если возникнет ошибка — открой **5. Mentor (VEX)**, чтобы получить разбор traceback на русском языке и наводящие подсказки (без слива готового ответа).
+Сборка установщиков для **Linux, Windows и macOS** автоматизирована через GitHub Actions (`.github/workflows/build-all.yml`). Подробнее — в [**`BUILD.md`**](BUILD.md).
 
-## Режимы адаптивной сложности (переключаются в верхней панели)
-- **Zero / Beginner (С нуля):** подробная теория, пошаговые чек-листы, 5 подсказок от VEX, разбор ошибок на русском.
-- **Bachelor / Standard:** сжатая теория, 2 подсказки, реалистичные данные с шумом, множитель XP `×1.35`.
-- **Master / Zero-Day:** без подсказок и чек-листов, строгие граничные тесты (edge cases), множитель XP `×1.75`.
+---
 
-## Структура проекта
+## 📂 Архитектура проекта
+
 ```text
-zero_day_protocol/
-├── main.py                         # Точка входа (PySide6 + тема ATX-OS)
-├── requirements.txt                # PySide6, PyYAML
-├── README.md
-├── tools/
-│   └── gen_module.py               # CLI-генератор новых модулей и Docker-лабораторий
-├── data/                           # Создаётся автоматически при запуске
-│   ├── progress.db                 # SQLite: XP, ранги, прогресс, код, ошибки, чат VEX
-│   └── workspace/                  # Изолированные рабочие папки миссий
+ZeroDay/
+├── main_pygame.py              # Точка входа: нативный HD-клиент (Pygame)
+├── main.py                     # Точка входа: десктопная станция (PySide6 / Qt6)
+├── game/                       # Игровой движок 60 FPS, спрайты, SFX и сцены
+│   ├── engine.py               # Цикл рендера, переходы, частицы, CRT-эффект
+│   └── scenes/                 # TitleScene, RoomScene, DesktopScene (ATX-OS)
 ├── app/
-│   ├── config.py                   # Палитра ATX-OS, пресеты сложности, таблица рангов
-│   ├── theme.py                    # QSS-стили тёмного интерфейса
-│   ├── core/
-│   │   ├── models.py               # Dataclasses моделей
-│   │   ├── database.py             # Слой хранения SQLite
-│   │   ├── mission_loader.py       # Загрузчик roadmap.json и YAML-миссий
-│   │   ├── runner.py               # Исполнитель кода и verify.py
-│   │   └── mentor.py               # ИИ-наставник VEX (ошибки + подсказки)
-│   └── ui/
-│       ├── main_window.py          # Главное окно ATX-OS
-│       ├── roadmap_view.py         # Карта 4 ступени / 8 этапов / 48 модулей
-│       ├── theory_view.py          # Теория + ASCII-схемы + словарь + чек-лист
-│       ├── terminal_widget.py      # Реальный встроенный терминал (песочница workspace)
-│       ├── code_editor.py          # IDE с подсветкой Python/C/Bash/SQL и нумерацией строк
-│       └── mentor_widget.py        # Интерфейс чата с VEX
-└── content/
-    ├── roadmap.json                # Декларативный каталог всех 48 модулей
-    └── missions/
-        ├── stage0/                 # 12 готовых миссий (M01–M12)
-        └── templates/
-            └── docker_lab_template/# Базовый hardened Dockerfile и docker-compose.yml
+│   ├── core/                   # Общее ядро: SQLite, Local RAG, Shell-эмулятор, i18n
+│   └── ui/                     # Модули PySide6: Arsenal, Sigma, STRIDE, OSINT, NetMap…
+├── content/
+│   ├── roadmap.json            # Полная карта обучения (13 треков, 253 карточки)
+│   ├── glossary.json           # Двуязычный словарь терминов (RU / EN)
+│   ├── error_solutions.json    # База разборов ошибок для VEX
+│   └── missions/stage0/        # Готовые интерактивные миссии с verify.py
+├── locales/                    # Локализация интерфейса (ru.json, en.json)
+├── assets/logo/                # Фирменный логотип (SVG, PNG, ICO, ICNS)
+├── build/                      # PyInstaller spec и конфиг Inno Setup
+├── scripts/                    # Скрипты сборки и создания ярлыков
+└── .github/workflows/          # Автосборка релизов Linux / Windows / macOS
 ```
 
-## Добавление модулей и Docker-лабораторий (Ступени 1–3)
+---
 
-Используй встроенный CLI-генератор `tools/gen_module.py`:
+<div align="center">
 
-```bash
-python3 tools/gen_module.py \
-  --module m19_ip_cidr_dns_http \
-  --title "IP, CIDR, DNS и HTTP" \
-  --tier 1 --stage 4 --number 19 \
-  --language python --kind docker --xp 220 \
-  --docker
-```
+### ⭐ Нравится проект?
+Поставь звезду репозиторию — это очень помогает развитию **ZERO-DAY PROTOCOL**!
 
-Команда создаст `mission.yaml`, папку `lab/`, шаблон `verify.py`, а с флагом `--docker` — `Dockerfile` и `docker-compose.yml` с базовым hardening (`no-new-privileges`, `cap_drop: ALL`, non-root `operator`, внутренняя сеть), и автоматически свяжет модуль в `content/roadmap.json`.
+*Сделано для тех, кто хочет по-настоящему понимать, как работают код, системы и кибербезопасность.*
+
+</div>
