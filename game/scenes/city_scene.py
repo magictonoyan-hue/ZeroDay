@@ -141,8 +141,8 @@ class CityScene:
             {"x": 1160.0, "y": 700.0, "dir": -1, "spd": 56.0, "col": (58, 70, 80), "umbrella": PALETTE["amber"]},
         ]
         self._cars = [
-            {"x": 160.0, "y": 626.0, "spd": 240.0, "base_spd": 240.0, "dir": 1, "col": PALETTE["cyan"], "w": 345, "braking": False},
-            {"x": 880.0, "y": 670.0, "spd": 290.0, "base_spd": 290.0, "dir": -1, "col": PALETTE["amber"], "w": 321, "braking": False},
+            {"x": 110.0, "y": 644.0, "spd": 240.0, "base_spd": 240.0, "dir": 1, "col": PALETTE["cyan"], "w": 462, "braking": False},
+            {"x": 790.0, "y": 674.0, "spd": 290.0, "base_spd": 290.0, "dir": -1, "col": PALETTE["amber"], "w": 460, "braking": False},
         ]
         self._afterimages: list[dict] = []  # dodge dash ghosts
         self._hitstop = 0.0
