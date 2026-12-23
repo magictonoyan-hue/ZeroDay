@@ -1,0 +1,69 @@
+id: m06_stage1_exam
+number: 6
+tier: 0
+stage: 1
+title: 'Экзамен Этапа 1: Оператор терминала'
+summary: Комплексный Bash-скрипт аудита папки с логами и формирования сводки.
+xp: 250
+kind: exam
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'Время собрать всё, что ты изучил на Этапе 1: навигацию, скрытые файлы, `grep`,
+    `chmod` и перенаправление потоков.
+
+    Напиши Bash-скрипт `solution.sh` (во вкладке Code IDE), который создаёт итоговый
+    отчёт `audit_summary.txt`.'
+  bachelor: Собери автоматический отчёт `audit_summary.txt` по логам в `logs/` и скрытому
+    файлу `.env.meta`.
+  master: Сформируй детерминированный `audit_summary.txt` со строками `ERRORS=<N>`
+    и `SERVICE=<имя>`.
+diagram: "logs/auth.log --- grep ERROR | wc -l ---> ERRORS=<N>\n.env.meta      ---\
+  \ cat                ---> SERVICE=<name>\n                                     \
+  \ ===> audit_summary.txt"
+goal:
+  zero: 'Создай/запусти `solution.sh`, который запишет в `audit_summary.txt` две строки:
+
+    `ERRORS=<число строк ERROR в logs/auth.log>`
+
+    `SERVICE=<имя из .env.meta>`'
+  bachelor: Автоматизируй сбор `ERRORS=<N>` и `SERVICE=<name>` в `audit_summary.txt`.
+  master: Скрипт должен работать из любого запуска и перезаписывать `audit_summary.txt`
+    без лишних пробелов.
+checklist:
+- Проверить `.env.meta` через `cat .env.meta`
+- Посчитать ERROR в `logs/auth.log` через `grep -c`
+- Записать обе строки в `audit_summary.txt`
+- Нажать «ПРОВЕРИТЬ»
+glossary:
+- term: Bash-скрипт
+  def: Текстовый файл с набором команд терминала для автоматизации.
+- term: Подстановка команд $(...)
+  def: Позволяет сохранить вывод команды в переменную Bash.
+hints:
+- 'Количество ошибок: `err_count=$(grep -c "ERROR" logs/auth.log)`.'
+- 'Имя сервиса: `svc=$(cat .env.meta)`.'
+- Запиши первую строку через `>`, а вторую через `>>`.
+starter_code: '#!/bin/bash
+
+  # TODO: посчитай ERROR в logs/auth.log и прочитай .env.meta
+
+  err_count=$(grep -c "ERROR" logs/auth.log)
+
+  svc=$(cat .env.meta)
+
+  echo "ERRORS=$err_count" > audit_summary.txt
+
+  echo "SERVICE=$svc" >> audit_summary.txt
+
+  '
+blocks:
+  simple: 'Экзамен объединяет всё, что ты изучил в терминале: скрытые файлы, фильтрацию
+    `grep`, переменные Bash и перенаправление потоков в один рабочий скрипт аудита.'
+  real_life: 'Именно так пишутся первые маленькие скрипты автоматизации дежурного
+    инженера: собрать статистику ошибок, прочитать метаданные сервиса и положить отчёт
+    в файл.'
+  examples: "Пример:\n  err_count=$(grep -c \"ERROR\" logs/auth.log)\n  svc=$(cat\
+    \ .env.meta)\n  echo \"ERRORS=$err_count\" > audit_summary.txt\n  echo \"SERVICE=$svc\"\
+    \ >> audit_summary.txt\n\nТипичная ошибка новичка: написать `>` на второй строке\
+    \ и перезаписать первую строку файла!"

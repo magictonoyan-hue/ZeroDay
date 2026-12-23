@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.db
+data/
+dist/
+build/zero_day_protocol/
+.venv/
+venv/
+.pytest_cache/
+*.log

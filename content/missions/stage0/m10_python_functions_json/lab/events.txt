@@ -1,0 +1,6 @@
+INFO start
+WARN disk 80%
+ERROR timeout
+INFO ok
+ERROR auth failed
+

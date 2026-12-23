@@ -1,0 +1,48 @@
+id: t1_l14_text_diff
+number: 14
+tier: 0
+stage: 1
+title: 'Сравнение версий: diff и grep -v'
+summary: 'Поиск изменений между эталонным и текущим конфигом. Инструмент: diff.'
+xp: 130
+kind: terminal
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'Поиск изменений между эталонным и текущим конфигом. Инструмент: diff.
+
+
+    Работай прямо во вкладке Lab / Terminal или запусти команды из Code IDE.'
+  bachelor: 'Практическое задание по теме «Сравнение версий: diff и grep -v». Поиск
+    изменений между эталонным и текущим конфигом. Инструмент: diff.'
+  master: 'Выполни задачу «Сравнение версий: diff и grep -v» воспроизводимо и чисто,
+    затем запусти verify.py.'
+diagram: '[lab/] ---> [ Сравнение версий ] ---> [verify.py]'
+goal:
+  zero: Сравни `base.conf` и `live.conf` командой `diff -u` и сохрани разницу в `changes.diff`.
+  bachelor: Сравни `base.conf` и `live.conf` командой `diff -u` и сохрани разницу
+    в `changes.diff`.
+  master: Сравни `base.conf` и `live.conf` командой `diff -u` и сохрани разницу в
+    `changes.diff`.
+checklist:
+- Осмотреть файлы в лаборатории (`ls -la`)
+- Выполнить команду в терминале или Code IDE
+- Нажать «ПРОВЕРИТЬ»
+glossary:
+- term: Сравнение версий
+  def: 'Поиск изменений между эталонным и текущим конфигом. Инструмент: diff.'
+hints:
+- 'Попробуй шаблон из Code IDE: `diff -u base.conf live.conf > changes.diff || true`'
+- Проверь результат командой `ls -la` или `cat`.
+starter_code: 'diff -u base.conf live.conf > changes.diff || true
+
+  '
+blocks:
+  simple: 'Поиск изменений между эталонным и текущим конфигом. Инструмент: diff. Эта
+    команда помогает быстрее и безопаснее работать с файлами и логами в терминале.'
+  real_life: 'Инженер открывает рабочую директорию, применяет инструмент темы «Сравнение
+    версий: diff и grep -v» и сохраняет проверяемый артефакт для отчёта или следующей
+    ступени обработки.'
+  examples: "Пример:\n  diff -u base.conf live.conf > changes.diff || true\n\nТипичная\
+    \ ошибка новичка: забыть проверить текущий каталог (`pwd` / `ls -la`) перед выполнением\
+    \ команды."

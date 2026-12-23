@@ -1,0 +1,1 @@
+В режиме Master также создай notes/node.txt со строкой ATX-01

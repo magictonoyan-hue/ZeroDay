@@ -1,0 +1,54 @@
+id: m07_python_vars_types
+number: 7
+tier: 0
+stage: 2
+title: Переменные, типы данных и f-строки
+summary: int, float, str, bool и формирование аккуратной карточки узла.
+xp: 120
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Переменная — это коробка с именем, в которой лежит значение.
+
+    Основные типы в Python:
+
+    • `str` — строка (текст в кавычках): `host = "atx-node-1"`
+
+    • `int` — целое число: `port = 443`
+
+    • `bool` — логическое: `is_active = True`
+
+    • f-строка — удобный шаблон: `f"Host: {host}:{port}"`.'
+  bachelor: Используй строгую типизацию (`str`, `int`, `bool`) и форматирование f-строками.
+  master: Реализуй `format_node(host, port, is_active)` с корректным приведением статуса
+    `ONLINE/OFFLINE`.
+diagram: "host='node-01' (str) + port=443 (int) + active=True (bool)\n         └──\
+  \ format_node() ---> 'node-01:443 [ONLINE]'"
+goal:
+  zero: 'Допиши функцию `format_node(host, port, is_active)` в `solution.py`, чтобы
+    она возвращала строку вида:
+
+    `node-01:443 [ONLINE]` (если `is_active` равно `True`) или `node-01:443 [OFFLINE]`
+    (если `False`).'
+  bachelor: Реализуй `format_node(host, port, is_active) -> str`.
+  master: Реализуй `format_node` без побочных эффектов; для невалидных портов (`<=0`
+    или `>65535`) выбрасывай `ValueError`.
+checklist:
+- Проверить типы аргументов host, port, is_active
+- Вернуть строку через f-строку
+- Нажать ▶ RUN и затем ✓ ПРОВЕРИТЬ
+glossary:
+- term: Переменная
+  def: Именованная ссылка на значение в памяти программы.
+- term: f-строка
+  def: Строка с префиксом `f`, позволяющая вставлять переменные в `{}`.
+- term: bool
+  def: 'Логический тип: только `True` (истина) или `False` (ложь).'
+hints:
+- Создай переменную `status = 'ONLINE' if is_active else 'OFFLINE'`.
+- Верни результат через `return f"{host}:{port} [{status}]"`.
+starter_code: "def format_node(host: str, port: int, is_active: bool) -> str:\n  \
+  \  # TODO: верни строку вида 'node-01:443 [ONLINE]' или '[OFFLINE]'\n    status\
+  \ = 'ONLINE' if is_active else 'OFFLINE'\n    return ''\n\n\nif __name__ == '__main__':\n\
+  \    print(format_node('atx-01', 443, True))\n"

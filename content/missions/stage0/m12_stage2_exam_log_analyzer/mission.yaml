@@ -1,0 +1,59 @@
+id: m12_stage2_exam_log_analyzer
+number: 12
+tier: 0
+stage: 2
+title: 'Экзамен Этапа 2: Анализатор логов'
+summary: 'Итоговая утилита: парсинг лога, защита от мусора, топ IP и JSON-отчёт.'
+xp: 350
+kind: exam
+language: python
+target_file: solution.py
+theory:
+  zero: 'Финальный проект Ступени 0! Ты объединяешь всё изученное:
+
+    чтение файла, разбор строк с защитой от мусора (`try/except`), подсчёт в словаре
+    (`dict`) и экспорт результата в JSON.
+
+
+    Формат каждой валидной строки в `access.log`: `IP STATUS PATH` (например: `10.0.0.5
+    401 /login`).'
+  bachelor: Проанализируй `access.log`, отбрось повреждённые строки, найди `total_valid`,
+    `error_count` (status>=400) и `top_ip`.
+  master: Реализуй `analyze_log(log_path, out_path)` с устойчивостью к шуму, пустым
+    файлам и корректным JSON-артефактом.
+diagram: access.log ---> [parse + filter] ---> {total_valid, error_count, top_ip}
+  ---> summary.json
+goal:
+  zero: 'Реализуй `analyze_log(log_path=''access.log'', out_path=''summary.json'')`,
+    который возвращает словарь:
+
+    `{''total_valid'': ..., ''error_count'': ..., ''top_ip'': ...}` и сохраняет его
+    в `summary.json`.'
+  bachelor: Посчитай валидные запросы, ошибки (`status >= 400`) и самый частый IP
+    (`top_ip`).
+  master: Пустой/полностью битый файл должен возвращать `total_valid=0, error_count=0,
+    top_ip=None`.
+checklist:
+- Прочитать строки файла `log_path`
+- Пропустить пустые и повреждённые строки
+- Посчитать `total_valid`, `error_count`, `ip_counts`
+- Найти `top_ip` и записать `summary.json`
+glossary:
+- term: Анализатор логов
+  def: Утилита, автоматически извлекающая статистику и аномалии из журналов событий.
+- term: Defensive parsing
+  def: Разбор входных данных, при котором мусорные строки не ломают программу.
+hints:
+- 'Разбивай строку на 3 части: `parts = line.strip().split()`; если `len(parts) !=
+  3: continue`.'
+- Статус преобразуй через `int(parts[1])` внутри `try/except ValueError`.
+- 'Самый частый IP: `top_ip = max(ip_counts, key=ip_counts.get) if ip_counts else
+  None`.'
+starter_code: "import json\nfrom pathlib import Path\n\n\ndef analyze_log(log_path:\
+  \ str = 'access.log', out_path: str = 'summary.json') -> dict:\n    total_valid\
+  \ = 0\n    error_count = 0\n    ip_counts: dict[str, int] = {}\n    # TODO: разбери\
+  \ строки вида 'IP STATUS PATH', игнорируя мусор\n    top_ip = max(ip_counts, key=ip_counts.get)\
+  \ if ip_counts else None\n    result = {\n        'total_valid': total_valid,\n\
+  \        'error_count': error_count,\n        'top_ip': top_ip,\n    }\n    Path(out_path).write_text(json.dumps(result,\
+  \ indent=2), encoding='utf-8')\n    return result\n\n\nif __name__ == '__main__':\n\
+  \    print(analyze_log())\n"

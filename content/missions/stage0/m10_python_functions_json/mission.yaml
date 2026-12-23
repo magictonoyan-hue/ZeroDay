@@ -1,0 +1,53 @@
+id: m10_python_functions_json
+number: 10
+tier: 0
+stage: 2
+title: Функции, файлы и JSON
+summary: Декомпозиция кода, чтение текстового лога и сохранение отчёта в JSON.
+xp: 180
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'JSON — самый популярный формат обмена данными между программами (выглядит
+    почти как словарь Python).
+
+    ```python
+
+    import json
+
+    from pathlib import Path
+
+    Path(''report.json'').write_text(json.dumps(data, indent=2), encoding=''utf-8'')
+
+    ```'
+  bachelor: Считай `events.txt`, собери сводку по уровням и сохрани валидный UTF-8
+    JSON в `report.json`.
+  master: Реализуй `build_report(input_path, output_path)` с возвратом словаря и записью
+    отформатированного JSON.
+diagram: events.txt ---> [build_report()] ---> dict + report.json
+goal:
+  zero: 'Реализуй `build_report(input_path=''events.txt'', output_path=''report.json'')`:
+
+    посчитай количество строк с `INFO`, `WARN` и `ERROR`, запиши словарь `{"INFO":
+    ..., "WARN": ..., "ERROR": ...}` в `report.json` и верни его.'
+  bachelor: Поддержи любые пути `input_path`/`output_path` и сохрани валидный JSON.
+  master: Не падай на пустых строках; возвращай ровно ключи `INFO`, `WARN`, `ERROR`
+    (целые числа).
+checklist:
+- Прочитать строки файла `input_path`
+- Посчитать вхождения `INFO`, `WARN`, `ERROR`
+- Сохранить словарь в `output_path` через `json.dumps`
+glossary:
+- term: JSON
+  def: Текстовый формат структурированных данных (объекты, массивы, числа, строки).
+- term: with open / Path
+  def: Безопасная работа с файлами с автоматическим закрытием.
+hints:
+- 'Инициализируй `summary = {''INFO'': 0, ''WARN'': 0, ''ERROR'': 0}`.'
+- 'Для каждой строки проверь первое слово: `level = line.split()[0]`.'
+starter_code: "import json\nfrom pathlib import Path\n\n\ndef build_report(input_path:\
+  \ str = 'events.txt', output_path: str = 'report.json') -> dict[str, int]:\n   \
+  \ summary = {'INFO': 0, 'WARN': 0, 'ERROR': 0}\n    # TODO: прочитай input_path,\
+  \ обнови summary и сохрани в output_path\n    return summary\n\n\nif __name__ ==\
+  \ '__main__':\n    print(build_report())\n"

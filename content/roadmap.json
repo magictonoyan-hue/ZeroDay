@@ -1,0 +1,2668 @@
+{
+  "version": "2.0",
+  "title": "ZERO-DAY PROTOCOL: Zero-to-Master Edition (12 тем · 225 уроков · 12 экзаменов)",
+  "tiers": [
+    {
+      "id": 0,
+      "title": "С ПОЛНОГО НУЛЯ",
+      "subtitle": "Цифровая грамотность, Linux и Python с нуля",
+      "stages": [
+        {
+          "id": 1,
+          "tier": 0,
+          "title": "Цифровая грамотность, Linux и терминал",
+          "subtitle": "15 уроков + экзамен · Файлы, grep, права, потоки, tar, sha256",
+          "modules": [
+            {
+              "id": "m01_files_and_paths",
+              "number": 1,
+              "title": "Что такое файл, папка и путь",
+              "summary": "Файловая система, pwd/ls и создание отчёта. Инструмент: pwd/ls/cat.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/m01_files_and_paths"
+            },
+            {
+              "id": "m02_navigation_ls_cd",
+              "number": 2,
+              "title": "Навигация: ls, cd, скрытые файлы",
+              "summary": "Абсолютные/относительные пути и dotfiles. Инструмент: ls -la/cd/cp.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/m02_navigation_ls_cd"
+            },
+            {
+              "id": "m03_reading_cat_grep",
+              "number": 3,
+              "title": "Чтение и поиск: cat, head, tail, grep",
+              "summary": "Фильтрация текстовых логов и конвейеры. Инструмент: grep/head/tail.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/m03_reading_cat_grep"
+            },
+            {
+              "id": "m04_permissions_chmod",
+              "number": 4,
+              "title": "Права доступа: chmod и rwx",
+              "summary": "Модель прав Linux u/g/o и запуск скриптов. Инструмент: chmod/ls -l.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/m04_permissions_chmod"
+            },
+            {
+              "id": "m05_processes_and_logs",
+              "number": 5,
+              "title": "Процессы, потоки и системные логи",
+              "summary": "stdout/stderr и перенаправление > / 2>. Инструмент: bash/ps.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/m05_processes_and_logs"
+            },
+            {
+              "id": "t1_l06_mkdir_rm_mv",
+              "number": 6,
+              "title": "Управление файлами: mkdir, mv, rm",
+              "summary": "Структура папок и перемещение логов. Инструмент: mkdir/mv/rm.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l06_mkdir_rm_mv"
+            },
+            {
+              "id": "t1_l07_find_search",
+              "number": 7,
+              "title": "Поиск файлов по шаблону: find",
+              "summary": "Поиск конфигов и больших файлов. Инструмент: find.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l07_find_search"
+            },
+            {
+              "id": "t1_l08_pipes_sort_uniq",
+              "number": 8,
+              "title": "Конвейеры: sort, uniq -c, wc",
+              "summary": "Подсчёт повторов в журналах событий. Инструмент: sort/uniq/wc.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l08_pipes_sort_uniq"
+            },
+            {
+              "id": "t1_l09_cut_awk_fields",
+              "number": 9,
+              "title": "Извлечение колонок: cut и awk",
+              "summary": "Разбор табличных логов и извлечение IP. Инструмент: cut/awk.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l09_cut_awk_fields"
+            },
+            {
+              "id": "t1_l10_sed_replace",
+              "number": 10,
+              "title": "Потоковое редактирование: sed",
+              "summary": "Маскирование секретов и правка конфигов. Инструмент: sed.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l10_sed_replace"
+            },
+            {
+              "id": "t1_l11_env_vars",
+              "number": 11,
+              "title": "Переменные окружения: env и export",
+              "summary": "Конфигурация программ и переменная PATH. Инструмент: env/export.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l11_env_vars"
+            },
+            {
+              "id": "t1_l12_archives_tar",
+              "number": 12,
+              "title": "Архивация и сжатие: tar и gzip",
+              "summary": "Упаковка и резервное копирование логов. Инструмент: tar.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l12_archives_tar"
+            },
+            {
+              "id": "t1_l13_hashes_sha256",
+              "number": 13,
+              "title": "Контрольные суммы: sha256sum",
+              "summary": "Проверка целостности файлов и артефактов. Инструмент: sha256sum.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l13_hashes_sha256"
+            },
+            {
+              "id": "t1_l14_text_diff",
+              "number": 14,
+              "title": "Сравнение конфигов: diff -u",
+              "summary": "Поиск отличий между версиями файлов. Инструмент: diff.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l14_text_diff"
+            },
+            {
+              "id": "t1_l15_links_du",
+              "number": 15,
+              "title": "Ссылки и диск: ln -s, du, df",
+              "summary": "Символические ссылки и диагностика диска. Инструмент: ln/du/df.",
+              "xp": 120,
+              "kind": "terminal",
+              "language": "bash",
+              "mission_path": "stage0/t1_l15_links_du"
+            },
+            {
+              "id": "m06_stage1_exam",
+              "number": 16,
+              "title": "Экзамен Этапа 1: Оператор терминала",
+              "summary": "Комплексный Bash-скрипт аудита логов и формирования сводки.",
+              "xp": 250,
+              "kind": "exam",
+              "language": "bash",
+              "mission_path": "stage0/m06_stage1_exam"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "tier": 0,
+          "title": "Python с нуля до уверенного разработчика",
+          "subtitle": "25 уроков + экзамен · Синтаксис, ООП, файлы, тестирование, CLI",
+          "modules": [
+            {
+              "id": "m07_python_vars_types",
+              "number": 17,
+              "title": "Переменные, типы данных и f-строки",
+              "summary": "int, float, str, bool и форматирование вывода. Инструмент: Python.",
+              "xp": 120,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "stage0/m07_python_vars_types"
+            },
+            {
+              "id": "m08_python_conditionals",
+              "number": 18,
+              "title": "Условия: if / elif / else",
+              "summary": "Классификация событий по уровню риска. Инструмент: Python.",
+              "xp": 120,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "stage0/m08_python_conditionals"
+            },
+            {
+              "id": "m09_python_loops_collections",
+              "number": 19,
+              "title": "Циклы, списки и словари",
+              "summary": "Подсчёт частот IP-адресов и аномалий. Инструмент: list/dict.",
+              "xp": 120,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "stage0/m09_python_loops_collections"
+            },
+            {
+              "id": "m10_python_functions_json",
+              "number": 20,
+              "title": "Функции, файлы и JSON",
+              "summary": "Декомпозиция кода и сохранение отчётов. Инструмент: json/pathlib.",
+              "xp": 120,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "stage0/m10_python_functions_json"
+            },
+            {
+              "id": "m11_python_exceptions_oop",
+              "number": 21,
+              "title": "Исключения и основы ООП",
+              "summary": "try/except и класс LogEntry. Инструмент: Python OOP.",
+              "xp": 120,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "stage0/m11_python_exceptions_oop"
+            },
+            {
+              "id": "t2_l06",
+              "number": 22,
+              "title": "Кортежи и множества (set)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l07",
+              "number": 23,
+              "title": "Срезы и генераторы списков",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l08",
+              "number": 24,
+              "title": "Аргументы *args и **kwargs",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l09",
+              "number": 25,
+              "title": "Модули и пакеты Python",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l10",
+              "number": 26,
+              "title": "Виртуальные окружения venv",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l11",
+              "number": 27,
+              "title": "Регулярные выражения (re)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l12",
+              "number": 28,
+              "title": "Дата и время (datetime)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l13",
+              "number": 29,
+              "title": "Работа с CSV и TSV",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l14",
+              "number": 30,
+              "title": "Логирование (logging)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l15",
+              "number": 31,
+              "title": "Консольные утилиты (argparse)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l16",
+              "number": 32,
+              "title": "Типизация (typing / dataclass)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l17",
+              "number": 33,
+              "title": "Итераторы и генераторы",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l18",
+              "number": 34,
+              "title": "Декораторы и замыкания",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l19",
+              "number": 35,
+              "title": "Контекстные менеджеры (with)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l20",
+              "number": 36,
+              "title": "Модульное тестирование (pytest)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l21",
+              "number": 37,
+              "title": "Профилирование и cProfile",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l22",
+              "number": 38,
+              "title": "HTTP-клиенты и API",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l23",
+              "number": 39,
+              "title": "Асинхронность (asyncio)",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l24",
+              "number": 40,
+              "title": "Архитектура чистого кода",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t2_l25",
+              "number": 41,
+              "title": "Мини-проект: CLI-сканер отчётов",
+              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "xp": 140,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "m12_stage2_exam_log_analyzer",
+              "number": 42,
+              "title": "Экзамен Этапа 2: Анализатор логов",
+              "summary": "Итоговая утилита парсинга логов, защиты от шума и JSON-отчёта.",
+              "xp": 250,
+              "kind": "exam",
+              "language": "python",
+              "mission_path": "stage0/m12_stage2_exam_log_analyzer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "БАКАЛАВРИАТ (ФУНДАМЕНТ)",
+      "subtitle": "Алгоритмы, Git/SQL, ОС/C и компьютерные сети",
+      "stages": [
+        {
+          "id": 3,
+          "tier": 1,
+          "title": "Алгоритмы, структуры данных и дискретная математика",
+          "subtitle": "20 уроков + экзамен · O(n), графы, деревья, логика, модульная арифметика",
+          "modules": [
+            {
+              "id": "t3_l01",
+              "number": 43,
+              "title": "Оценка сложности O(1)/O(n)/O(log n)",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l02",
+              "number": 44,
+              "title": "Массивы и связные списки",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l03",
+              "number": 45,
+              "title": "Стек и очередь",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l04",
+              "number": 46,
+              "title": "Хэш-таблицы и коллизии",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l05",
+              "number": 47,
+              "title": "Сортировки слиянием и быстрая",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l06",
+              "number": 48,
+              "title": "Бинарный поиск и границы",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l07",
+              "number": 49,
+              "title": "Бинарные деревья (BST)",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l08",
+              "number": 50,
+              "title": "Куча и очередь с приоритетом",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l09",
+              "number": 51,
+              "title": "Графы: представления и BFS",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l10",
+              "number": 52,
+              "title": "Графы: DFS и циклы",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l11",
+              "number": 53,
+              "title": "Кратчайшие пути (Дейкстра)",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l12",
+              "number": 54,
+              "title": "Динамическое программирование",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l13",
+              "number": 55,
+              "title": "Жадные алгоритмы",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l14",
+              "number": 56,
+              "title": "Булева алгебра и логика",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l15",
+              "number": 57,
+              "title": "Теория множеств и отношения",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l16",
+              "number": 58,
+              "title": "Комбинаторика и энтропия",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l17",
+              "number": 59,
+              "title": "Основы теории вероятностей",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l18",
+              "number": 60,
+              "title": "Модульная арифметика",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l19",
+              "number": 61,
+              "title": "Алгоритм Евклида и простые числа",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_l20",
+              "number": 62,
+              "title": "Практика: оптимизация парсера",
+              "summary": "Тема: Алгоритмы, структуры данных и дискретная математика. Навык и инструмент: PYTHON.",
+              "xp": 190,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t3_exam",
+              "number": 63,
+              "title": "Экзамен Этапа 3: Алгоритмы, структуры данных и дискретная математика",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Алгоритмы, структуры данных и дискретная математика».",
+              "xp": 500,
+              "kind": "exam",
+              "language": "python",
+              "docker_image": "zdp/track3-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "tier": 1,
+          "title": "Git, инженерия и базы данных / SQL",
+          "subtitle": "15 уроков + экзамен · Ветки, ревью, схемы БД, индексы, транзакции",
+          "modules": [
+            {
+              "id": "t4_l01",
+              "number": 64,
+              "title": "Git: init, status, add, commit",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l02",
+              "number": 65,
+              "title": "Ветки и слияние (branch/merge)",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l03",
+              "number": 66,
+              "title": "Разрешение merge-конфликтов",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l04",
+              "number": 67,
+              "title": "Rebase, cherry-pick и stash",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l05",
+              "number": 68,
+              "title": "Code Review и Pull Requests",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l06",
+              "number": 69,
+              "title": "Поиск секретов в Git-истории",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l07",
+              "number": 70,
+              "title": "Реляционные БД и нормализация",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l08",
+              "number": 71,
+              "title": "SQL: SELECT, WHERE, ORDER BY",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l09",
+              "number": 72,
+              "title": "SQL: JOIN и связи таблиц",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l10",
+              "number": 73,
+              "title": "SQL: GROUP BY и агрегаты",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l11",
+              "number": 74,
+              "title": "Индексы и план запроса EXPLAIN",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l12",
+              "number": 75,
+              "title": "Транзакции и уровни изоляции",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l13",
+              "number": 76,
+              "title": "[TOOL] SQLite в Python (параметры)",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l14",
+              "number": 77,
+              "title": "Миграции схем БД",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_l15",
+              "number": 78,
+              "title": "Бэкап и аудит прав БД",
+              "summary": "Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.",
+              "xp": 190,
+              "kind": "code",
+              "language": "sql",
+              "docker_image": ""
+            },
+            {
+              "id": "t4_exam",
+              "number": 79,
+              "title": "Экзамен Этапа 4: Git, инженерия и базы данных / SQL",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Git, инженерия и базы данных / SQL».",
+              "xp": 500,
+              "kind": "exam",
+              "language": "sql",
+              "docker_image": "zdp/track4-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "tier": 1,
+          "title": "Архитектура ОС и системное программирование на C",
+          "subtitle": "20 уроков + экзамен · Память, стек/куча, syscalls, потоки, ASan",
+          "modules": [
+            {
+              "id": "t5_l01",
+              "number": 80,
+              "title": "Архитектура CPU и регистры",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l02",
+              "number": 81,
+              "title": "Виртуальная память и страницы",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l03",
+              "number": 82,
+              "title": "Процессы, fork и exec",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l04",
+              "number": 83,
+              "title": "Сигналы и демоны Linux",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l05",
+              "number": 84,
+              "title": "[TOOL] Системные вызовы и strace",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l06",
+              "number": 85,
+              "title": "Файловые дескрипторы и /proc",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l07",
+              "number": 86,
+              "title": "Основы языка C: типы и указатели",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l08",
+              "number": 87,
+              "title": "Массивы, строки и границы",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l09",
+              "number": 88,
+              "title": "Стек вызовов и соглашения",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l10",
+              "number": 89,
+              "title": "Динамическая память malloc/free",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l11",
+              "number": 90,
+              "title": "Утечки памяти и Valgrind",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l12",
+              "number": 91,
+              "title": "AddressSanitizer (ASan) и UBSan",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l13",
+              "number": 92,
+              "title": "Структуры и битовые поля",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l14",
+              "number": 93,
+              "title": "Системный ввод-вывод read/write",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l15",
+              "number": 94,
+              "title": "Потоки POSIX (pthreads)",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l16",
+              "number": 95,
+              "title": "Мьютексы и deadlock",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l17",
+              "number": 96,
+              "title": "Каналы (pipes) и IPC",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l18",
+              "number": 97,
+              "title": "Состояние гонки и атомики",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l19",
+              "number": 98,
+              "title": "Права, capabilities и seccomp",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_l20",
+              "number": 99,
+              "title": "[TOOL] Отладка в GDB",
+              "summary": "Тема: Архитектура ОС и системное программирование на C. Навык и инструмент: C.",
+              "xp": 190,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t5_exam",
+              "number": 100,
+              "title": "Экзамен Этапа 5: Архитектура ОС и системное программирование на C",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Архитектура ОС и системное программирование на C».",
+              "xp": 500,
+              "kind": "exam",
+              "language": "c",
+              "docker_image": "zdp/track5-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "tier": 1,
+          "title": "Компьютерные сети и анализ трафика",
+          "subtitle": "20 уроков + экзамен · TCP/IP, CIDR, DNS, HTTP, TLS 1.3, PCAP/tshark",
+          "modules": [
+            {
+              "id": "t6_l01",
+              "number": 101,
+              "title": "Модель OSI и TCP/IP",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l02",
+              "number": 102,
+              "title": "IPv4, маски и CIDR",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l03",
+              "number": 103,
+              "title": "Подсети и маршрутизация",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l04",
+              "number": 104,
+              "title": "ARP и локальная сеть",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l05",
+              "number": 105,
+              "title": "ICMP и диагностика (ping/trace)",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l06",
+              "number": 106,
+              "title": "DNS: записи и кэширование",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l07",
+              "number": 107,
+              "title": "TCP: 3-way handshake и флаги",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l08",
+              "number": 108,
+              "title": "UDP и протоколы реального времени",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l09",
+              "number": 109,
+              "title": "HTTP/1.1 и HTTP/2",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l10",
+              "number": 110,
+              "title": "Сокеты на Python (TCP/UDP)",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l11",
+              "number": 111,
+              "title": "[TOOL] Захват пакетов: tcpdump",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l12",
+              "number": 112,
+              "title": "[TOOL] Анализ дампов: tshark и PCAP",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l13",
+              "number": 113,
+              "title": "TLS 1.3 и рукопожатие",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l14",
+              "number": 114,
+              "title": "Сертификаты X.509 и цепочки",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l15",
+              "number": 115,
+              "title": "SSH и безопасные туннели",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l16",
+              "number": 116,
+              "title": "NAT и проброс портов",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l17",
+              "number": 117,
+              "title": "[TOOL] iptables и nftables",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l18",
+              "number": 118,
+              "title": "Сигнатуры IDS (Suricata)",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l19",
+              "number": 119,
+              "title": "Обнаружение сканирования в логах",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_l20",
+              "number": 120,
+              "title": "Триаж сетевого инцидента",
+              "summary": "Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.",
+              "xp": 190,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t6_exam",
+              "number": 121,
+              "title": "Экзамен Этапа 6: Компьютерные сети и анализ трафика",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Компьютерные сети и анализ трафика».",
+              "xp": 500,
+              "kind": "exam",
+              "language": "bash",
+              "docker_image": "zdp/track6-exam:latest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "ИНЖЕНЕР БЕЗОПАСНОСТИ",
+      "subtitle": "Веб/AppSec и прикладная криптография",
+      "stages": [
+        {
+          "id": 7,
+          "tier": 2,
+          "title": "Веб-разработка и AppSec: Red & Blue",
+          "subtitle": "25 уроков + экзамен · FastAPI, SQLi, XSS, CSRF, SSRF, JWT, IDOR, патчинг",
+          "modules": [
+            {
+              "id": "t7_l01",
+              "number": 122,
+              "title": "Архитектура веб-сервиса",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l02",
+              "number": 123,
+              "title": "FastAPI: маршруты и схемы",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l03",
+              "number": 124,
+              "title": "Аутентификация и сессии",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l04",
+              "number": 125,
+              "title": "Cookie flags (HttpOnly/SameSite)",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l05",
+              "number": 126,
+              "title": "[TOOL] SQLi: причины и параметризация",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l06",
+              "number": 127,
+              "title": "ORM и безопасные запросы",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l07",
+              "number": 128,
+              "title": "XSS: отражённый и хранимый",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l08",
+              "number": 129,
+              "title": "Экранирование шаблонов и CSP",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l09",
+              "number": 130,
+              "title": "CSRF: токены и защита форм",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l10",
+              "number": 131,
+              "title": "SSRF и allowlist адресов",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l11",
+              "number": 132,
+              "title": "IDOR и проверка владения",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l12",
+              "number": 133,
+              "title": "Broken Access Control (RBAC)",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l13",
+              "number": 134,
+              "title": "Загрузка файлов и Path Traversal",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l14",
+              "number": 135,
+              "title": "Десериализация и RCE-риски",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l15",
+              "number": 136,
+              "title": "JWT: подпись, exp, aud, ротация",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l16",
+              "number": 137,
+              "title": "OAuth2 / OIDC поток",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l17",
+              "number": 138,
+              "title": "Rate limiting и защита от brute-force",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l18",
+              "number": 139,
+              "title": "Race Conditions в API",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l19",
+              "number": 140,
+              "title": "CORS и заголовки безопасности",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l20",
+              "number": 141,
+              "title": "Безопасность GraphQL и REST",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l21",
+              "number": 142,
+              "title": "SAST и аудит зависимостей",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l22",
+              "number": 143,
+              "title": "DAST в изолированном стенде",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_l23",
+              "number": 144,
+              "title": "Написание unit-тестов патчей",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l24",
+              "number": 145,
+              "title": "Логирование событий безопасности",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t7_l25",
+              "number": 146,
+              "title": "Подготовка отчёта AppSec",
+              "summary": "Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track7:latest"
+            },
+            {
+              "id": "t7_exam",
+              "number": 147,
+              "title": "Экзамен Этапа 7: Веб-разработка и AppSec",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Веб-разработка и AppSec: Red & Blue».",
+              "xp": 650,
+              "kind": "exam",
+              "language": "python",
+              "docker_image": "zdp/track7-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "tier": 2,
+          "title": "Прикладная и математическая криптография",
+          "subtitle": "20 уроков + экзамен · AES-GCM, RSA/ECC, Argon2id, PKI/mTLS",
+          "modules": [
+            {
+              "id": "t8_l01",
+              "number": 148,
+              "title": "Base64 vs Hash vs Cipher",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track8:latest"
+            },
+            {
+              "id": "t8_l02",
+              "number": 149,
+              "title": "Хэш-функции SHA-256/SHA-3",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l03",
+              "number": 150,
+              "title": "Коллизии и длина хэша",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l04",
+              "number": 151,
+              "title": "HMAC и аутентификация сообщений",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track8:latest"
+            },
+            {
+              "id": "t8_l05",
+              "number": 152,
+              "title": "Поточные и блочные шифры",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l06",
+              "number": 153,
+              "title": "AES-ECB: почему это опасно",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l07",
+              "number": 154,
+              "title": "AES-CBC и padding oracle",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track8:latest"
+            },
+            {
+              "id": "t8_l08",
+              "number": 155,
+              "title": "AES-GCM и AEAD-схемы",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l09",
+              "number": 156,
+              "title": "Роль IV и nonce",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l10",
+              "number": 157,
+              "title": "Генерация случайности (CSPRNG)",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track8:latest"
+            },
+            {
+              "id": "t8_l11",
+              "number": 158,
+              "title": "Асимметрия: основы RSA",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l12",
+              "number": 159,
+              "title": "Эллиптические кривые (ECC)",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l13",
+              "number": 160,
+              "title": "Обмен ключами ECDH",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track8:latest"
+            },
+            {
+              "id": "t8_l14",
+              "number": 161,
+              "title": "Цифровые подписи Ed25519",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l15",
+              "number": 162,
+              "title": "[TOOL] Argon2id / scrypt для паролей",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l16",
+              "number": 163,
+              "title": "Соль и перец в хранении",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track8:latest"
+            },
+            {
+              "id": "t8_l17",
+              "number": 164,
+              "title": "Timing attacks и hmac.compare_digest",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l18",
+              "number": 165,
+              "title": "PKI и удостоверяющий центр",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_l19",
+              "number": 166,
+              "title": "[TOOL] Взаимная аутентификация mTLS",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track8:latest"
+            },
+            {
+              "id": "t8_l20",
+              "number": 167,
+              "title": "Аудит криптографических протоколов",
+              "summary": "Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.",
+              "xp": 240,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t8_exam",
+              "number": 168,
+              "title": "Экзамен Этапа 8: Прикладная и математическая криптография",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Прикладная и математическая криптография».",
+              "xp": 650,
+              "kind": "exam",
+              "language": "python",
+              "docker_image": "zdp/track8-exam:latest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "МАГИСТРАТУРА",
+      "subtitle": "Реверс, Malware Analysis, Cloud/DevSecOps, DFIR и защита",
+      "stages": [
+        {
+          "id": 9,
+          "tier": 3,
+          "title": "Реверс-инжиниринг и бинарная эксплуатация",
+          "subtitle": "20 уроков + экзамен · x86-64 asm, ASLR/NX/Canary, CFI, фаззинг",
+          "modules": [
+            {
+              "id": "t9_l01",
+              "number": 169,
+              "title": "[TOOL] Формат ELF и секции",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "c",
+              "docker_image": "zdp/track9:latest"
+            },
+            {
+              "id": "t9_l02",
+              "number": 170,
+              "title": "[TOOL] Инструменты readelf/objdump/nm",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l03",
+              "number": 171,
+              "title": "Основы x86-64 ассемблера",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l04",
+              "number": 172,
+              "title": "Регистры и флаги процессора",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "c",
+              "docker_image": "zdp/track9:latest"
+            },
+            {
+              "id": "t9_l05",
+              "number": 173,
+              "title": "Стек-фрейм и вызовы функций",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l06",
+              "number": 174,
+              "title": "Условные переходы и циклы",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l07",
+              "number": 175,
+              "title": "Чтение декомпилированного кода",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "c",
+              "docker_image": "zdp/track9:latest"
+            },
+            {
+              "id": "t9_l08",
+              "number": 176,
+              "title": "Безопасные практики C vs strcpy",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l09",
+              "number": 177,
+              "title": "ASLR и PIE в Linux",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l10",
+              "number": 178,
+              "title": "NX/DEP и стек без исполнения",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "c",
+              "docker_image": "zdp/track9:latest"
+            },
+            {
+              "id": "t9_l11",
+              "number": 179,
+              "title": "Stack Canary и защита возврата",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l12",
+              "number": 180,
+              "title": "RELRO и таблицы GOT/PLT",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l13",
+              "number": 181,
+              "title": "Format String: причины и аудит",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "c",
+              "docker_image": "zdp/track9:latest"
+            },
+            {
+              "id": "t9_l14",
+              "number": 182,
+              "title": "Control-Flow Integrity (CFI)",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l15",
+              "number": 183,
+              "title": "[TOOL] Динамический анализ в GDB",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l16",
+              "number": 184,
+              "title": "Фаззинг парсеров (AFL++/libFuzzer)",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "c",
+              "docker_image": "zdp/track9:latest"
+            },
+            {
+              "id": "t9_l17",
+              "number": 185,
+              "title": "Анализ сбоев и crash triage",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l18",
+              "number": 186,
+              "title": "Аудит библиотек без исходников",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_l19",
+              "number": 187,
+              "title": "Исправление бинарных дефектов",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "c",
+              "docker_image": "zdp/track9:latest"
+            },
+            {
+              "id": "t9_l20",
+              "number": 188,
+              "title": "Отчёт бинарного аудитора",
+              "summary": "Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.",
+              "xp": 290,
+              "kind": "code",
+              "language": "c",
+              "docker_image": ""
+            },
+            {
+              "id": "t9_exam",
+              "number": 189,
+              "title": "Экзамен Этапа 9: Реверс-инжиниринг и бинарная эксплуатация",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Реверс-инжиниринг и бинарная эксплуатация».",
+              "xp": 800,
+              "kind": "exam",
+              "language": "c",
+              "docker_image": "zdp/track9-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "tier": 3,
+          "title": "Анализ вредоносного ПО / Malware Analysis",
+          "subtitle": "15 уроков + экзамен · Статический анализ, ELF/PE, YARA, песочница",
+          "modules": [
+            {
+              "id": "t10_l01",
+              "number": 190,
+              "title": "Правила работы в песочнице",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track10:latest"
+            },
+            {
+              "id": "t10_l02",
+              "number": 191,
+              "title": "Триаж файла: тип и хэши",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l03",
+              "number": 192,
+              "title": "Анализ строк и энтропии",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l04",
+              "number": 193,
+              "title": "[TOOL] Секции ELF/PE и импорты",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track10:latest"
+            },
+            {
+              "id": "t10_l05",
+              "number": 194,
+              "title": "Упаковщики и обфускация",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l06",
+              "number": 195,
+              "title": "Индикаторы компрометации (IoC)",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l07",
+              "number": 196,
+              "title": "[TOOL] Написание правил YARA",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track10:latest"
+            },
+            {
+              "id": "t10_l08",
+              "number": 197,
+              "title": "Мониторинг процессов и сети",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l09",
+              "number": 198,
+              "title": "Анализ скриптов и загрузчиков",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l10",
+              "number": 199,
+              "title": "Поведенческий анализ ВПО",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track10:latest"
+            },
+            {
+              "id": "t10_l11",
+              "number": 200,
+              "title": "Механизмы закрепления в ОС",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l12",
+              "number": 201,
+              "title": "Сетевые артефакты (DNS/TLS)",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l13",
+              "number": 202,
+              "title": "Сопоставление с MITRE ATT&CK",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track10:latest"
+            },
+            {
+              "id": "t10_l14",
+              "number": 203,
+              "title": "Документирование анализа",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_l15",
+              "number": 204,
+              "title": "Финальный отчёт Malware Analyst",
+              "summary": "Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t10_exam",
+              "number": 205,
+              "title": "Экзамен Этапа 10: Анализ вредоносного ПО / Malware Analysis",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Анализ вредоносного ПО / Malware Analysis».",
+              "xp": 800,
+              "kind": "exam",
+              "language": "bash",
+              "docker_image": "zdp/track10-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "tier": 3,
+          "title": "Cloud, Docker/Kubernetes и DevSecOps",
+          "subtitle": "15 уроков + экзамен · Hardening, SBOM, CI/CD, секреты, RBAC",
+          "modules": [
+            {
+              "id": "t11_l01",
+              "number": 206,
+              "title": "Изоляция Docker: namespaces/cgroups",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track11:latest"
+            },
+            {
+              "id": "t11_l02",
+              "number": 207,
+              "title": "Hardening Dockerfile (non-root)",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l03",
+              "number": 208,
+              "title": "Capabilities и seccomp-профили",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l04",
+              "number": 209,
+              "title": "Read-only FS и tmpfs",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track11:latest"
+            },
+            {
+              "id": "t11_l05",
+              "number": 210,
+              "title": "Сканирование образов контейнеров",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l06",
+              "number": 211,
+              "title": "Секреты и KMS/Vault",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l07",
+              "number": 212,
+              "title": "Сетевые политики контейнеров",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track11:latest"
+            },
+            {
+              "id": "t11_l08",
+              "number": 213,
+              "title": "Основы безопасности Kubernetes",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l09",
+              "number": 214,
+              "title": "RBAC и ServiceAccounts",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l10",
+              "number": 215,
+              "title": "Pod Security Standards",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track11:latest"
+            },
+            {
+              "id": "t11_l11",
+              "number": 216,
+              "title": "Безопасность CI/CD пайплайнов",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l12",
+              "number": 217,
+              "title": "SBOM и аудит цепочки поставок",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l13",
+              "number": 218,
+              "title": "Подпись артефактов (Sigstore)",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/track11:latest"
+            },
+            {
+              "id": "t11_l14",
+              "number": 219,
+              "title": "Policy-as-Code (OPA/Gatekeeper)",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_l15",
+              "number": 220,
+              "title": "Cloud IAM и минимальные привилегии",
+              "summary": "Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.",
+              "xp": 290,
+              "kind": "terminal",
+              "language": "bash",
+              "docker_image": ""
+            },
+            {
+              "id": "t11_exam",
+              "number": 221,
+              "title": "Экзамен Этапа 11: Cloud, Docker/Kubernetes и DevSecOps",
+              "summary": "Итоговая комплексная проверка всех навыков темы «Cloud, Docker/Kubernetes и DevSecOps».",
+              "xp": 800,
+              "kind": "exam",
+              "language": "bash",
+              "docker_image": "zdp/track11-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "tier": 3,
+          "title": "DFIR, SIEM, Threat Modeling и магистерская защита",
+          "subtitle": "15 уроков + дипломный полигон · Расследования, MITRE ATT&CK, STRIDE",
+          "modules": [
+            {
+              "id": "t12_l01",
+              "number": 222,
+              "title": "Процесс реагирования на инциденты",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track12:latest"
+            },
+            {
+              "id": "t12_l02",
+              "number": 223,
+              "title": "Сохранение улик и цепочка владения",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l03",
+              "number": 224,
+              "title": "Таймлайн событий Linux",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l04",
+              "number": 225,
+              "title": "Форензика логов auth/syslog",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track12:latest"
+            },
+            {
+              "id": "t12_l05",
+              "number": 226,
+              "title": "Анализ памяти (основы Volatility)",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l06",
+              "number": 227,
+              "title": "Артефакты браузеров и пользователей",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l07",
+              "number": 228,
+              "title": "Архитектура SIEM и сбор логов",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track12:latest"
+            },
+            {
+              "id": "t12_l08",
+              "number": 229,
+              "title": "Нормализация и обогащение событий",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l09",
+              "number": 230,
+              "title": "Правила корреляции и детекты",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l10",
+              "number": 231,
+              "title": "Триаж алертов и ложные срабатывания",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track12:latest"
+            },
+            {
+              "id": "t12_l11",
+              "number": 232,
+              "title": "Матрица MITRE ATT&CK на практике",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l12",
+              "number": 233,
+              "title": "Построение DFD-диаграмм",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l13",
+              "number": 234,
+              "title": "Threat Modeling по методу STRIDE",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/track12:latest"
+            },
+            {
+              "id": "t12_l14",
+              "number": 235,
+              "title": "Приоритизация рисков и контроль",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_l15",
+              "number": 236,
+              "title": "Структура Incident Report",
+              "summary": "Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент: PYTHON.",
+              "xp": 290,
+              "kind": "code",
+              "language": "python",
+              "docker_image": ""
+            },
+            {
+              "id": "t12_exam",
+              "number": 237,
+              "title": "Экзамен Этапа 12: Дипломный полигон",
+              "summary": "Итоговая комплексная проверка всех навыков темы «DFIR, SIEM, Threat Modeling и магистерская защита».",
+              "xp": 800,
+              "kind": "exam",
+              "language": "python",
+              "docker_image": "zdp/track12-exam:latest"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "tier": 3,
+          "title": "Red Team / Ethical Hacking ([RED] + [BLUE])",
+          "subtitle": "16 парных уроков: механика атак в песочнице + защита",
+          "modules": [
+            {
+              "id": "rt_ssti",
+              "number": 238,
+              "title": "[RED] Server-Side Template Injection (SSTI)",
+              "summary": "Веб/API · [BLUE] отключение eval в шаблонах и строгая песочница.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_lfi",
+              "number": 239,
+              "title": "[RED] Path Traversal и LFI",
+              "summary": "Веб/API · [BLUE] нормализация пути (resolve) и allowlist файлов.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_xxe",
+              "number": 240,
+              "title": "[RED] XXE в XML-парсерах",
+              "summary": "Веб/API · [BLUE] отключение внешних сущностей DTD.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_deser",
+              "number": 241,
+              "title": "[RED] Небезопасная десериализация",
+              "summary": "Веб/API · [BLUE] отказ от pickle для недоверенных данных (JSON).",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_proto",
+              "number": 242,
+              "title": "[RED] Prototype Pollution (основы)",
+              "summary": "Веб/API · [BLUE] валидация ключей и запрет __proto__.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_waf",
+              "number": 243,
+              "title": "[RED] Обход наивных WAF-фильтров",
+              "summary": "Веб/API · [BLUE] защита на уровне логики и параметризации, не regex.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_ssrf",
+              "number": 244,
+              "title": "[RED] SSRF к внутренним сервисам",
+              "summary": "Веб/API · [BLUE] allowlist доменов и блокировка private IP.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_suid",
+              "number": 245,
+              "title": "[RED] SUID / SGID и sudo -l в Linux",
+              "summary": "Системы · [BLUE] аудит прав find -perm и принцип least privilege.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_cron",
+              "number": 246,
+              "title": "[RED] Небезопасные cron-задачи",
+              "summary": "Системы · [BLUE] строгие права root-only на скрипты расписания.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_path",
+              "number": 247,
+              "title": "[RED] Основы PATH hijacking",
+              "summary": "Системы · [BLUE] абсолютные пути в системных скриптах.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_secrets",
+              "number": 248,
+              "title": "[RED] Секреты в env и истории bash/git",
+              "summary": "Системы · [BLUE] ротация ключей и сканеры секретов в CI.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_arp",
+              "number": 249,
+              "title": "[RED] ARP-спуфинг (анализ дампа)",
+              "summary": "Сети · [BLUE] DAI и мониторинг смены MAC-адресов.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_pivot",
+              "number": 250,
+              "title": "[RED] SSH tunneling и Pivoting на NetMap",
+              "summary": "Сети · [BLUE] сегментация и аудит SSH-доступа.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "bash",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_jwt",
+              "number": 251,
+              "title": "[RED] Слабые JWT-секреты",
+              "summary": "Крипто · [BLUE] RS256/EdDSA или стойкий случайный секрет.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_padding",
+              "number": 252,
+              "title": "[RED] Padding Oracle (принцип)",
+              "summary": "Крипто · [BLUE] переход на AEAD (AES-GCM).",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            },
+            {
+              "id": "rt_nonce",
+              "number": 253,
+              "title": "[RED] Повтор nonce в AES-GCM",
+              "summary": "Крипто · [BLUE] уникальные nonce на каждом шифровании.",
+              "xp": 320,
+              "kind": "docker",
+              "language": "python",
+              "docker_image": "zdp/red-blue-lab:latest"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

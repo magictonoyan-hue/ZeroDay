@@ -1,0 +1,51 @@
+id: t1_l11_env_vars
+number: 11
+tier: 0
+stage: 1
+title: 'Переменные окружения: env, export, $PATH'
+summary: 'Как программы получают настройки и ищут исполняемые файлы. Инструмент: env/export.'
+xp: 130
+kind: terminal
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'Как программы получают настройки и ищут исполняемые файлы. Инструмент: env/export.
+
+
+    Работай прямо во вкладке Lab / Terminal или запусти команды из Code IDE.'
+  bachelor: 'Практическое задание по теме «Переменные окружения: env, export, $PATH».
+    Как программы получают настройки и ищут исполняемые файлы. Инструмент: env/export.'
+  master: 'Выполни задачу «Переменные окружения: env, export, $PATH» воспроизводимо
+    и чисто, затем запусти verify.py.'
+diagram: '[lab/] ---> [ Переменные окружения ] ---> [verify.py]'
+goal:
+  zero: Задай переменную `APP_MODE=production` и запиши строку `MODE=production` в
+    `mode.txt`.
+  bachelor: Задай переменную `APP_MODE=production` и запиши строку `MODE=production`
+    в `mode.txt`.
+  master: Задай переменную `APP_MODE=production` и запиши строку `MODE=production`
+    в `mode.txt`.
+checklist:
+- Осмотреть файлы в лаборатории (`ls -la`)
+- Выполнить команду в терминале или Code IDE
+- Нажать «ПРОВЕРИТЬ»
+glossary:
+- term: Переменные окружения
+  def: 'Как программы получают настройки и ищут исполняемые файлы. Инструмент: env/export.'
+hints:
+- 'Попробуй шаблон из Code IDE: `export APP_MODE=production`'
+- Проверь результат командой `ls -la` или `cat`.
+starter_code: 'export APP_MODE=production
+
+  echo "MODE=$APP_MODE" > mode.txt
+
+  '
+blocks:
+  simple: 'Как программы получают настройки и ищут исполняемые файлы. Инструмент:
+    env/export. Эта команда помогает быстрее и безопаснее работать с файлами и логами
+    в терминале.'
+  real_life: 'Инженер открывает рабочую директорию, применяет инструмент темы «Переменные
+    окружения: env, export, $PATH» и сохраняет проверяемый артефакт для отчёта или
+    следующей ступени обработки.'
+  examples: "Пример:\n  export APP_MODE=production\n\nТипичная ошибка новичка: забыть\
+    \ проверить текущий каталог (`pwd` / `ls -la`) перед выполнением команды."

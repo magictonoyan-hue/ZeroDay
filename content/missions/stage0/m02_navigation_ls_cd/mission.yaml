@@ -1,0 +1,69 @@
+id: m02_navigation_ls_cd
+number: 2
+tier: 0
+stage: 1
+title: 'Навигация: ls, cd, скрытые файлы'
+summary: Относительные и абсолютные пути, поиск скрытых файлов (.config) и копирование.
+xp: 120
+kind: terminal
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'В Linux файлы и папки, имя которых начинается с точки (например, `.secret`),
+    считаются **скрытыми**.
+
+    Обычный `ls` их не показывает — нужно добавить флаг `-a` (`ls -a` или `ls -la`).
+
+
+    • `cd папка` — войти в папку.
+
+    • `cd ..` — подняться на уровень выше.
+
+    • `cp откуда куда` — скопировать файл.'
+  bachelor: Dotfiles хранят пользовательскую конфигурацию. Используй `ls -la`, `cd`
+    с относительными путями (`./`, `..`) и `cp`.
+  master: Найди скрытый токен внутри вложенного каталога и сохрани его чистое значение
+    в `found_key.txt`.
+diagram: 'lab/
+
+  ├── archive/
+
+  │   └── .hidden_dir/
+
+  │       └── .token   <-- скрытый файл!
+
+  └── found_key.txt    <-- сохрани ключ сюда'
+goal:
+  zero: Найди скрытый файл `.token` в папке `archive/.hidden_dir/`, прочитай его и
+    запиши ключ в `found_key.txt` в корне лаборатории.
+  bachelor: Извлеки содержимое скрытого `.token` и скопируй/запиши его в `found_key.txt`.
+  master: Скопируй значение `.token` в `found_key.txt` без лишних строк и пробелов.
+checklist:
+- Зайти в `archive` через `cd archive`
+- Показать скрытые папки через `ls -la`
+- Прочитать `cat .hidden_dir/.token`
+- Записать ключ в `found_key.txt` в корне лаборатории
+glossary:
+- term: Скрытый файл (dotfile)
+  def: Файл в Linux, имя которого начинается с точки `.`.
+- term: cd ..
+  def: Переход в родительскую (вышестоящую) папку.
+- term: Флаг -a
+  def: Опция команды `ls`, которая включает показ скрытых файлов.
+- term: cp
+  def: Команда копирования файла или папки.
+hints:
+- Введи `ls -la archive` — увидишь папку `.hidden_dir`.
+- Выполни `cat archive/.hidden_dir/.token`.
+- 'Запиши ключ в файл: `cp archive/.hidden_dir/.token found_key.txt`.'
+starter_code: 'cp archive/.hidden_dir/.token found_key.txt
+
+  '
+blocks:
+  simple: 'Многие важные конфиги в Linux спрятаны: их имя начинается с точки (`.env`,
+    `.ssh`, `.token`). Обычный `ls` их не показывает — нужен флаг `-a`.'
+  real_life: При аудите приложения аналитик заходит в папку проекта через `cd`, включает
+    `ls -la`, чтобы не пропустить скрытые файлы конфигурации и секреты.
+  examples: "Пример:\n  ls -la archive\n  cat archive/.hidden_dir/.token\n  cp archive/.hidden_dir/.token\
+    \ found_key.txt\n\nТипичная ошибка новичка: думать, что папка пустая, не проверив\
+    \ `ls -la`."

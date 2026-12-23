@@ -1,0 +1,57 @@
+id: m05_processes_and_logs
+number: 5
+tier: 0
+stage: 1
+title: Процессы, потоки и системные логи
+summary: stdout/stderr, перенаправление > и >>, разбор событий сервиса.
+xp: 160
+kind: terminal
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'У каждой запущенной программы в Linux есть три потока:
+
+    • **stdin (0)** — вход (клавиатура/файл);
+
+    • **stdout (1)** — обычный вывод (`> out.txt`);
+
+    • **stderr (2)** — поток ошибок (`2> err.txt`).
+
+
+    Оператор `>` перезаписывает файл, а `>>` дописывает в конец.'
+  bachelor: 'Разделяй нормальный вывод и диагностику ошибок: `cmd > out.txt 2> err.txt`.'
+  master: Перенаправь stdout скрипта `service_sim.sh` в `stdout.log`, а stderr в `stderr.log`.
+diagram: "service_sim.sh\n   ├── fd 1 (stdout) ---> stdout.log\n   └── fd 2 (stderr)\
+  \ ---> stderr.log"
+goal:
+  zero: Запусти `bash service_sim.sh > stdout.log 2> stderr.log` и проверь оба файла
+    командой `cat`.
+  bachelor: Раздели потоки stdout и stderr скрипта `service_sim.sh` по файлам `stdout.log`
+    и `stderr.log`.
+  master: Выполни разделение потоков и проверь отсутствие строк ERROR в `stdout.log`.
+checklist:
+- Запустить `bash service_sim.sh` и увидеть вывод
+- Разделить потоки через `> stdout.log 2> stderr.log`
+- Прочитать `cat stdout.log` и `cat stderr.log`
+glossary:
+- term: stdout
+  def: Стандартный поток вывода (дескриптор 1).
+- term: stderr
+  def: Стандартный поток ошибок (дескриптор 2).
+- term: '>>'
+  def: Перенаправление с дозаписью в конец файла.
+hints:
+- 'Команда для разделения: `bash service_sim.sh > stdout.log 2> stderr.log`.'
+- 'После запуска проверь: `cat stderr.log`.'
+starter_code: 'bash service_sim.sh > stdout.log 2> stderr.log
+
+  '
+blocks:
+  simple: Каждая программа пишет обычный результат в один канал (`stdout`, 1), а ошибки
+    — в другой (`stderr`, 2). Их можно разделять, чтобы ошибки не тонули в обычном
+    выводе.
+  real_life: При запуске ночного скрипта нормальные логи идут в `stdout.log`, а сбои
+    — в отдельный `stderr.log`, по которому настроен алерт.
+  examples: "Пример:\n  bash service_sim.sh > stdout.log 2> stderr.log\n  cat stderr.log\n\
+    \nТипичная ошибка новичка: использовать `>` вместо `2>` и удивляться, что ошибки\
+    \ всё равно печатаются на экран."

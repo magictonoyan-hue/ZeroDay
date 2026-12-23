@@ -1,0 +1,46 @@
+id: m11_python_exceptions_oop
+number: 11
+tier: 0
+stage: 2
+title: Исключения и основы ООП
+summary: Обработка повреждённых строк через try/except и класс LogEntry.
+xp: 200
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Реальные логи часто содержат «битые» строки. Чтобы программа не падала, используй
+    `try / except`.
+
+    А **класс** (`class LogEntry:`) позволяет объединить данные (ip, status) и поведение
+    (`is_error()`) в один объект.'
+  bachelor: Реализуй класс `LogEntry` и фабричную функцию `parse_line(line) -> LogEntry
+    | None` с обработкой `ValueError`.
+  master: Строки с неверным количеством полей или нечисловым статусом должны безопасно
+    возвращать `None`.
+diagram: "LogEntry\n ├── ip: str\n ├── status: int\n └── is_error() -> bool  (status\
+  \ >= 400)"
+goal:
+  zero: Создай класс `LogEntry(ip, status)` с методом `is_error()` (`True`, если `status
+    >= 400`) и функцию `parse_line(line)`, которая разбирает строку `'10.0.0.1 404'`
+    (а на мусоре возвращает `None`).
+  bachelor: Реализуй `LogEntry` и безопасный `parse_line`.
+  master: Покрой битые строки (`''`, `'only_ip'`, `'10.0.0.1 abc'`, `'a b c'`) без
+    необработанных исключений.
+checklist:
+- Добавить поля `self.ip` и `self.status` в `__init__`
+- Реализовать метод `is_error(self) -> bool`
+- Обернуть `int(...)` в `try / except ValueError` внутри `parse_line`
+glossary:
+- term: Класс (class)
+  def: Чертёж для создания объектов с общими полями и методами.
+- term: try / except
+  def: Конструкция перехвата и безопасной обработки ошибок.
+hints:
+- 'Разбей строку: `parts = line.strip().split()`. Если `len(parts) != 2: return None`.'
+- 'Преобразуй статус: `try: code = int(parts[1]) except ValueError: return None`.'
+starter_code: "class LogEntry:\n    def __init__(self, ip: str, status: int) -> None:\n\
+  \        self.ip = ip\n        self.status = status\n\n    def is_error(self) ->\
+  \ bool:\n        # TODO: True, если status >= 400\n        return False\n\n\ndef\
+  \ parse_line(line: str) -> LogEntry | None:\n    # TODO: разбери строку вида '10.0.0.1\
+  \ 404', на ошибке верни None\n    return None\n"

@@ -1,0 +1,17 @@
+services:
+  lab:
+    build: .
+    image: zdp/template-lab:latest
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - isolated_lab
+    stdin_open: true
+    tty: true
+
+networks:
+  isolated_lab:
+    driver: bridge
+    internal: true

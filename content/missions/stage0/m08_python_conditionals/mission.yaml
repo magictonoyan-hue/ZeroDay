@@ -1,0 +1,46 @@
+id: m08_python_conditionals
+number: 8
+tier: 0
+stage: 2
+title: 'Условия: if / elif / else'
+summary: Классификация событий безопасности по уровню риска.
+xp: 140
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: "Условия позволяют программе принимать решения:\n```python\nif score >= 80:\n\
+    \    return 'HIGH'\nelif score >= 40:\n    return 'MEDIUM'\nelse:\n    return\
+    \ 'LOW'\n```\nПорядок проверок важен: всегда начинай с самого строгого порога!"
+  bachelor: Реализуй классификатор по порогам с корректным покрытием границ (`>=`).
+  master: Граничные значения `0, 39, 40, 79, 80, 100` должны обрабатываться точно;
+    отрицательные и >100 — `INVALID`.
+diagram: 'score -> [<0 or >100: INVALID] | [>=80: HIGH] | [>=40: MEDIUM] | [else:
+  LOW]'
+goal:
+  zero: 'Напиши функцию `classify_risk(score: int) -> str`:
+
+    • `< 0` или `> 100` → `''INVALID''`
+
+    • `>= 80` → `''HIGH''`
+
+    • `>= 40` → `''MEDIUM''`
+
+    • иначе → `''LOW''`'
+  bachelor: Верни `LOW`, `MEDIUM`, `HIGH` или `INVALID` по заданным диапазонам.
+  master: Обработай все граничные значения без пропусков.
+checklist:
+- Сначала проверить диапазон `< 0 or > 100`
+- Проверить `>= 80` и `>= 40`
+- Вернуть `'LOW'` в ветке `else`
+glossary:
+- term: if / elif / else
+  def: Условная конструкция ветвления в Python.
+- term: Граничное значение
+  def: Число ровно на стыке условий (например 40 или 80).
+hints:
+- 'Сначала отсей невалидные значения: `if score < 0 or score > 100: return ''INVALID''`.'
+- Далее используй `elif score >= 80:` и `elif score >= 40:`.
+starter_code: "def classify_risk(score: int) -> str:\n    # TODO: верни 'INVALID',\
+  \ 'HIGH', 'MEDIUM' или 'LOW'\n    pass\n\n\nif __name__ == '__main__':\n    for\
+  \ val in (-5, 10, 40, 85, 120):\n        print(val, '->', classify_risk(val))\n"

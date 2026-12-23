@@ -1,0 +1,65 @@
+id: m04_permissions_chmod
+number: 4
+tier: 0
+stage: 1
+title: 'Права доступа: chmod и rwx'
+summary: Как Linux защищает файлы (владелец/группа/остальные) и запуск скриптов.
+xp: 150
+kind: terminal
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'В Linux у каждого файла есть три типа прав:
+
+    • **r** (read, 4) — можно читать;
+
+    • **w** (write, 2) — можно менять;
+
+    • **x** (execute, 1) — можно запускать как программу.
+
+
+    Команда `chmod +x script.sh` делает скрипт исполняемым.'
+  bachelor: 'Восьмеричная запись: `755` = `rwxr-xr-x`, `600` = `rw-------`. Выдай
+    минимально необходимые права.'
+  master: Сделай `check.sh` исполняемым и запусти его, чтобы он сгенерировал `verified.flag`.
+diagram: "  u (владелец)   g (группа)   o (остальные)\n  r w x (7)      r - x (5)\
+  \    r - x (5)"
+goal:
+  zero: '1. Сделай скрипт `check.sh` исполняемым: `chmod +x check.sh`.
+
+    2. Запусти его: `./check.sh`.
+
+    3. Он создаст `verified.flag` — нажми проверку.'
+  bachelor: Выдай `+x` для `check.sh` и выполни `./check.sh`.
+  master: Установи права `700` на `check.sh` (только владелец), запусти `./check.sh`
+    и проверь `verified.flag`.
+checklist:
+- 'Проверить текущие права: `ls -l check.sh`'
+- 'Выдать право на запуск: `chmod +x check.sh`'
+- 'Запустить скрипт: `./check.sh`'
+- Убедиться, что появился `verified.flag`
+glossary:
+- term: chmod
+  def: Команда изменения прав доступа к файлам и папкам.
+- term: rwx
+  def: Read (чтение), Write (запись), Execute (выполнение).
+- term: Shebang (#!/bin/bash)
+  def: Первая строка скрипта, указывающая какой интерпретатор его запустит.
+hints:
+- Введи `ls -l check.sh` — там нет буквы `x`.
+- 'Выполни `chmod +x check.sh` (для Master: `chmod 700 check.sh`).'
+- Теперь запусти скрипт командой `./check.sh`.
+starter_code: 'chmod 700 check.sh
+
+  ./check.sh
+
+  '
+blocks:
+  simple: Linux не даёт запускать любой текстовый файл как программу — это защита
+    от случайных и вредоносных запусков. Права `rwx` определяют, кто может читать,
+    менять и запускать файл.
+  real_life: Администратор создаёт скрипт проверки бэкапов, выставляет права `chmod
+    700 check.sh` (только владелец) и запускает его через `./check.sh`.
+  examples: "Пример:\n  ls -l check.sh\n  chmod +x check.sh\n  ./check.sh\n\nТипичная\
+    \ ошибка новичка: пытаться запустить `check.sh` без `./` впереди и без `+x` (получая\
+    \ `Permission denied`)."

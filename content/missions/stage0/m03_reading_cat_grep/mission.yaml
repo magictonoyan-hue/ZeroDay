@@ -1,0 +1,65 @@
+id: m03_reading_cat_grep
+number: 3
+tier: 0
+stage: 1
+title: 'Чтение и поиск: cat, head, tail, grep'
+summary: Фильтрация реальных текстовых логов с помощью grep и конвейеров (|).
+xp: 140
+kind: terminal
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'Когда лог-файл огромный, глазами искать ошибки невозможно. Для этого есть
+    **grep** — фильтр строк по шаблону.
+
+
+    • `grep "ERROR" app.log` — покажет только строки, где есть слово `ERROR`.
+
+    • `head -n 5 app.log` — первые 5 строк.
+
+    • `tail -n 5 app.log` — последние 5 строк.
+
+    • `|` (pipe, конвейер) — передаёт вывод одной команды на вход другой.'
+  bachelor: Комбинируй `grep`, `wc -l`, `head`, `tail` через конвейеры для быстрой
+    триаж-фильтрации логов.
+  master: Отфильтруй все строки уровня `CRITICAL` в `critical.log` и подсчитай их
+    количество в `count.txt`.
+diagram: "app.log ---> [ grep CRITICAL ] ---> critical.log\n                     \
+  \    └── | wc -l ---> count.txt"
+goal:
+  zero: '1. Найди все строки со словом `CRITICAL` в файле `app.log`.
+
+    2. Сохрани их в `critical.log` командой `grep "CRITICAL" app.log > critical.log`.
+
+    3. Нажми **ПРОВЕРИТЬ МИССИЮ**.'
+  bachelor: Сохрани все строки `CRITICAL` из `app.log` в `critical.log`.
+  master: Сохрани строки `CRITICAL` в `critical.log` и точное их число в `count.txt`.
+checklist:
+- 'Просмотреть первые строки: `head -n 5 app.log`'
+- 'Найти ошибки: `grep "CRITICAL" app.log`'
+- Сохранить результат в `critical.log`
+- 'Проверить файл: `cat critical.log`'
+glossary:
+- term: grep
+  def: Утилита поиска строк по тексту или регулярному выражению.
+- term: Pipe (|)
+  def: 'Конвейер: вывод левой команды становится входом правой.'
+- term: wc -l
+  def: Команда подсчёта количества строк.
+hints:
+- Попробуй `grep "CRITICAL" app.log` чтобы сначала увидеть строки на экране.
+- Добавь `> critical.log` в конец команды, чтобы сохранить вывод в файл.
+- 'Для `count.txt` в Master: `grep -c "CRITICAL" app.log > count.txt`.'
+starter_code: 'grep "CRITICAL" app.log > critical.log
+
+  grep -c "CRITICAL" app.log > count.txt
+
+  '
+blocks:
+  simple: 'Логи серверов могут весить гигабайты. `grep` работает как сито: ты задаёшь
+    слово (например, `CRITICAL`), и он мгновенно показывает только нужные строки.'
+  real_life: Во время инцидента SOC-аналитик не листает весь `app.log` глазами, а
+    фильтрует ошибки через `grep` и считает их количество конвейером `| wc -l`.
+  examples: "Пример:\n  grep \"CRITICAL\" app.log > critical.log\n  grep -c \"CRITICAL\"\
+    \ app.log\n\nТипичная ошибка новичка: перепутать регистр букв (`critical` вместо\
+    \ `CRITICAL` — если нужен без учёта регистра, добавь `-i`)."

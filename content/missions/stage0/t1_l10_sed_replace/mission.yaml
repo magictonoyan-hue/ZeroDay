@@ -1,0 +1,49 @@
+id: t1_l10_sed_replace
+number: 10
+tier: 0
+stage: 1
+title: 'Редактирование потоков: sed'
+summary: 'Массовая замена строк и маскирование секретов в конфигах. Инструмент: sed.'
+xp: 130
+kind: terminal
+language: bash
+target_file: solution.sh
+theory:
+  zero: 'Массовая замена строк и маскирование секретов в конфигах. Инструмент: sed.
+
+
+    Работай прямо во вкладке Lab / Terminal или запусти команды из Code IDE.'
+  bachelor: 'Практическое задание по теме «Редактирование потоков: sed». Массовая
+    замена строк и маскирование секретов в конфигах. Инструмент: sed.'
+  master: 'Выполни задачу «Редактирование потоков: sed» воспроизводимо и чисто, затем
+    запусти verify.py.'
+diagram: '[lab/] ---> [ Редактирование потоков ] ---> [verify.py]'
+goal:
+  zero: Замени все вхождения `SECRET_TOKEN` на `REDACTED` в `config.ini` и сохрани
+    в `config_safe.ini`.
+  bachelor: Замени все вхождения `SECRET_TOKEN` на `REDACTED` в `config.ini` и сохрани
+    в `config_safe.ini`.
+  master: Замени все вхождения `SECRET_TOKEN` на `REDACTED` в `config.ini` и сохрани
+    в `config_safe.ini`.
+checklist:
+- Осмотреть файлы в лаборатории (`ls -la`)
+- Выполнить команду в терминале или Code IDE
+- Нажать «ПРОВЕРИТЬ»
+glossary:
+- term: Редактирование потоков
+  def: 'Массовая замена строк и маскирование секретов в конфигах. Инструмент: sed.'
+hints:
+- 'Попробуй шаблон из Code IDE: `sed ''s/SECRET_TOKEN/REDACTED/g'' config.ini > config_safe.ini`'
+- Проверь результат командой `ls -la` или `cat`.
+starter_code: 'sed ''s/SECRET_TOKEN/REDACTED/g'' config.ini > config_safe.ini
+
+  '
+blocks:
+  simple: 'Массовая замена строк и маскирование секретов в конфигах. Инструмент: sed.
+    Эта команда помогает быстрее и безопаснее работать с файлами и логами в терминале.'
+  real_life: 'Инженер открывает рабочую директорию, применяет инструмент темы «Редактирование
+    потоков: sed» и сохраняет проверяемый артефакт для отчёта или следующей ступени
+    обработки.'
+  examples: "Пример:\n  sed 's/SECRET_TOKEN/REDACTED/g' config.ini > config_safe.ini\n\
+    \nТипичная ошибка новичка: забыть проверить текущий каталог (`pwd` / `ls -la`)\
+    \ перед выполнением команды."
