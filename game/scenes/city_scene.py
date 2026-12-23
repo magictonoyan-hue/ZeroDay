@@ -113,9 +113,11 @@ class CityScene:
             {"x": 1160.0, "y": 700.0, "dir": -1, "spd": 56.0, "col": (58, 70, 80), "umbrella": PALETTE["amber"]},
         ]
         self._cars = [
-            {"x": 200.0, "y": 608.0, "spd": 240.0, "base_spd": 240.0, "dir": 1, "col": PALETTE["cyan"], "w": 122},
-            {"x": 980.0, "y": 652.0, "spd": 290.0, "base_spd": 290.0, "dir": -1, "col": PALETTE["amber"], "w": 114},
+            {"x": 180.0, "y": 608.0, "spd": 240.0, "base_spd": 240.0, "dir": 1, "col": PALETTE["cyan"], "w": 264, "braking": False},
+            {"x": 960.0, "y": 652.0, "spd": 290.0, "base_spd": 290.0, "dir": -1, "col": PALETTE["amber"], "w": 236, "braking": False},
         ]
+        self._afterimages: list[dict] = []  # dodge dash ghosts
+        self._hitstop = 0.0
 
         # Atmosphere
         self._lamp_xs = (296, 628, 944)
@@ -146,7 +148,11 @@ class CityScene:
             for dir_k, cname in ((1, "car_cyan.png"), (-1, "car_amber.png")):
                 cp_car = resource_path("assets", "city", cname)
                 if cp_car.exists():
-                    self._car_pngs[dir_k] = pygame.image.load(str(cp_car)).convert_alpha()
+                    c_im = pygame.image.load(str(cp_car)).convert_alpha()
+                    self._car_pngs[dir_k] = c_im
+                    for car_obj in self._cars:
+                        if car_obj["dir"] == dir_k:
+                            car_obj["w"] = c_im.get_width()
         except Exception:
             pass
 
@@ -396,6 +402,7 @@ class CityScene:
             e["windup"] = 0.0
             e["x"] = max(self.MIN_X + 20, min(self.MAX_X - 20, e["x"] + (32 if dx >= 0 else -32)))
             self._shake(7.0, 0.15)
+            self._hitstop = 0.045
             self.engine.spawn_sparks(e["x"], e["y"] - 78, PALETTE["amber"], 14)
             self._popup(e["x"], e["y"] - 118, f"-{dmg}", PALETTE["amber"])
             self.engine.sfx.play("error")
@@ -408,7 +415,11 @@ class CityScene:
         self.dodge_cd = 0.65
         self.dodge_anim = 0.22
         self.stamina = max(0.0, self.stamina - 18.0)
+        # Leave 3 sleek cyan afterimages along the dash path
+        old_x = self.px
         self.px = max(self.MIN_X, min(self.MAX_X, self.px + self.facing * 72))
+        for step_f in (0.15, 0.5, 0.85):
+            self._afterimages.append({"x": old_x + (self.px - old_x) * step_f, "y": self.py, "facing": self.facing, "life": 0.24 - step_f * 0.12})
         self.engine.spawn_sparks(self.px, self.py - 20, PALETTE["cyan"], 8)
         self._popup(self.px, self.py - 102, "DODGE", PALETTE["cyan"])
         self.engine.sfx.play("click")
@@ -632,6 +643,12 @@ class CityScene:
     # --- Update ---
     def update(self, dt: float) -> None:
         self._t += dt
+        if self._hitstop > 0:
+            self._hitstop = max(0.0, self._hitstop - dt)
+            if self.shake_t > 0:
+                self.shake_t = max(0.0, self.shake_t - dt)
+            return
+        self._afterimages = [dict(a, life=a["life"] - dt) for a in self._afterimages if a["life"] - dt > 0]
         self.attack_cd = max(0.0, self.attack_cd - dt)
         self.attack_anim = max(0.0, self.attack_anim - dt)
         self.dodge_cd = max(0.0, self.dodge_cd - dt)
@@ -675,18 +692,19 @@ class CityScene:
                 ped["x"] = VIRTUAL_W + 40
 
         for car in self._cars:
-            ahead = (car["dir"] > 0 and 0 < self.px - (car["x"] + car["w"]) < 130) or (car["dir"] < 0 and 0 < car["x"] - self.px < 130)
-            in_lane = abs(self.py - (car["y"] + 22)) < 26
+            ahead = (car["dir"] > 0 and 0 < self.px - (car["x"] + car["w"]) < 120) or (car["dir"] < 0 and 0 < car["x"] - self.px < 120)
+            in_lane = abs(self.py - (car["y"] + 36)) < 28
             target_spd = 0.0 if (ahead and in_lane) else car["base_spd"]
-            car["spd"] += (target_spd - car["spd"]) * min(1.0, dt * 6.0)
+            car["braking"] = target_spd == 0.0 or car["spd"] < car["base_spd"] * 0.72
+            car["spd"] += (target_spd - car["spd"]) * min(1.0, dt * 6.5)
             car["x"] += car["spd"] * car["dir"] * dt
-            if car["dir"] > 0 and car["x"] > VIRTUAL_W + 150:
-                car["x"] = -car["w"] - 40
-            elif car["dir"] < 0 and car["x"] < -car["w"] - 150:
-                car["x"] = VIRTUAL_W + 40
+            if car["dir"] > 0 and car["x"] > VIRTUAL_W + 40:
+                car["x"] = -car["w"] - 30
+            elif car["dir"] < 0 and car["x"] < -car["w"] - 40:
+                car["x"] = VIRTUAL_W + 30
             if not self.modal and self.hit_flash <= 0 and self.dodge_anim <= 0 and car["spd"] > 120:
-                if abs(self.py - (car["y"] + 22)) < 20 and car["x"] - 8 < self.px < car["x"] + car["w"] + 8:
-                    self.py = self.ROAD_Y_TOP - 24 if self.py < car["y"] + 22 else self.ROAD_Y_BOT + 18
+                if abs(self.py - (car["y"] + 36)) < 22 and car["x"] + 6 < self.px < car["x"] + car["w"] - 6:
+                    self.py = self.ROAD_Y_TOP - 22 if self.py < car["y"] + 36 else self.ROAD_Y_BOT + 14
                     self._damage_player(10, "HIT!")
 
         # Player free movement + seamless district edge travel
@@ -931,22 +949,43 @@ class CityScene:
             surf.fill((0, 0, 0))
             surf.blit(target, (sx, sy))
 
+    @staticmethod
+    def _silhouette_flash(sp: pygame.Surface, rgb: tuple[int, int, int], alpha: int = 185) -> pygame.Surface:
+        """Exact pixel-silhouette flash (never draws a white/red rectangle!)."""
+        mask = pygame.mask.from_surface(sp)
+        return mask.to_surface(setcolor=(*rgb, alpha), unsetcolor=(0, 0, 0, 0)).convert_alpha()
+
     def _draw_car(self, surf: pygame.Surface, car: dict) -> None:
         sp = self._car_pngs.get(car["dir"])
         if sp is not None:
             cw, ch = sp.get_size()
             cx = int(car["x"])
-            cy = int(car["y"]) + 42 - ch
+            # Subtle engine/road suspension bounce when driving
+            vib = math.sin(self._t * 22.0 + car["dir"]) * 1.1 if car["spd"] > 20 else math.sin(self._t * 9.0) * 0.4
+            cy = int(car["y"] + 42 - ch + vib)
             sh = pygame.Surface((cw + 16, 16), pygame.SRCALPHA)
             pygame.draw.ellipse(sh, (0, 0, 0, 145), sh.get_rect())
             surf.blit(sh, (cx - 8, cy + ch - 11))
             # Soft headlight cone on wet asphalt
-            hx = cx + cw - 10 if car["dir"] > 0 else cx + 10
-            beam = pygame.Surface((110, 36), pygame.SRCALPHA)
-            pts = [(0, 12), (110, 0), (110, 36), (0, 24)] if car["dir"] > 0 else [(110, 12), (0, 0), (0, 36), (110, 24)]
-            pygame.draw.polygon(beam, (*car["col"], 36), pts)
-            surf.blit(beam, (hx if car["dir"] > 0 else hx - 110, cy + ch - 42))
+            hx = cx + cw - 12 if car["dir"] > 0 else cx + 12
+            beam = pygame.Surface((118, 36), pygame.SRCALPHA)
+            pts = [(0, 12), (118, 0), (118, 36), (0, 24)] if car["dir"] > 0 else [(118, 12), (0, 0), (0, 36), (118, 24)]
+            pygame.draw.polygon(beam, (*car["col"], 42), pts)
+            surf.blit(beam, (hx if car["dir"] > 0 else hx - 118, cy + ch - 40))
             surf.blit(sp, (cx, cy))
+            # Glowing red brake-light halo when braking!
+            if car.get("braking"):
+                bx = cx + 6 if car["dir"] > 0 else cx + cw - 18
+                bl = pygame.Surface((26, 20), pygame.SRCALPHA)
+                pygame.draw.ellipse(bl, (255, 36, 66, 165), bl.get_rect())
+                surf.blit(bl, (bx - 6, cy + ch - 46))
+            # Subtle wet-road tire spray when driving fast
+            if car["spd"] > 100:
+                tx = cx + 16 if car["dir"] > 0 else cx + cw - 16
+                for i in range(3):
+                    sx_w = tx - car["dir"] * int((self._t * 90 + i * 11) % 24)
+                    sy_w = cy + ch - 6 - i * 3
+                    pygame.draw.circle(surf, (140, 180, 210), (sx_w, sy_w), 1)
             return
         r = pygame.Rect(int(car["x"]), int(car["y"]), car["w"], 34)
         sh = pygame.Surface((r.w + 8, 12), pygame.SRCALPHA)
@@ -1002,9 +1041,8 @@ class CityScene:
             sp = pair[0] if e["facing"] < 0 else pair[1]
             surf.blit(sp, (kx - sp.get_width() // 2, ky - sp.get_height() + bob + 6))
             if e["flash"] > 0:
-                fl = pygame.Surface(sp.get_size(), pygame.SRCALPHA)
-                fl.fill((255, 220, 220, 140))
-                surf.blit(fl, (kx - sp.get_width() // 2, ky - sp.get_height() + bob + 6), special_flags=pygame.BLEND_RGBA_ADD)
+                sil = self._silhouette_flash(sp, (255, 225, 210), 195)
+                surf.blit(sil, (kx - sp.get_width() // 2, ky - sp.get_height() + bob + 6))
             top_y = ky - sp.get_height() + 6
         else:
             col = (255, 220, 220) if e["flash"] > 0 else (28, 14, 24)
@@ -1018,6 +1056,13 @@ class CityScene:
         surf.blit(kt, kt.get_rect(center=(kx, top_y - 12)))
 
     def _draw_player(self, surf: pygame.Surface) -> None:
+        # Dash afterimages during dodge roll
+        if self._char_png is not None:
+            for a in self._afterimages:
+                asp = self._char_png if a["facing"] >= 0 else self._char_flip
+                ghost = self._silhouette_flash(asp, PALETTE["cyan"], int(a["life"] * 420))
+                surf.blit(ghost, (int(a["x"]) - asp.get_width() // 2, int(a["y"]) - asp.get_height() + 6))
+
         px, py = int(self.px), int(self.py)
         sh = pygame.Surface((72, 16), pygame.SRCALPHA)
         pygame.draw.ellipse(sh, (0, 0, 0, 130), sh.get_rect())
@@ -1025,18 +1070,24 @@ class CityScene:
         bob = int(math.sin(self._t * (13.0 if self.sprinting else 9.0 if self.walking else 2.2)) * (5 if self.sprinting else 3 if self.walking else 2))
         if self._char_png is not None:
             sp = self._char_png if self.facing >= 0 else self._char_flip
+            if self.sprinting or self.walking:
+                lean = -6.0 * self.facing if self.sprinting else -2.5 * self.facing
+                sp = pygame.transform.rotate(sp, lean)
             if self.dodge_anim > 0:
                 sp = sp.copy()
-                sp.set_alpha(150)
-            surf.blit(sp, (px - sp.get_width() // 2, py - sp.get_height() + bob + 6))
-        if self.hit_flash > 0:
-            fl = pygame.Surface((56, 150), pygame.SRCALPHA)
-            fl.fill((255, 50, 90, 90))
-            surf.blit(fl, (px - 28, py - 150))
+                sp.set_alpha(175)
+            dx = px - sp.get_width() // 2
+            dy = py - sp.get_height() + bob + 6
+            surf.blit(sp, (dx, dy))
+            if self.hit_flash > 0:
+                sil = self._silhouette_flash(sp, (255, 65, 100), 185)
+                surf.blit(sil, (dx, dy))
         if self.attack_anim > 0:
-            ax, ay = px + self.facing * 42, py - 82
-            pygame.draw.circle(surf, PALETTE["amber"], (ax, ay), 14, 2)
-            pygame.draw.line(surf, PALETTE["green"], (px + self.facing * 12, ay), (ax + self.facing * 10, ay), 3)
+            ax, ay = px + self.facing * 42, py - 92
+            prog = 1.0 - (self.attack_anim / 0.18)
+            rad = int(10 + prog * 14)
+            pygame.draw.circle(surf, PALETTE["amber"], (ax, ay), rad, 2)
+            pygame.draw.line(surf, PALETTE["green"], (px + self.facing * 12, ay), (ax + self.facing * 12, ay), 3)
 
     def _draw_modal(self, surf: pygame.Surface) -> None:
         mpos = self._mpos
