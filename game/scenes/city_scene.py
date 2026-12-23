@@ -185,15 +185,21 @@ class CityScene:
         except Exception:
             pass
 
-        # Optional painted player sprite & NPC sprites (same style as operator.png)
+        # Optional painted player sprite, 6-frame articulated walk cycle & NPC sprites
         self._char_png = None
         self._char_flip = None
+        self._player_walk_r: list[pygame.Surface] = []
+        self._player_walk_l: list[pygame.Surface] = []
         self._npc_sprites: dict[str, tuple[pygame.Surface, pygame.Surface]] = {}
+        self._npc_walk: dict[str, tuple[list[pygame.Surface], list[pygame.Surface]]] = {}
+        self._last_walk_step = -1
         try:
             cp = resource_path("assets", "character", "operator.png")
             if cp.exists():
                 self._char_png = pygame.image.load(str(cp)).convert_alpha()
                 self._char_flip = pygame.transform.flip(self._char_png, True, False)
+                self._player_walk_r = self._build_walk_frames(self._char_png, n=6)
+                self._player_walk_l = [pygame.transform.flip(fr, True, False) for fr in self._player_walk_r]
             for sname, base_file, tint in (
                 ("kira", "npc_kira.png", None),
                 ("kai", "npc_kai.png", None),
@@ -225,7 +231,10 @@ class CityScene:
                         tm = pygame.Surface(im.get_size(), pygame.SRCALPHA)
                         tm.fill((*tint, 255))
                         im.blit(tm, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-                    self._npc_sprites[sname] = (im, pygame.transform.flip(im, True, False))
+                    im_flip = pygame.transform.flip(im, True, False)
+                    self._npc_sprites[sname] = (im, im_flip)
+                    wf = self._build_walk_frames(im, n=6)
+                    self._npc_walk[sname] = (wf, [pygame.transform.flip(fr, True, False) for fr in wf])
         except Exception:
             pass
 
@@ -1118,6 +1127,38 @@ class CityScene:
             surf.blit(target, (sx, sy))
 
     @staticmethod
+    def _build_walk_frames(sp: pygame.Surface, n: int = 6) -> list[pygame.Surface]:
+        """Generate a real 6-frame articulated walk cycle (torso lean + opposite-phase legs + knee lift)."""
+        w, h = sp.get_size()
+        hip_y = int(h * 0.64)
+        overlap = 8
+        mid_x = w // 2
+        pad_x = 12
+        pad_y = 6
+        upper = sp.subsurface(pygame.Rect(0, 0, w, min(h, hip_y + overlap))).copy()
+        left_leg = sp.subsurface(pygame.Rect(0, hip_y, mid_x, h - hip_y)).copy()
+        right_leg = sp.subsurface(pygame.Rect(mid_x, hip_y, w - mid_x, h - hip_y)).copy()
+        frames: list[pygame.Surface] = []
+        for i in range(n):
+            ph = (i / n) * math.tau
+            stride = math.sin(ph)
+            lift_l = max(0.0, math.cos(ph)) * 3.5
+            lift_r = max(0.0, -math.cos(ph)) * 3.5
+            bob = int(abs(stride) * -2.5)
+            canvas = pygame.Surface((w + pad_x * 2, h + pad_y * 2), pygame.SRCALPHA)
+            l_dx = int(-stride * 4.5)
+            r_dx = int(stride * 4.5)
+            l_rot = pygame.transform.rotate(left_leg, -stride * 7.5)
+            r_rot = pygame.transform.rotate(right_leg, stride * 7.5)
+            canvas.blit(l_rot, (pad_x + l_dx - (l_rot.get_width() - mid_x) // 2, pad_y + hip_y + bob - int(lift_l)))
+            canvas.blit(r_rot, (pad_x + mid_x + r_dx - (r_rot.get_width() - (w - mid_x)) // 2, pad_y + hip_y + bob - int(lift_r)))
+            # Overlapping torso covers the hip joint cleanly across all 6 frames
+            u_rot = pygame.transform.rotate(upper, -stride * 1.8)
+            canvas.blit(u_rot, (pad_x + (w - u_rot.get_width()) // 2, pad_y + bob))
+            frames.append(canvas)
+        return frames
+
+    @staticmethod
     def _silhouette_flash(sp: pygame.Surface, rgb: tuple[int, int, int], alpha: int = 185) -> pygame.Surface:
         """Exact pixel-silhouette flash (never draws a white/red rectangle!)."""
         mask = pygame.mask.from_surface(sp)
@@ -1183,8 +1224,13 @@ class CityScene:
         if pair is not None:
             # Base sprite faces left except kira/pulse which face right
             right_facing_base = n["id"] in ("kira", "pulse")
-            sp = pair[0] if (n["dir"] >= 0) == right_facing_base else pair[1]
-            surf.blit(sp, (nx - sp.get_width() // 2, ny - sp.get_height() + bob + 2))
+            use_base = (n["dir"] >= 0) == right_facing_base
+            if n["spd"] > 0 and n["id"] in self._npc_walk:
+                fi = int(self._t * 6.5 + nx * 0.05) % 6
+                sp = self._npc_walk[n["id"]][0 if use_base else 1][fi]
+            else:
+                sp = pair[0] if use_base else pair[1]
+            surf.blit(sp, (nx - sp.get_width() // 2, ny - sp.get_height() + 2))
             top_y = ny - sp.get_height() - 10
         else:
             pygame.draw.rect(surf, n["coat"], (nx - 16, ny - 84 + bob, 32, 54), border_radius=6)
@@ -1238,15 +1284,24 @@ class CityScene:
         surf.blit(sh, (px - 36, py - 8))
         bob = int(math.sin(self._t * (13.0 if self.sprinting else 9.0 if self.walking else 2.2)) * (5 if self.sprinting else 3 if self.walking else 2))
         if self._char_png is not None:
-            sp = self._char_png if self.facing >= 0 else self._char_flip
-            if self.sprinting or self.walking:
-                lean = -6.0 * self.facing if self.sprinting else -2.5 * self.facing
-                sp = pygame.transform.rotate(sp, lean)
+            if self.walking and self._player_walk_r:
+                rate = 11.5 if self.sprinting else 7.8
+                fi = int(self._t * rate) % 6
+                sp = self._player_walk_r[fi] if self.facing >= 0 else self._player_walk_l[fi]
+                if fi in (1, 4) and fi != self._last_walk_step:
+                    self._last_walk_step = fi
+                    self.engine.spawn_sparks(px - self.facing * 6, py - 2, (160, 190, 210), 2)
+                elif fi not in (1, 4):
+                    self._last_walk_step = -1
+                if self.sprinting:
+                    sp = pygame.transform.rotate(sp, -4.5 * self.facing)
+            else:
+                sp = self._char_png if self.facing >= 0 else self._char_flip
             if self.dodge_anim > 0:
                 sp = sp.copy()
                 sp.set_alpha(175)
             dx = px - sp.get_width() // 2
-            dy = py - sp.get_height() + bob + 2
+            dy = py - sp.get_height() + (0 if self.walking else bob) + 2
             surf.blit(sp, (dx, dy))
             if self.hit_flash > 0:
                 sil = self._silhouette_flash(sp, (255, 65, 100), 185)

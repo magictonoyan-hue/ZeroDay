@@ -21,7 +21,11 @@ a = Analysis(
     pathex=[str(ROOT)],
     binaries=[],
     datas=[
-        (str(ROOT / "assets"), "assets"),
+        (str(ROOT / "assets" / "logo"), "assets/logo"),
+        (str(ROOT / "assets" / "room"), "assets/room"),
+        (str(ROOT / "assets" / "character"), "assets/character"),
+        (str(ROOT / "assets" / "city"), "assets/city"),
+        (str(ROOT / "assets" / "music"), "assets/music"),
         (str(ROOT / "locales"), "locales"),
         (str(ROOT / "content"), "content"),
         (str(ROOT / "docker_lab"), "docker_lab"),
