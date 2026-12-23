@@ -135,14 +135,35 @@ class CityScene:
         self.near_npc: dict | None = None
         self.near_drop: dict | None = None
 
-        # Optional painted player sprite
+        # Optional painted player sprite & NPC sprites (same style as operator.png)
         self._char_png = None
         self._char_flip = None
+        self._npc_sprites: dict[str, tuple[pygame.Surface, pygame.Surface]] = {}
         try:
             cp = resource_path("assets", "character", "operator.png")
             if cp.exists():
                 self._char_png = pygame.image.load(str(cp)).convert_alpha()
                 self._char_flip = pygame.transform.flip(self._char_png, True, False)
+            for sname, base_file, tint in (
+                ("kira", "npc_kira.png", None),
+                ("kai", "npc_kai.png", None),
+                ("mara", "npc_mara.png", None),
+                ("toko", "npc_toko.png", None),
+                ("ghost", "npc_ghost.png", None),
+                ("pulse", "npc_kira.png", (190, 255, 225)),
+                ("byte", "npc_ghost.png", (255, 220, 170)),
+                ("zero_doc", "npc_toko.png", (180, 255, 210)),
+                ("cap", "npc_toko.png", (235, 210, 180)),
+                ("vexer", "npc_kai.png", (255, 195, 145)),
+            ):
+                sp_path = resource_path("assets", "character", base_file)
+                if sp_path.exists():
+                    im = pygame.image.load(str(sp_path)).convert_alpha()
+                    if tint is not None:
+                        tm = pygame.Surface(im.get_size(), pygame.SRCALPHA)
+                        tm.fill((*tint, 255))
+                        im.blit(tm, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+                    self._npc_sprites[sname] = (im, pygame.transform.flip(im, True, False))
         except Exception:
             pass
 
@@ -880,7 +901,7 @@ class CityScene:
             n = self.near_npc
             lbl = f"[E] {n['name']} · {n['role']}"
             lt = get_font(11, bold=True).render(lbl, True, n["col"])
-            pr = lt.get_rect(center=(int(n["x"]), int(n["y"]) - 152)).inflate(14, 6)
+            pr = lt.get_rect(center=(int(n["x"]), int(n["y"]) - 196)).inflate(14, 6)
             pygame.draw.rect(target, (10, 16, 26), pr, border_radius=5)
             pygame.draw.rect(target, n["col"], pr, 1, border_radius=5)
             target.blit(lt, lt.get_rect(center=pr.center))
@@ -977,38 +998,56 @@ class CityScene:
 
     def _draw_npc(self, surf: pygame.Surface, n: dict) -> None:
         nx, ny = int(n["x"]), int(n["y"])
-        bob = int(math.sin(self._t * 2.6 + nx * 0.03) * 2)
-        sh = pygame.Surface((48, 12), pygame.SRCALPHA)
-        pygame.draw.ellipse(sh, (0, 0, 0, 120), sh.get_rect())
-        surf.blit(sh, (nx - 24, ny - 6))
-        pygame.draw.rect(surf, n["coat"], (nx - 16, ny - 84 + bob, 32, 54), border_radius=6)
-        pygame.draw.rect(surf, n["col"], (nx - 16, ny - 84 + bob, 32, 54), 1, border_radius=6)
-        pygame.draw.rect(surf, (18, 22, 30), (nx - 12, ny - 32, 9, 32))
-        pygame.draw.rect(surf, (18, 22, 30), (nx + 3, ny - 32, 9, 32))
-        pygame.draw.circle(surf, (214, 186, 170), (nx, ny - 98 + bob), 12)
-        pygame.draw.arc(surf, n["hair"], (nx - 13, ny - 112 + bob, 26, 20), 0, math.pi, 5)
+        bob = int(math.sin(self._t * (4.0 if n["spd"] > 0 else 2.4) + nx * 0.03) * 2)
+        sh = pygame.Surface((62, 14), pygame.SRCALPHA)
+        pygame.draw.ellipse(sh, (0, 0, 0, 125), sh.get_rect())
+        surf.blit(sh, (nx - 31, ny - 7))
+        pair = self._npc_sprites.get(n["id"])
+        top_y = ny - 188
+        if pair is not None:
+            # Base sprite faces left except kira/pulse which face right
+            right_facing_base = n["id"] in ("kira", "pulse")
+            sp = pair[0] if (n["dir"] >= 0) == right_facing_base else pair[1]
+            surf.blit(sp, (nx - sp.get_width() // 2, ny - sp.get_height() + bob + 6))
+            top_y = ny - sp.get_height() - 10
+        else:
+            pygame.draw.rect(surf, n["coat"], (nx - 16, ny - 84 + bob, 32, 54), border_radius=6)
+            pygame.draw.rect(surf, n["col"], (nx - 16, ny - 84 + bob, 32, 54), 1, border_radius=6)
+            pygame.draw.circle(surf, (214, 186, 170), (nx, ny - 98 + bob), 12)
+            top_y = ny - 122
         if self.near_npc is not n:
             lt = get_font(11, bold=True).render(n["name"], True, PALETTE["text"])
-            surf.blit(lt, lt.get_rect(center=(nx, ny - 122)))
+            sh_t = get_font(11, bold=True).render(n["name"], True, (0, 0, 0))
+            surf.blit(sh_t, sh_t.get_rect(center=(nx + 1, top_y + 1)))
+            surf.blit(lt, lt.get_rect(center=(nx, top_y)))
 
     def _draw_enemy(self, surf: pygame.Surface, e: dict) -> None:
         kx, ky = int(e["x"]), int(e["y"])
-        sh = pygame.Surface((58, 14), pygame.SRCALPHA)
-        pygame.draw.ellipse(sh, (0, 0, 0, 130), sh.get_rect())
-        surf.blit(sh, (kx - 29, ky - 7))
-        col = (255, 220, 220) if e["flash"] > 0 else (28, 14, 24)
+        bob = int(math.sin(self._t * (8.0 if e["aggro"] else 2.8)) * (3 if e["aggro"] else 2))
+        sh = pygame.Surface((74, 16), pygame.SRCALPHA)
+        pygame.draw.ellipse(sh, (0, 0, 0, 135), sh.get_rect())
+        surf.blit(sh, (kx - 37, ky - 8))
         rim = PALETTE["amber"] if e["windup"] > 0 else e["col"]
-        pygame.draw.ellipse(surf, col, (kx - 14, ky - 118, 28, 30))
-        pygame.draw.rect(surf, col, (kx - 19, ky - 88, 38, 56), border_radius=6)
-        pygame.draw.rect(surf, rim, (kx - 19, ky - 88, 38, 56), 2, border_radius=6)
-        pygame.draw.rect(surf, (16, 10, 20), (kx - 14, ky - 34, 11, 34))
-        pygame.draw.rect(surf, (16, 10, 20), (kx + 3, ky - 34, 11, 34))
-        pygame.draw.circle(surf, rim, (kx + (5 if e["facing"] > 0 else -7), ky - 104), 3)
-        bw = 54
-        pygame.draw.rect(surf, (20, 12, 18), (kx - bw // 2, ky - 132, bw, 6), border_radius=3)
-        pygame.draw.rect(surf, e["col"], (kx - bw // 2, ky - 132, int(bw * e["hp"] / e["max_hp"]), 6), border_radius=3)
+        pair = self._npc_sprites.get(e["name"].lower())
+        top_y = ky - 194
+        if pair is not None:
+            sp = pair[0] if e["facing"] < 0 else pair[1]
+            surf.blit(sp, (kx - sp.get_width() // 2, ky - sp.get_height() + bob + 6))
+            if e["flash"] > 0:
+                fl = pygame.Surface(sp.get_size(), pygame.SRCALPHA)
+                fl.fill((255, 220, 220, 140))
+                surf.blit(fl, (kx - sp.get_width() // 2, ky - sp.get_height() + bob + 6), special_flags=pygame.BLEND_RGBA_ADD)
+            top_y = ky - sp.get_height() + 6
+        else:
+            col = (255, 220, 220) if e["flash"] > 0 else (28, 14, 24)
+            pygame.draw.rect(surf, col, (kx - 19, ky - 88, 38, 56), border_radius=6)
+            pygame.draw.rect(surf, rim, (kx - 19, ky - 88, 38, 56), 2, border_radius=6)
+            top_y = ky - 132
+        bw = 62
+        pygame.draw.rect(surf, (20, 12, 18), (kx - bw // 2, top_y, bw, 6), border_radius=3)
+        pygame.draw.rect(surf, e["col"], (kx - bw // 2, top_y, int(bw * e["hp"] / e["max_hp"]), 6), border_radius=3)
         kt = get_font(11, bold=True).render(f"{e['name']} !" if e["windup"] > 0 else e["name"], True, rim)
-        surf.blit(kt, kt.get_rect(center=(kx, ky - 144)))
+        surf.blit(kt, kt.get_rect(center=(kx, top_y - 12)))
 
     def _draw_player(self, surf: pygame.Surface) -> None:
         px, py = int(self.px), int(self.py)
