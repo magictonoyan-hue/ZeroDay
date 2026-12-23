@@ -75,16 +75,6 @@
       <sub><b>Split-View обучение</b> — слева живой терминал, справа пошаговый Guide</sub>
     </td>
   </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="assets/screenshots/roadmap_view.png" alt="Roadmap" /><br/>
-      <sub><b>Карта обучения (PySide6)</b> — прогресс, фильтры, поиск по всем этапам</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="assets/screenshots/theory_view.png" alt="Theory and Glossary" /><br/>
-      <sub><b>Теория и словарь</b> — простое объяснение, схемы и кликабельные термины</sub>
-    </td>
-  </tr>
 </table>
 
 ---
