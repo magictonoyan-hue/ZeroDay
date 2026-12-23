@@ -24,7 +24,7 @@ from game.gfx import draw_corner_ticks, draw_game_button, draw_glow_rect
 from game.theme import PALETTE, VIRTUAL_H, VIRTUAL_W, get_font
 
 
-DISTRICT_NAMES = ("NEON ROW", "CYBER PLAZA", "BLACK DOCKS")
+DISTRICT_NAMES = ("NEON ROW", "CYBER PLAZA", "BLACK DOCKS", "NIGHT MARKET", "ROOFTOP SECTOR")
 DISTRICT_ZONES = [
     [
         ("home", "HOME", "Домой к ПК", PALETTE["green"], pygame.Rect(40, 265, 220, 260)),
@@ -34,7 +34,7 @@ DISTRICT_ZONES = [
     ],
     [
         ("arcade", "ARCADE", "Неон-клуб", PALETTE["purple"], pygame.Rect(50, 275, 240, 250)),
-        ("cafe", "CAFE 0x", "Кофе / Дропы", PALETTE["cyan"], pygame.Rect(350, 270, 260, 255)),
+        ("cafe", "CAFE 0x", "Зайти за кофе", PALETTE["cyan"], pygame.Rect(350, 270, 260, 255)),
         ("metro", "METRO", "Станция DOCKS", PALETTE["amber"], pygame.Rect(680, 285, 230, 240)),
         ("clinic", "CLINIC", "Лечение · 45 CR", PALETTE["green"], pygame.Rect(970, 275, 250, 250)),
     ],
@@ -44,22 +44,48 @@ DISTRICT_ZONES = [
         ("shed", "DATA SHED", "Тайник сети", PALETTE["purple"], pygame.Rect(680, 295, 240, 230)),
         ("pier", "PIER 09", "Охрана VEXER", PALETTE["red"], pygame.Rect(980, 275, 250, 250)),
     ],
+    [
+        ("noodle", "NOODLE BAR", "Ночной рамен", PALETTE["amber"], pygame.Rect(40, 265, 220, 260)),
+        ("synth", "SYNTH SHOP", "Железо и моды", PALETTE["purple"], pygame.Rect(330, 285, 250, 240)),
+        ("bazaar", "BAZAAR", "Рынок данных", PALETTE["cyan"], pygame.Rect(650, 275, 260, 250)),
+        ("backalley", "MARKET ALLEY", "Босс RAZOR", PALETTE["red"], pygame.Rect(980, 295, 250, 230)),
+    ],
+    [
+        ("lift", "SKY LIFT", "Лифт вниз", PALETTE["cyan"], pygame.Rect(40, 265, 220, 260)),
+        ("studio", "STUDIO 404", "Радио / Бит", PALETTE["purple"], pygame.Rect(330, 285, 250, 240)),
+        ("relay", "RELAY TOWER", "Антенна ATX", PALETTE["green"], pygame.Rect(650, 275, 260, 250)),
+        ("heli", "HELIPAD", "Финал CIPHER", PALETTE["red"], pygame.Rect(980, 295, 250, 230)),
+    ],
 ]
 
 DISTRICT_NPCS = [
     [
-        {"id": "kira", "name": "KIRA", "role": "SOC-аналитик", "x": 270.0, "y": 564.0, "base_x": 270.0, "patrol": 32.0, "spd": 24.0, "dir": 1, "col": PALETTE["cyan"], "hair": (40, 210, 255), "coat": (18, 42, 62)},
-        {"id": "mara", "name": "MARA", "role": "Барбер", "x": 502.0, "y": 562.0, "base_x": 502.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["purple"], "hair": (210, 90, 255), "coat": (44, 20, 56)},
-        {"id": "toko", "name": "TOKO", "role": "Продавец 24/7", "x": 768.0, "y": 562.0, "base_x": 768.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["amber"], "hair": (255, 198, 70), "coat": (52, 38, 16)},
-        {"id": "ghost", "name": "GHOST", "role": "Информатор", "x": 932.0, "y": 564.0, "base_x": 932.0, "patrol": 14.0, "spd": 18.0, "dir": -1, "col": PALETTE["green"], "hair": (200, 220, 230), "coat": (16, 36, 34)},
+        {"id": "kira", "name": "KIRA", "role": "SOC-аналитик", "x": 270.0, "y": 564.0, "base_x": 270.0, "patrol": 32.0, "spd": 24.0, "dir": 1, "col": PALETTE["cyan"]},
+        {"id": "mara", "name": "MARA", "role": "Барбер", "x": 502.0, "y": 562.0, "base_x": 502.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["purple"]},
+        {"id": "toko", "name": "TOKO", "role": "Продавец 24/7", "x": 768.0, "y": 562.0, "base_x": 768.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["amber"]},
+        {"id": "ghost", "name": "GHOST", "role": "Информатор", "x": 932.0, "y": 564.0, "base_x": 932.0, "patrol": 14.0, "spd": 18.0, "dir": -1, "col": PALETTE["green"]},
     ],
     [
-        {"id": "pulse", "name": "PULSE", "role": "Бариста / DJ", "x": 476.0, "y": 564.0, "base_x": 476.0, "patrol": 22.0, "spd": 20.0, "dir": 1, "col": PALETTE["cyan"], "hair": (0, 245, 155), "coat": (22, 36, 58)},
-        {"id": "byte", "name": "BYTE", "role": "Охрана метро", "x": 796.0, "y": 564.0, "base_x": 796.0, "patrol": 18.0, "spd": 16.0, "dir": -1, "col": PALETTE["amber"], "hair": (255, 170, 50), "coat": (46, 36, 20)},
-        {"id": "zero_doc", "name": "ZERO_DOC", "role": "Кибер-доктор", "x": 1095.0, "y": 564.0, "base_x": 1095.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["green"], "hair": (220, 230, 240), "coat": (16, 48, 38)},
+        {"id": "mika", "name": "MIKA", "role": "Бариста CAFE 0x", "x": 420.0, "y": 564.0, "base_x": 420.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["cyan"]},
+        {"id": "pulse", "name": "PULSE", "role": "DJ площади", "x": 540.0, "y": 564.0, "base_x": 540.0, "patrol": 24.0, "spd": 20.0, "dir": 1, "col": PALETTE["green"]},
+        {"id": "byte", "name": "BYTE", "role": "Охрана метро", "x": 796.0, "y": 564.0, "base_x": 796.0, "patrol": 18.0, "spd": 16.0, "dir": -1, "col": PALETTE["amber"]},
+        {"id": "zero_doc", "name": "ZERO_DOC", "role": "Кибер-доктор", "x": 1095.0, "y": 564.0, "base_x": 1095.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["green"]},
     ],
     [
-        {"id": "cap", "name": "CAP", "role": "Механик порта", "x": 200.0, "y": 566.0, "base_x": 200.0, "patrol": 28.0, "spd": 22.0, "dir": 1, "col": PALETTE["amber"], "hair": (180, 190, 200), "coat": (40, 32, 22)},
+        {"id": "cap", "name": "CAP", "role": "Механик порта", "x": 200.0, "y": 566.0, "base_x": 200.0, "patrol": 28.0, "spd": 22.0, "dir": 1, "col": PALETTE["amber"]},
+        {"id": "axel", "name": "AXEL", "role": "Техник дронов", "x": 430.0, "y": 564.0, "base_x": 430.0, "patrol": 18.0, "spd": 18.0, "dir": -1, "col": PALETTE["cyan"]},
+        {"id": "vega", "name": "VEGA", "role": "Стрит-хакер", "x": 760.0, "y": 564.0, "base_x": 760.0, "patrol": 16.0, "spd": 18.0, "dir": 1, "col": PALETTE["purple"]},
+    ],
+    [
+        {"id": "sora", "name": "SORA", "role": "Брокер рынка", "x": 260.0, "y": 564.0, "base_x": 260.0, "patrol": 22.0, "spd": 18.0, "dir": 1, "col": PALETTE["amber"]},
+        {"id": "nova", "name": "NOVA", "role": "Дизайнер неона", "x": 490.0, "y": 562.0, "base_x": 490.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["purple"]},
+        {"id": "dante", "name": "DANTE", "role": "Дилер железа", "x": 760.0, "y": 564.0, "base_x": 760.0, "patrol": 18.0, "spd": 16.0, "dir": -1, "col": PALETTE["cyan"]},
+        {"id": "lex", "name": "LEX", "role": "Курьер сети", "x": 920.0, "y": 564.0, "base_x": 920.0, "patrol": 20.0, "spd": 26.0, "dir": 1, "col": PALETTE["green"]},
+    ],
+    [
+        {"id": "yuki", "name": "YUKI", "role": "Музыкант", "x": 290.0, "y": 564.0, "base_x": 290.0, "patrol": 20.0, "spd": 16.0, "dir": 1, "col": PALETTE["purple"]},
+        {"id": "zed", "name": "ZED", "role": "Инженер башни", "x": 540.0, "y": 564.0, "base_x": 540.0, "patrol": 18.0, "spd": 16.0, "dir": -1, "col": PALETTE["cyan"]},
+        {"id": "orion", "name": "ORION", "role": "Хранитель данных", "x": 790.0, "y": 564.0, "base_x": 790.0, "patrol": 14.0, "spd": 14.0, "dir": 1, "col": PALETTE["green"]},
     ],
 ]
 
@@ -104,6 +130,8 @@ class CityScene:
         self._enemies = {
             0: {"name": "KAI", "x": 1110.0, "y": 564.0, "home_x": 1110.0, "facing": -1, "hp": 100, "max_hp": 100, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (14, 22), "reward": 120, "col": PALETTE["red"]},
             2: {"name": "VEXER", "x": 1080.0, "y": 564.0, "home_x": 1080.0, "facing": -1, "hp": 140, "max_hp": 140, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (18, 26), "reward": 180, "col": (255, 80, 40)},
+            3: {"name": "RAZOR", "x": 1100.0, "y": 564.0, "home_x": 1100.0, "facing": -1, "hp": 130, "max_hp": 130, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (16, 24), "reward": 160, "col": PALETTE["purple"]},
+            4: {"name": "CIPHER", "x": 1090.0, "y": 564.0, "home_x": 1090.0, "facing": -1, "hp": 160, "max_hp": 160, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (20, 28), "reward": 240, "col": PALETTE["cyan"]},
         }
 
         # Ambient pedestrians & traffic
@@ -137,22 +165,23 @@ class CityScene:
         self.near_npc: dict | None = None
         self.near_drop: dict | None = None
 
-        # Load painted street backgrounds & cars
-        self._bg_pngs: list[pygame.Surface | None] = [None, None, None]
+        # Load painted street backgrounds (5 districts) & 4 painted cars
+        self._bg_pngs: list[pygame.Surface | None] = [None] * len(DISTRICT_NAMES)
         self._car_pngs: dict[int, pygame.Surface] = {}
+        self._car_variants: dict[str, pygame.Surface] = {}
         try:
-            for idx, bname in enumerate(("bg_neon_row.png", "bg_cyber_plaza.png", "bg_black_docks.png")):
+            for idx, bname in enumerate(("bg_neon_row.png", "bg_cyber_plaza.png", "bg_black_docks.png", "bg_night_market.png", "bg_rooftop.png")):
                 bp = resource_path("assets", "city", bname)
                 if bp.exists():
                     self._bg_pngs[idx] = pygame.transform.smoothscale(pygame.image.load(str(bp)).convert(), (VIRTUAL_W, VIRTUAL_H))
-            for dir_k, cname in ((1, "car_cyan.png"), (-1, "car_amber.png")):
+            for key_c, cname in (("cyan", "car_cyan.png"), ("amber", "car_amber.png"), ("red", "car_red.png"), ("teal", "car_teal.png")):
                 cp_car = resource_path("assets", "city", cname)
                 if cp_car.exists():
-                    c_im = pygame.image.load(str(cp_car)).convert_alpha()
-                    self._car_pngs[dir_k] = c_im
-                    for car_obj in self._cars:
-                        if car_obj["dir"] == dir_k:
-                            car_obj["w"] = c_im.get_width()
+                    self._car_variants[key_c] = pygame.image.load(str(cp_car)).convert_alpha()
+            if "cyan" in self._car_variants:
+                self._car_pngs[1] = self._car_variants["cyan"]
+            if "amber" in self._car_variants:
+                self._car_pngs[-1] = self._car_variants["amber"]
         except Exception:
             pass
 
@@ -171,11 +200,23 @@ class CityScene:
                 ("mara", "npc_mara.png", None),
                 ("toko", "npc_toko.png", None),
                 ("ghost", "npc_ghost.png", None),
+                ("mika", "npc_mara.png", (190, 245, 255)),
                 ("pulse", "npc_kira.png", (190, 255, 225)),
                 ("byte", "npc_ghost.png", (255, 220, 170)),
                 ("zero_doc", "npc_toko.png", (180, 255, 210)),
                 ("cap", "npc_toko.png", (235, 210, 180)),
+                ("axel", "npc_kira.png", (255, 225, 195)),
+                ("vega", "npc_mara.png", (255, 180, 235)),
+                ("sora", "npc_toko.png", (255, 200, 150)),
+                ("nova", "npc_kira.png", (245, 180, 255)),
+                ("dante", "npc_ghost.png", (175, 235, 255)),
+                ("lex", "npc_mara.png", (175, 255, 205)),
+                ("yuki", "npc_kira.png", (220, 190, 255)),
+                ("zed", "npc_toko.png", (165, 220, 255)),
+                ("orion", "npc_ghost.png", (180, 255, 195)),
                 ("vexer", "npc_kai.png", (255, 195, 145)),
+                ("razor", "npc_kai.png", (235, 165, 255)),
+                ("cipher", "npc_kai.png", (155, 235, 255)),
             ):
                 sp_path = resource_path("assets", "character", base_file)
                 if sp_path.exists():
@@ -229,7 +270,22 @@ class CityScene:
             out.append("3. Порт: VEXER побеждён ✓")
         elif self.engine.db.get_setting("docks_quest", "0") == "1":
             out.append("3. Порт: Победи VEXER (BLACK DOCKS)")
-        return out
+        if self.engine.db.get_setting("cafe_quest", "0") == "done":
+            out.append("4. Кофе: Доставлен ✓")
+        elif self.engine.db.get_setting("cafe_quest", "0") == "1":
+            out.append("4. Кофе: Отнеси SORA (NIGHT MARKET)")
+        if self.engine.db.get_setting("razor_done", "0") == "1":
+            out.append("5. Рынок: RAZOR побеждён ✓")
+        elif self.engine.db.get_setting("razor_quest", "0") == "1":
+            out.append("5. Рынок: Победи RAZOR (NIGHT MARKET)")
+        if self.engine.db.get_setting("cipher_done", "0") == "1":
+            out.append("6. Крыши: CIPHER побеждён ✓")
+        elif self.engine.db.get_setting("cipher_quest", "0") == "1":
+            out.append("6. Крыши: Победи CIPHER (ROOFTOP)")
+        # Show up to 3 lines (prioritize unfinished quests)
+        active = [x for x in out if "✓" not in x]
+        done = [x for x in out if "✓" in x]
+        return (active + done)[:3]
 
     def on_enter(self) -> None:
         self.modal = ""
@@ -252,6 +308,17 @@ class CityScene:
         self.modal = ""
         self.dialog_npc = None
         self._popups = []
+        # Rotate between 4 painted car models per district for variety!
+        r_key = ("cyan", "red", "cyan", "red", "cyan")[self.district]
+        l_key = ("amber", "teal", "teal", "amber", "teal")[self.district]
+        if r_key in self._car_variants:
+            self._car_pngs[1] = self._car_variants[r_key]
+            self._cars[0]["w"] = self._car_pngs[1].get_width()
+            self._cars[0]["col"] = PALETTE["red"] if r_key == "red" else PALETTE["cyan"]
+        if l_key in self._car_variants:
+            self._car_pngs[-1] = self._car_variants[l_key]
+            self._cars[1]["w"] = self._car_pngs[-1].get_width()
+            self._cars[1]["col"] = PALETTE["green"] if l_key == "teal" else PALETTE["amber"]
         self.engine.sfx.play("click")
         self._say(f"Район: {DISTRICT_NAMES[self.district]}", 2.4)
 
@@ -381,6 +448,68 @@ class CityScene:
                 "«Кстати, в терминале ATX-OS зацени netscan -> ssh vault.lab.»",
             ]
             self.dialog_actions = [("Учту", "close", PALETTE["amber"])]
+        elif nid == "mika":
+            cq = self.engine.db.get_setting("cafe_quest", "0")
+            if cq == "0":
+                self.engine.db.set_setting("cafe_quest", "1")
+                self._popup(npc["x"], npc["y"] - 140, "КВЕСТ: ДОСТАВКА КОФЕ", PALETTE["cyan"])
+                self.dialog_lines = [
+                    "«Привет! Забегай в CAFE 0x за горячим эспрессо или матча.»",
+                    "«Кстати, отнеси заказ SORA в NIGHT MARKET (на восток) — заплачу 95 CR!»",
+                ]
+            elif cq == "1":
+                self.dialog_lines = ["«Заказ ждёт! SORA стоит у NOODLE BAR в NIGHT MARKET.»"]
+            else:
+                self.dialog_lines = ["«Спасиб за доставку! Заглядывай за кофе в любое время.»"]
+            self.dialog_actions = [("Открыть меню CAFE 0x", "open_cafe", PALETTE["cyan"]), ("Закрыть", "close", PALETTE["muted"])]
+        elif nid == "sora":
+            if self.engine.db.get_setting("cafe_quest", "0") == "1":
+                self.engine.db.set_setting("cafe_quest", "done")
+                self.engine.db.add_credits(95)
+                self.engine.sfx.play("level_up")
+                self._popup(npc["x"], npc["y"] - 140, "+95 CR", PALETTE["green"])
+                self.dialog_lines = ["«О, мой кофе ещё горячий! Держи 95 CR за скорость.»"]
+            else:
+                self.dialog_lines = ["«NIGHT MARKET живёт ночью. Осторожнее с RAZOR в переулке!»"]
+            self.dialog_actions = [("Спасибо", "close", PALETTE["amber"])]
+        elif nid == "axel":
+            self.engine.db.set_setting("razor_quest", "1")
+            self.dialog_lines = [
+                "«В NIGHT MARKET бесчинствует RAZOR (130 HP).»",
+                "«Если уложишь его — район станет чище, а тебе дадут +160 CR.»",
+            ]
+            self.dialog_actions = [("Принял", "close", PALETTE["cyan"])]
+        elif nid == "vega":
+            self.dialog_lines = [
+                "«Слыхал про ROOFTOP SECTOR за рынком? Там босс CIPHER.»",
+                "«В терминале ATX-OS советую попробовать команду: daily.»",
+            ]
+            self.dialog_actions = [("Понял", "close", PALETTE["purple"])]
+        elif nid == "nova":
+            self.dialog_lines = ["«Весь неон на этой улице — моя работа. Люблю дождь и фиолетовый свет.»"]
+            self.dialog_actions = [("Круто", "close", PALETTE["purple"])]
+        elif nid == "dante":
+            self.dialog_lines = ["«Видеокарты, платы, кабели... Заходи в ATX-Shop дома, если нужны апгрейды.»"]
+            self.dialog_actions = [("Окей", "close", PALETTE["cyan"])]
+        elif nid == "lex":
+            self.dialog_lines = ["«Я гоняю по всем 5 районам быстрее такси. На крышах сегодня жарко!»"]
+            self.dialog_actions = [("Бывай", "close", PALETTE["green"])]
+        elif nid == "yuki":
+            self.dialog_lines = ["«Пишу старый добрый бум-бэп для ATX-Radio. Включи music 3 за ПК!»"]
+            self.dialog_actions = [("Обязательно", "close", PALETTE["purple"])]
+        elif nid == "zed":
+            self.dialog_lines = ["«Эта антенна держит связь между всеми 6 хостами нашей лабы.»"]
+            self.dialog_actions = [("Понял", "close", PALETTE["cyan"])]
+        elif nid == "orion":
+            self.engine.db.set_setting("cipher_quest", "1")
+            if self.engine.db.get_setting("cipher_done", "0") == "1":
+                self.dialog_lines = ["«CIPHER повержен! Ты настоящий хозяин этих улиц и сети.»"]
+            else:
+                self.dialog_lines = [
+                    "«Финальное испытание крыш: CIPHER (160 HP) охраняет HELIPAD.»",
+                    "«Одолей его — получишь +240 CR и уважение всего города.»",
+                ]
+            self.dialog_actions = [("Иду", "close", PALETTE["green"])]
 
     # --- Combat ---
     def _player_punch(self) -> None:
@@ -441,6 +570,12 @@ class CityScene:
         elif e["name"] == "VEXER":
             self.engine.db.set_setting("vexer_done", "1")
             self._say(f"VEXER повержен! Порт чист! +{reward} CR!", 4.2)
+        elif e["name"] == "RAZOR":
+            self.engine.db.set_setting("razor_done", "1")
+            self._say(f"RAZOR повержен! NIGHT MARKET твой! +{reward} CR!", 4.2)
+        elif e["name"] == "CIPHER":
+            self.engine.db.set_setting("cipher_done", "1")
+            self._say(f"CIPHER повержен! Все 5 районов за тобой! +{reward} CR!", 4.5)
         self.engine.sfx.play("level_up")
         self.engine.spawn_sparks(e["x"], e["y"] - 60, PALETTE["amber"], 28)
         self._popup(e["x"], e["y"] - 135, f"+{reward} CR", PALETTE["green"])
@@ -479,10 +614,11 @@ class CityScene:
         elif name == "mart":
             self.modal = "mart"
         elif name == "clinic":
-            self._open_npc_dialog(self.npcs[2])
+            zero = next((x for x in self.npcs if x["id"] == "zero_doc"), self.npcs[0])
+            self._open_npc_dialog(zero)
         elif name == "cafe":
-            self._open_npc_dialog(self.npcs[0])
-        elif name in ("alley", "pier"):
+            self.modal = "cafe"
+        elif name in ("alley", "pier", "backalley", "heli"):
             e = self._enemies.get(self.district)
             if e and e["alive"]:
                 e["aggro"] = True
@@ -492,6 +628,10 @@ class CityScene:
                 self._say("Здесь пока тихо.", 2.2)
         elif name == "metro":
             self._switch_district(2, "left")
+        elif name == "lift":
+            self._switch_district(3, "right")
+        elif name == "studio":
+            self._say("В STUDIO 404 играет old-school boom-bap (music 3 в ATX-OS).", 3.6)
         elif name == "shed":
             self._say("В тайнике заметка: 'Попробуй в ATX-OS: ssh vault.lab'", 3.6)
         else:
@@ -560,6 +700,8 @@ class CityScene:
                         self.modal = "barber"
                     elif action == "open_mart":
                         self.modal = "mart"
+                    elif action == "open_cafe":
+                        self.modal = "cafe"
                     elif action == "heal_doc":
                         cr = int(self.engine.db.get_room_state().get("credits", 0))
                         if cr < 45:
@@ -614,6 +756,32 @@ class CityScene:
                         self._popup(self.px, self.py - 120, "+20 MOOD", PALETTE["purple"])
                         self._say(f"Новый стиль: {lbl}!")
                         self.modal = ""
+                    return
+        elif self.modal == "cafe":
+            drinks = [
+                ("Эспрессо", 35, 35.0, 0.0, 0.0),
+                ("Нео-Латте", 50, 0.0, 45.0, 20.0),
+                ("Холодный Матча", 65, 50.0, 0.0, 30.0),
+                ("Двойной Zero-Shot", 110, 100.0, 100.0, 40.0),
+            ]
+            for i, (lbl, cost, fc_add, en_add, md_add) in enumerate(drinks):
+                br = pygame.Rect(card.x + 28, card.y + 72 + i * 50, card.w - 56, 40)
+                if br.collidepoint(mpos):
+                    cr = int(self.engine.db.get_room_state().get("credits", 0))
+                    if cr < cost:
+                        self._say(f"Нужно {cost} CR (у тебя {cr} CR)!")
+                        self.engine.sfx.play("error")
+                    else:
+                        self.engine.db.set_credits(cr - cost)
+                        needs = self.engine.db.get_needs()
+                        needs["focus"] = min(100.0, needs.get("focus", 80.0) + fc_add)
+                        needs["energy"] = min(100.0, needs.get("energy", 80.0) + en_add)
+                        needs["mood"] = min(100.0, needs.get("mood", 70.0) + md_add)
+                        needs["caffeine"] = min(100.0, needs.get("caffeine", 20.0) + 25.0)
+                        self.engine.db.save_needs(**needs)
+                        self.engine.sfx.play("coffee")
+                        self._popup(self.px, self.py - 120, lbl, PALETTE["cyan"])
+                        self._say(f"Куплено в CAFE 0x: {lbl}!")
                     return
         elif self.modal == "mart":
             items = [("Энергетик (+40 EN)", "en", 50), ("Холодный кофе (+35 FC)", "fc", 45), ("Аптечка (+100 HP)", "hp", 70)]
@@ -1126,6 +1294,16 @@ class CityScene:
             for i, (lbl, col) in enumerate((("Neon Fade (cyan) · 80 CR", PALETTE["cyan"]), ("Gold Buzz (amber) · 80 CR", PALETTE["amber"]), ("Cyber Violet (purple) · 80 CR", PALETTE["purple"]))):
                 br = pygame.Rect(card.x + 28, card.y + 82 + i * 58, card.w - 56, 44)
                 draw_game_button(surf, br, lbl, col, hovered=br.collidepoint(mpos), font_size=13)
+        elif self.modal == "cafe":
+            surf.blit(get_font(18, bold=True).render("CAFE 0x · МЕНЮ КОФЕ", True, PALETTE["cyan"]), (card.x + 28, card.y + 22))
+            for i, (lbl, col) in enumerate((
+                ("Эспрессо (+35 Focus) · 35 CR", PALETTE["cyan"]),
+                ("Нео-Латте (+45 EN, +20 Mood) · 50 CR", PALETTE["amber"]),
+                ("Холодный Матча (+50 FC, +30 Mood) · 65 CR", PALETTE["green"]),
+                ("Двойной Zero-Shot (MAX FC/EN) · 110 CR", PALETTE["purple"]),
+            )):
+                br = pygame.Rect(card.x + 28, card.y + 72 + i * 50, card.w - 56, 40)
+                draw_game_button(surf, br, lbl, col, hovered=br.collidepoint(mpos), font_size=12)
         elif self.modal == "mart":
             surf.blit(get_font(18, bold=True).render("24/7 CYBER MART", True, PALETTE["amber"]), (card.x + 28, card.y + 24))
             for i, (lbl, col) in enumerate((("Энергетик (+40 EN) · 50 CR", PALETTE["green"]), ("Холодный кофе (+35 FC) · 45 CR", PALETTE["cyan"]), ("Аптечка (+100 HP) · 70 CR", PALETTE["red"]))):
