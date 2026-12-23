@@ -1,0 +1,44 @@
+id: eh05_sqli_log_hunt
+number: 276
+tier: 3
+stage: 16
+title: 'EH-05: Охота на SQLi-пробы в access.log'
+summary: Выдели строки лога веб-сервера с признаками SQL-инъекций.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Понимание того, как выглядят SQLi-пробы в логах (`union select`, `' or '1'='1`,
+    `sleep(`), необходимо и Blue Team, и пентестеру.
+  bachelor: Выдели строки лога веб-сервера с признаками SQL-инъекций.
+  master: 'Реализуй `detect_sqli_probes(lines: list[str]) -> list[str]` — декодируй
+    каждую строку через `urllib.parse.unquote_plus` и верни строки, содержащие `''union
+    select''`, `''or 1=1''` или `"'' or ''1''=''1"` (без учёта регистра).'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `detect_sqli_probes(lines: list[str]) -> list[str]` — декодируй
+    каждую строку через `urllib.parse.unquote_plus` и верни строки, содержащие `''union
+    select''`, `''or 1=1''` или `"'' or ''1''=''1"` (без учёта регистра).'
+  bachelor: 'Реализуй `detect_sqli_probes(lines: list[str]) -> list[str]` — декодируй
+    каждую строку через `urllib.parse.unquote_plus` и верни строки, содержащие `''union
+    select''`, `''or 1=1''` или `"'' or ''1''=''1"` (без учёта регистра).'
+  master: 'Реализуй `detect_sqli_probes(lines: list[str]) -> list[str]` — декодируй
+    каждую строку через `urllib.parse.unquote_plus` и верни строки, содержащие `''union
+    select''`, `''or 1=1''` или `"'' or ''1''=''1"` (без учёта регистра).'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: декодируй URL (`unquote_plus`) и проверь сигнатуры.'
+starter_code: "from urllib.parse import unquote_plus\n\n\ndef detect_sqli_probes(lines:\
+  \ list[str]) -> list[str]:\n    return []\n"
+blocks:
+  simple: Понимание того, как выглядят SQLi-пробы в логах (`union select`, `' or '1'='1`,
+    `sleep(`), необходимо и Blue Team, и пентестеру.
+  real_life: Создание правил WAF и SIEM на реальном HTTP-трафике.
+  examples: 'Пример: декодируй URL (`unquote_plus`) и проверь сигнатуры.'

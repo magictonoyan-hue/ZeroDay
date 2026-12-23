@@ -1,0 +1,41 @@
+id: eh07_ssrf_url_audit
+number: 278
+tier: 3
+stage: 16
+title: 'EH-07: Аудит SSRF-рисков (RFC1918, loopback, metadata)'
+summary: Определи URL, указывающие на внутренние или облачные метаданные.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Если сервер ходит по URL пользователя на `127.0.0.1`, `10.x`, `192.168.x`
+    или `169.254.169.254`, это критический риск SSRF.
+  bachelor: Определи URL, указывающие на внутренние или облачные метаданные.
+  master: 'Реализуй `is_internal_url(url: str) -> bool` — верни `True`, если hostname
+    равен `''localhost''` или является приватным/loopback/link-local IP.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `is_internal_url(url: str) -> bool` — верни `True`, если hostname
+    равен `''localhost''` или является приватным/loopback/link-local IP.'
+  bachelor: 'Реализуй `is_internal_url(url: str) -> bool` — верни `True`, если hostname
+    равен `''localhost''` или является приватным/loopback/link-local IP.'
+  master: 'Реализуй `is_internal_url(url: str) -> bool` — верни `True`, если hostname
+    равен `''localhost''` или является приватным/loopback/link-local IP.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: `ipaddress.ip_address(host)` -> `is_private or is_loopback or is_link_local`.'
+starter_code: "import ipaddress\nfrom urllib.parse import urlparse\n\n\ndef is_internal_url(url:\
+  \ str) -> bool:\n    return False\n"
+blocks:
+  simple: Если сервер ходит по URL пользователя на `127.0.0.1`, `10.x`, `192.168.x`
+    или `169.254.169.254`, это критический риск SSRF.
+  real_life: Валидация webhook-эндпоинтов в облачных сервисах.
+  examples: 'Пример: `ipaddress.ip_address(host)` -> `is_private or is_loopback or
+    is_link_local`.'

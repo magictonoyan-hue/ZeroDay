@@ -3064,6 +3064,132 @@
               "mission_path": "code_review/cr14_final_incident_pr"
             }
           ]
+        },
+        {
+          "id": 16,
+          "title": "Ethical Hacking Lab (12 практических аудитов)",
+          "modules": [
+            {
+              "id": "eh01_recon_banners",
+              "number": 272,
+              "title": "EH-01: Разведка версий сервисов (Banner Audit)",
+              "summary": "Извлеки версии сервисов из баннеров и отметь устаревшие релизы по матрице рисков.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh01_recon_banners"
+            },
+            {
+              "id": "eh02_subdomain_audit",
+              "number": 273,
+              "title": "EH-02: Аудит поддоменов (поиск забытых staging/dev/admin)",
+              "summary": "Выдели высокорисковые поддомены из списка разведки DNS.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh02_subdomain_audit"
+            },
+            {
+              "id": "eh03_robots_sitemap",
+              "number": 274,
+              "title": "EH-03: Анализ robots.txt (поиск скрытых путей)",
+              "summary": "Извлеки все запрещённые маршруты Disallow из robots.txt для проверки контроля доступа.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh03_robots_sitemap"
+            },
+            {
+              "id": "eh04_http_headers_audit",
+              "number": 275,
+              "title": "EH-04: Полный аудит защитных HTTP-заголовков",
+              "summary": "Проверь ответ сервера на наличие HSTS, CSP, X-Frame-Options и X-Content-Type-Options.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh04_http_headers_audit"
+            },
+            {
+              "id": "eh05_sqli_log_hunt",
+              "number": 276,
+              "title": "EH-05: Охота на SQLi-пробы в access.log",
+              "summary": "Выдели строки лога веб-сервера с признаками SQL-инъекций.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh05_sqli_log_hunt"
+            },
+            {
+              "id": "eh06_xss_log_hunt",
+              "number": 277,
+              "title": "EH-06: Детекция XSS-индикаторов и экранирование",
+              "summary": "Найди попытки вставки script/onerror/javascript: в параметрах запросов.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh06_xss_log_hunt"
+            },
+            {
+              "id": "eh07_ssrf_url_audit",
+              "number": 278,
+              "title": "EH-07: Аудит SSRF-рисков (RFC1918, loopback, metadata)",
+              "summary": "Определи URL, указывающие на внутренние или облачные метаданные.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh07_ssrf_url_audit"
+            },
+            {
+              "id": "eh08_jwt_secret_audit",
+              "number": 279,
+              "title": "EH-08: Аудит заголовка JWT (декодирование Base64URL)",
+              "summary": "Распарси заголовок JWT-токена и отклони небезопасный alg='none'.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh08_jwt_secret_audit"
+            },
+            {
+              "id": "eh09_linux_privesc_audit",
+              "number": 280,
+              "title": "EH-09: Аудит рисков повышения привилегий в Linux",
+              "summary": "Проверь снимок системы на SUID-бинарники, world-writable cron и небезопасный PATH.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh09_linux_privesc_audit"
+            },
+            {
+              "id": "eh10_git_leak_hunt",
+              "number": 281,
+              "title": "EH-10: Поиск утечек ключей и приватных сертификатов в диффах",
+              "summary": "Обнаружь тестовые префиксы токенов и заголовки BEGIN PRIVATE KEY.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh10_git_leak_hunt"
+            },
+            {
+              "id": "eh11_brute_timeline",
+              "number": 282,
+              "title": "EH-11: Расследование вспышки брутфорса в auth.log",
+              "summary": "Посчитай количество неудачных входов и определи IP с максимальной активностью.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh11_brute_timeline"
+            },
+            {
+              "id": "eh12_final_pentest_report",
+              "number": 283,
+              "title": "EH-12: Итоговый отчёт этичного аудитора (CVSS-приоритизация)",
+              "summary": "Сгруппируй найденные уязвимости по критичности и сформируй вердикт.",
+              "xp": 320,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "ethical_hacking/eh12_final_pentest_report"
+            }
+          ]
         }
       ]
     }

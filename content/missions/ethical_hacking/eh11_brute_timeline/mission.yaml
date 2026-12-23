@@ -1,0 +1,44 @@
+id: eh11_brute_timeline
+number: 282
+tier: 3
+stage: 16
+title: 'EH-11: Расследование вспышки брутфорса в auth.log'
+summary: Посчитай количество неудачных входов и определи IP с максимальной активностью.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Сопоставление числа `Failed password` по IP-адресам позволяет мгновенно выявить
+    источник перебора.
+  bachelor: Посчитай количество неудачных входов и определи IP с максимальной активностью.
+  master: 'Реализуй `top_brute_ip(lines: list[str]) -> tuple[str, int] | None` — из
+    строк с `''Failed password''` и `''from <IP>''` верни `(ip, count)` с максимумом
+    ошибок (или `None`).'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `top_brute_ip(lines: list[str]) -> tuple[str, int] | None` — из
+    строк с `''Failed password''` и `''from <IP>''` верни `(ip, count)` с максимумом
+    ошибок (или `None`).'
+  bachelor: 'Реализуй `top_brute_ip(lines: list[str]) -> tuple[str, int] | None` —
+    из строк с `''Failed password''` и `''from <IP>''` верни `(ip, count)` с максимумом
+    ошибок (или `None`).'
+  master: 'Реализуй `top_brute_ip(lines: list[str]) -> tuple[str, int] | None` — из
+    строк с `''Failed password''` и `''from <IP>''` верни `(ip, count)` с максимумом
+    ошибок (или `None`).'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: Counter(...).most_common(1)[0].'
+starter_code: "from collections import Counter\n\n\ndef top_brute_ip(lines: list[str]):\n\
+  \    return None\n"
+blocks:
+  simple: Сопоставление числа `Failed password` по IP-адресам позволяет мгновенно
+    выявить источник перебора.
+  real_life: Ежедневная задача дежурного аналитика SOC.
+  examples: 'Пример: Counter(...).most_common(1)[0].'

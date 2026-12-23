@@ -1,0 +1,40 @@
+id: eh08_jwt_secret_audit
+number: 279
+tier: 3
+stage: 16
+title: 'EH-08: Аудит заголовка JWT (декодирование Base64URL)'
+summary: Распарси заголовок JWT-токена и отклони небезопасный alg='none'.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Первая часть JWT (до первой точки) — это Base64URL-кодированный JSON заголовка.
+    Анализ `alg` сразу выявляет критические ошибки конфигурации.
+  bachelor: Распарси заголовок JWT-токена и отклони небезопасный alg='none'.
+  master: 'Реализуй `audit_jwt_header(token: str) -> dict` — декодируй первую часть
+    JWT и верни `{''alg'': alg, ''safe'': alg in (''HS256'', ''RS256'')}`.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `audit_jwt_header(token: str) -> dict` — декодируй первую часть
+    JWT и верни `{''alg'': alg, ''safe'': alg in (''HS256'', ''RS256'')}`.'
+  bachelor: 'Реализуй `audit_jwt_header(token: str) -> dict` — декодируй первую часть
+    JWT и верни `{''alg'': alg, ''safe'': alg in (''HS256'', ''RS256'')}`.'
+  master: 'Реализуй `audit_jwt_header(token: str) -> dict` — декодируй первую часть
+    JWT и верни `{''alg'': alg, ''safe'': alg in (''HS256'', ''RS256'')}`.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: base64.urlsafe_b64decode(part + ''==='').'
+starter_code: "import base64, json\n\n\ndef audit_jwt_header(token: str) -> dict:\n\
+  \    return {'alg': '', 'safe': False}\n"
+blocks:
+  simple: Первая часть JWT (до первой точки) — это Base64URL-кодированный JSON заголовка.
+    Анализ `alg` сразу выявляет критические ошибки конфигурации.
+  real_life: Проверка токенов при аутентификации API.
+  examples: 'Пример: base64.urlsafe_b64decode(part + ''==='').'

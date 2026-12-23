@@ -1,0 +1,44 @@
+id: eh02_subdomain_audit
+number: 273
+tier: 3
+stage: 16
+title: 'EH-02: Аудит поддоменов (поиск забытых staging/dev/admin)'
+summary: Выдели высокорисковые поддомены из списка разведки DNS.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Забытые тестовые поддомены (`dev.`, `staging.`, `admin.`, `backup.`) часто
+    имеют слабую защиту и открытые панели управления.
+  bachelor: Выдели высокорисковые поддомены из списка разведки DNS.
+  master: 'Реализуй `risky_subdomains(hosts: list[str]) -> list[str]` — верни отсортированный
+    список уникальных доменов, содержащих метку `''dev''`, `''staging''`, `''admin''`
+    или `''backup''`.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `risky_subdomains(hosts: list[str]) -> list[str]` — верни отсортированный
+    список уникальных доменов, содержащих метку `''dev''`, `''staging''`, `''admin''`
+    или `''backup''`.'
+  bachelor: 'Реализуй `risky_subdomains(hosts: list[str]) -> list[str]` — верни отсортированный
+    список уникальных доменов, содержащих метку `''dev''`, `''staging''`, `''admin''`
+    или `''backup''`.'
+  master: 'Реализуй `risky_subdomains(hosts: list[str]) -> list[str]` — верни отсортированный
+    список уникальных доменов, содержащих метку `''dev''`, `''staging''`, `''admin''`
+    или `''backup''`.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: [''staging.corp.lab'', ''www.corp.lab''] -> [''staging.corp.lab''].'
+starter_code: "RISKY = {'dev', 'staging', 'admin', 'backup'}\n\n\ndef risky_subdomains(hosts:\
+  \ list[str]) -> list[str]:\n    return []\n"
+blocks:
+  simple: Забытые тестовые поддомены (`dev.`, `staging.`, `admin.`, `backup.`) часто
+    имеют слабую защиту и открытые панели управления.
+  real_life: Этап Attack Surface Management в программах Bug Bounty.
+  examples: 'Пример: [''staging.corp.lab'', ''www.corp.lab''] -> [''staging.corp.lab''].'

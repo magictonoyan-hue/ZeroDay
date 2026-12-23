@@ -1,0 +1,41 @@
+id: eh03_robots_sitemap
+number: 274
+tier: 3
+stage: 16
+title: 'EH-03: Анализ robots.txt (поиск скрытых путей)'
+summary: Извлеки все запрещённые маршруты Disallow из robots.txt для проверки контроля
+  доступа.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Файл `robots.txt` предназначен для поисковых роботов, но часто случайно подсказывает
+    исследователю чувствительные пути (`/admin`, `/backup-old`, `/.git`).
+  bachelor: Извлеки все запрещённые маршруты Disallow из robots.txt для проверки контроля
+    доступа.
+  master: 'Реализуй `extract_disallows(robots_txt: str) -> list[str]` — верни отсортированный
+    список уникальных непустых путей после `''Disallow:''`.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `extract_disallows(robots_txt: str) -> list[str]` — верни отсортированный
+    список уникальных непустых путей после `''Disallow:''`.'
+  bachelor: 'Реализуй `extract_disallows(robots_txt: str) -> list[str]` — верни отсортированный
+    список уникальных непустых путей после `''Disallow:''`.'
+  master: 'Реализуй `extract_disallows(robots_txt: str) -> list[str]` — верни отсортированный
+    список уникальных непустых путей после `''Disallow:''`.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: ''Disallow: /backup-old'' -> ''/backup-old''.'
+starter_code: "def extract_disallows(robots_txt: str) -> list[str]:\n    return []\n"
+blocks:
+  simple: Файл `robots.txt` предназначен для поисковых роботов, но часто случайно
+    подсказывает исследователю чувствительные пути (`/admin`, `/backup-old`, `/.git`).
+  real_life: Никогда не используй `robots.txt` вместо настоящей аутентификации!
+  examples: 'Пример: ''Disallow: /backup-old'' -> ''/backup-old''.'

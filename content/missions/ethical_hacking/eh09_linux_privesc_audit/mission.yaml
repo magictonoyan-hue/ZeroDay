@@ -1,0 +1,50 @@
+id: eh09_linux_privesc_audit
+number: 280
+tier: 3
+stage: 16
+title: 'EH-09: Аудит рисков повышения привилегий в Linux'
+summary: Проверь снимок системы на SUID-бинарники, world-writable cron и небезопасный
+  PATH.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'После получения доступа к хосту и пентестер, и защитник проверяют одни и
+    те же векторы: SUID, права на cron-скрипты и переменную `PATH`.'
+  bachelor: Проверь снимок системы на SUID-бинарники, world-writable cron и небезопасный
+    PATH.
+  master: 'Реализуй `privesc_findings(modes: dict[str, int], path_env: str) -> list[str]`
+    — добавь `''SUID_FOUND''` если у любого файла установлен `0o4000`, `''WORLD_WRITABLE''`
+    если установлен `0o002`, `''UNSAFE_PATH''` если в `path_env.split('':'')` есть
+    `''''` или `''.''`. Верни отсортированный список.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `privesc_findings(modes: dict[str, int], path_env: str) -> list[str]`
+    — добавь `''SUID_FOUND''` если у любого файла установлен `0o4000`, `''WORLD_WRITABLE''`
+    если установлен `0o002`, `''UNSAFE_PATH''` если в `path_env.split('':'')` есть
+    `''''` или `''.''`. Верни отсортированный список.'
+  bachelor: 'Реализуй `privesc_findings(modes: dict[str, int], path_env: str) -> list[str]`
+    — добавь `''SUID_FOUND''` если у любого файла установлен `0o4000`, `''WORLD_WRITABLE''`
+    если установлен `0o002`, `''UNSAFE_PATH''` если в `path_env.split('':'')` есть
+    `''''` или `''.''`. Верни отсортированный список.'
+  master: 'Реализуй `privesc_findings(modes: dict[str, int], path_env: str) -> list[str]`
+    — добавь `''SUID_FOUND''` если у любого файла установлен `0o4000`, `''WORLD_WRITABLE''`
+    если установлен `0o002`, `''UNSAFE_PATH''` если в `path_env.split('':'')` есть
+    `''''` или `''.''`. Верни отсортированный список.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: {''suid_count'': ..., ''bad_path'': ...}.'
+starter_code: "def privesc_findings(modes: dict[str, int], path_env: str) -> list[str]:\n\
+  \    return []\n"
+blocks:
+  simple: 'После получения доступа к хосту и пентестер, и защитник проверяют одни
+    и те же векторы: SUID, права на cron-скрипты и переменную `PATH`.'
+  real_life: Автоматическая проверка hardening серверов (аналог LinPEAS-отчёта).
+  examples: 'Пример: {''suid_count'': ..., ''bad_path'': ...}.'

@@ -1,0 +1,43 @@
+id: eh10_git_leak_hunt
+number: 281
+tier: 3
+stage: 16
+title: 'EH-10: Поиск утечек ключей и приватных сертификатов в диффах'
+summary: Обнаружь тестовые префиксы токенов и заголовки BEGIN PRIVATE KEY.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Секреты в публичных репозиториях находят автоматические сканеры за считанные
+    секунды после пуша.
+  bachelor: Обнаружь тестовые префиксы токенов и заголовки BEGIN PRIVATE KEY.
+  master: 'Реализуй `find_leaked_secrets(text: str) -> list[str]` — верни отсортированный
+    список категорий: `''PRIVATE_KEY''` (если есть `''BEGIN PRIVATE KEY''`), `''GITHUB_TOKEN''`
+    (если есть `''ghp_''`), `''AWS_KEY''` (если есть `''AKIA''`).'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `find_leaked_secrets(text: str) -> list[str]` — верни отсортированный
+    список категорий: `''PRIVATE_KEY''` (если есть `''BEGIN PRIVATE KEY''`), `''GITHUB_TOKEN''`
+    (если есть `''ghp_''`), `''AWS_KEY''` (если есть `''AKIA''`).'
+  bachelor: 'Реализуй `find_leaked_secrets(text: str) -> list[str]` — верни отсортированный
+    список категорий: `''PRIVATE_KEY''` (если есть `''BEGIN PRIVATE KEY''`), `''GITHUB_TOKEN''`
+    (если есть `''ghp_''`), `''AWS_KEY''` (если есть `''AKIA''`).'
+  master: 'Реализуй `find_leaked_secrets(text: str) -> list[str]` — верни отсортированный
+    список категорий: `''PRIVATE_KEY''` (если есть `''BEGIN PRIVATE KEY''`), `''GITHUB_TOKEN''`
+    (если есть `''ghp_''`), `''AWS_KEY''` (если есть `''AKIA''`).'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: проверь `BEGIN PRIVATE KEY`, `ghp_`, `AKIA`.'
+starter_code: "def find_leaked_secrets(text: str) -> list[str]:\n    return []\n"
+blocks:
+  simple: Секреты в публичных репозиториях находят автоматические сканеры за считанные
+    секунды после пуша.
+  real_life: Pre-commit хуки и CI-сканеры вроде gitleaks.
+  examples: 'Пример: проверь `BEGIN PRIVATE KEY`, `ghp_`, `AKIA`.'

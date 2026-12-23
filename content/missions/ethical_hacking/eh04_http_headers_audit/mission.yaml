@@ -1,0 +1,45 @@
+id: eh04_http_headers_audit
+number: 275
+tier: 3
+stage: 16
+title: 'EH-04: Полный аудит защитных HTTP-заголовков'
+summary: Проверь ответ сервера на наличие HSTS, CSP, X-Frame-Options и X-Content-Type-Options.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Защитные заголовки закрывают целые классы браузерных атак: clickjacking,
+    MIME-sniffing, downgrade до HTTP и часть XSS.'
+  bachelor: Проверь ответ сервера на наличие HSTS, CSP, X-Frame-Options и X-Content-Type-Options.
+  master: 'Реализуй `missing_sec_headers(headers: dict[str, str]) -> list[str]` —
+    проверь наличие `strict-transport-security`, `content-security-policy`, `x-frame-options`,
+    `x-content-type-options` (без учёта регистра). Верни отсортированный список отсутствующих.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `missing_sec_headers(headers: dict[str, str]) -> list[str]` — проверь
+    наличие `strict-transport-security`, `content-security-policy`, `x-frame-options`,
+    `x-content-type-options` (без учёта регистра). Верни отсортированный список отсутствующих.'
+  bachelor: 'Реализуй `missing_sec_headers(headers: dict[str, str]) -> list[str]`
+    — проверь наличие `strict-transport-security`, `content-security-policy`, `x-frame-options`,
+    `x-content-type-options` (без учёта регистра). Верни отсортированный список отсутствующих.'
+  master: 'Реализуй `missing_sec_headers(headers: dict[str, str]) -> list[str]` —
+    проверь наличие `strict-transport-security`, `content-security-policy`, `x-frame-options`,
+    `x-content-type-options` (без учёта регистра). Верни отсортированный список отсутствующих.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: вернуть список отсутствующих обязательных заголовков.'
+starter_code: "REQ = ('strict-transport-security', 'content-security-policy', 'x-frame-options',\
+  \ 'x-content-type-options')\n\n\ndef missing_sec_headers(headers: dict[str, str])\
+  \ -> list[str]:\n    return list(REQ)\n"
+blocks:
+  simple: 'Защитные заголовки закрывают целые классы браузерных атак: clickjacking,
+    MIME-sniffing, downgrade до HTTP и часть XSS.'
+  real_life: Автоматическая проверка на каждом релизе веб-сервиса.
+  examples: 'Пример: вернуть список отсутствующих обязательных заголовков.'

@@ -1,0 +1,46 @@
+id: eh01_recon_banners
+number: 272
+tier: 3
+stage: 16
+title: 'EH-01: Разведка версий сервисов (Banner Audit)'
+summary: Извлеки версии сервисов из баннеров и отметь устаревшие релизы по матрице
+  рисков.
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Первый шаг этичного пентеста (Recon) — определить, какие сервисы и версии
+    работают на целевом стенде, чтобы проверить известные уязвимости.
+  bachelor: Извлеки версии сервисов из баннеров и отметь устаревшие релизы по матрице
+    рисков.
+  master: 'Реализуй `find_outdated_banners(banners: dict[str, str], blocked_prefixes:
+    tuple[str, ...]) -> list[str]` — верни отсортированный список сервисов, чей баннер
+    начинается с любого префикса из `blocked_prefixes`.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `find_outdated_banners(banners: dict[str, str], blocked_prefixes:
+    tuple[str, ...]) -> list[str]` — верни отсортированный список сервисов, чей баннер
+    начинается с любого префикса из `blocked_prefixes`.'
+  bachelor: 'Реализуй `find_outdated_banners(banners: dict[str, str], blocked_prefixes:
+    tuple[str, ...]) -> list[str]` — верни отсортированный список сервисов, чей баннер
+    начинается с любого префикса из `blocked_prefixes`.'
+  master: 'Реализуй `find_outdated_banners(banners: dict[str, str], blocked_prefixes:
+    tuple[str, ...]) -> list[str]` — верни отсортированный список сервисов, чей баннер
+    начинается с любого префикса из `blocked_prefixes`.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: {''ssh'': ''OpenSSH_7.2p2''} -> устаревшая версия (< 8.9).'
+starter_code: "def find_outdated_banners(banners: dict[str, str], blocked_prefixes:\
+  \ tuple[str, ...]) -> list[str]:\n    return []\n"
+blocks:
+  simple: Первый шаг этичного пентеста (Recon) — определить, какие сервисы и версии
+    работают на целевом стенде, чтобы проверить известные уязвимости.
+  real_life: Инвентаризация внешнего периметра компании перед поиском устаревших nginx/OpenSSH/Redis.
+  examples: 'Пример: {''ssh'': ''OpenSSH_7.2p2''} -> устаревшая версия (< 8.9).'

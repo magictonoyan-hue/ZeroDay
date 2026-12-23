@@ -6,17 +6,17 @@
 ### *Zero-to-Master Cybersecurity & Programming Simulator (`ATX-OS`)*
 
 **Нативная 2D-игра и виртуальная операционная система, которая ведёт с полного нуля до практического уровня программирования и кибербезопасности.**  
-Никакой «магической симуляции взлома» — **271 уникальная миссия**: 253 урока, 4 живых Capstone-проекта и 14 многофайловых `Code Review` репозиториев с офлайн-наставником **VEX**.
+Никакой «магической симуляции взлома» — **283 уникальные миссии**: 253 урока, 4 живых Capstone-проекта, 14 `Code Review` репозиториев и 12 `Ethical Hacking` лабораторий с офлайн-наставником **VEX**.
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v6.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v6.0" />
+    <img src="https://img.shields.io/badge/Release-v7.1-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v7.1" />
   </a>
   <a href="#-скачать-готовую-игру">
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
   </a>
   <a href="#-программа-обучения-257-уроков-и-capstone">
-    <img src="https://img.shields.io/badge/Lessons-271%20Unique-ffb800?style=for-the-badge&labelColor=070a0f" alt="271 Lessons" />
+    <img src="https://img.shields.io/badge/Lessons-283%20Unique-ffb800?style=for-the-badge&labelColor=070a0f" alt="283 Lessons" />
   </a>
   <a href="#-примеры-уроков-и-живых-задач">
     <img src="https://img.shields.io/badge/Mentor-Offline%20RAG%20(FTS5)-00f59b?style=for-the-badge&labelColor=070a0f" alt="Offline RAG" />
@@ -187,9 +187,9 @@ print("Packets captured:", packets)
 
 ---
 
-## 🗺️ Программа обучения (271 миссия: 253 урока + Capstone + Code Review)
+## 🗺️ Программа обучения (283 миссии: 16 этапов)
 
-Полная карта в `content/roadmap.json` охватывает **15 треков** — все **271 миссия уникальна**, с теорией (`zero` / `bachelor` / `master`), диаграммой, словарём, `lab/` и собственным автотестом `verify.py`:
+Полная карта в `content/roadmap.json` охватывает **16 треков** — все **283 миссии уникальны**, с теорией (`zero` / `bachelor` / `master`), диаграммой, словарём, `lab/` и собственным автотестом `verify.py`:
 
 | # | Этап | Готово |
 | :-: | :--- | :-: |
@@ -208,6 +208,7 @@ print("Packets captured:", packets)
 | 13 | 🛡️ Red Team / Ethical Hacking (защитные практики) | ✅ **16 / 16** |
 | 14 | 🚀 **Capstone: свой HTTP API, бинарный PCAP, CTF-арена и Docker-стенд** | ✅ **4 / 4** |
 | 15 | 🧩 **Code Review & Debugging (14 многофайловых мини-репозиториев)** | ✅ **14 / 14** |
+| 16 | 🕵️ **Ethical Hacking Lab (12 практических аудитов Recon/Web/JWT/Privesc)** | ✅ **12 / 12** |
 
 ---
 

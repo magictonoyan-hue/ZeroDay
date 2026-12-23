@@ -1,0 +1,40 @@
+id: eh06_xss_log_hunt
+number: 277
+tier: 3
+stage: 16
+title: 'EH-06: Детекция XSS-индикаторов и экранирование'
+summary: 'Найди попытки вставки script/onerror/javascript: в параметрах запросов.'
+xp: 320
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Анализ входящих параметров на `<script`, `onerror=`, `javascript:` помогает
+    быстро замечать XSS-сканирование.
+  bachelor: 'Найди попытки вставки script/onerror/javascript: в параметрах запросов.'
+  master: 'Реализуй `is_xss_probe(param: str) -> bool` — верни `True`, если после
+    `unquote_plus` в нижнем регистре есть `''<script''`, `''onerror=''` или `''javascript:''`.'
+diagram: '[Recon / Artifact] ---> [ Audit & Verify ] ---> [Report / Fix]'
+goal:
+  zero: 'Реализуй `is_xss_probe(param: str) -> bool` — верни `True`, если после `unquote_plus`
+    в нижнем регистре есть `''<script''`, `''onerror=''` или `''javascript:''`.'
+  bachelor: 'Реализуй `is_xss_probe(param: str) -> bool` — верни `True`, если после
+    `unquote_plus` в нижнем регистре есть `''<script''`, `''onerror=''` или `''javascript:''`.'
+  master: 'Реализуй `is_xss_probe(param: str) -> bool` — верни `True`, если после
+    `unquote_plus` в нижнем регистре есть `''<script''`, `''onerror=''` или `''javascript:''`.'
+checklist:
+- Изучи теорию и пример
+- Допиши solution.py
+- Нажми Проверить
+glossary:
+- term: Ethical Hacking
+  def: Авторизованное тестирование и аудит безопасности для защиты систем.
+hints:
+- 'Пример: проверь декодированную строку в нижнем регистре.'
+starter_code: "from urllib.parse import unquote_plus\n\n\ndef is_xss_probe(param:\
+  \ str) -> bool:\n    return False\n"
+blocks:
+  simple: Анализ входящих параметров на `<script`, `onerror=`, `javascript:` помогает
+    быстро замечать XSS-сканирование.
+  real_life: Мониторинг логов входного API-шлюза и проверка фильтров.
+  examples: 'Пример: проверь декодированную строку в нижнем регистре.'
