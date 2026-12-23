@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v4.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v4.0" />
+    <img src="https://img.shields.io/badge/Release-v5.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v5.0" />
   </a>
   <a href="#-скачать-готовую-игру">
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
@@ -96,6 +96,8 @@
 | **📦 Экспорт GitHub-портфолио** | Собирает **18 Capstone/CR проектов** с `verify.py` и `README.md` в `~/ZeroDay_Portfolio/` | `export` |
 | **🏆 Достижения и живые стикеры** | 7 ачивок с тост-уведомлением и светящимися наклейками на стене в `RoomScene` | `achievements` |
 | **🎧 Процедурный эмбиент дождя** | Мягкий шум дождя и звуки тревоги/клавиатуры/успеха (чистый Python) | `sound on\|off\|rain` |
+| **⌨️ Палитра команд (`Ctrl+K` / `F1`)** | Мгновенный запуск любого окна, атаки, экспорта портфолио, треков и звука | `Ctrl+K` или `F1` |
+| **📊 Ранг, статистика и `Daily Quest`** | 7 рангов (`Newbie` → `Zero-Day Master`) + ежедневное задание с наградой `+300 XP` | `stats` / `daily` / `daily claim` |
 
 ---
 

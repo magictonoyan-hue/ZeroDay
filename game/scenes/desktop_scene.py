@@ -14,6 +14,7 @@ from app.core.exam_generator import ExamGenerator
 from app.core.live_tools import compile_and_run_c, format_tools_report
 from app.core.portfolio_export import export_github_portfolio
 from app.core.rag_engine import RagEngine
+from app.core.rank_daily import format_stats_report, get_rank_info, get_today_quest
 from app.core.shell_emu import run_emu_command
 from game.gfx import (
     build_desktop_wallpaper,
@@ -80,6 +81,7 @@ BUILTIN_CMDS = [
     "missions", "start", "hint", "verify", "check", "notes",
     "exam", "answer", "interview", "tools", "dirty", "career", "difficulty",
     "attack", "block", "ask", "export", "achievements", "sound",
+    "stats", "rank", "daily",
 ]
 
 LOCAL_PAGES = {
@@ -211,9 +213,28 @@ class DesktopScene:
         self.uptime = 100.0
         self.pulses: list[float] = []
 
-        # Achievement toast banner state
+        # Achievement toast banner + Ctrl+K Command Palette state
         self.toast_text = ""
         self.toast_timer = 0.0
+        self.palette_open = False
+        self.palette_query = ""
+        self.palette_actions = [
+            ("Open Missions (271)", lambda: self._focus_win(self._get_win("missions"))),
+            ("Open Terminal", lambda: self._focus_win(self._get_win("terminal"))),
+            ("Open Code Editor", lambda: self._focus_win(self._get_win("editor"))),
+            ("Open Files", lambda: self._focus_win(self._get_win("files"))),
+            ("Open Browser (Lab)", lambda: self._focus_win(self._get_win("browser"))),
+            ("Open NetMap", lambda: self._focus_win(self._get_win("netmap"))),
+            ("Open VEX Notes (RAG)", lambda: self._focus_win(self._get_win("vex"))),
+            ("Start Live Attack (Red vs Blue)", self._start_attack),
+            ("Show Daily Quest", lambda: self._run_terminal_cmd("daily")),
+            ("Show Operator Stats & Rank", lambda: self._run_terminal_cmd("stats")),
+            ("Show Career Tracks", lambda: self._run_terminal_cmd("career")),
+            ("Show Achievements", lambda: self._run_terminal_cmd("achievements")),
+            ("Export GitHub Portfolio", lambda: self._run_terminal_cmd("export")),
+            ("Toggle Rain Ambient", lambda: self._run_terminal_cmd("sound rain")),
+            ("Return to Living Room", lambda: self.engine.switch_scene("room")),
+        ]
 
         # Files state
         self._file_entries: list[Path] = []
@@ -434,8 +455,32 @@ class DesktopScene:
                 "Missions: missions | start <1..271|id> | hint | verify | notes",
                 "Practice: exam [1-13] | answer <v> | interview <txt> | career",
                 "20/10:    attack | block <ip> | ask <q> | export | achievements | sound",
-                "Labs:     tools | dirty auth|jsonl|csv | dirty check <val> | difficulty",
+                "30/10:    stats | rank | daily | daily claim | Ctrl+K (Command Palette)",
             ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low in ("stats", "rank"):
+            self.term_lines.extend(format_stats_report(self.engine.db, len(self._all_modules())))
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "daily" or low.startswith("daily "):
+            dq = get_today_quest()
+            claimed = self.engine.db.get_setting("daily_claimed", "") == dq.day_key
+            if low == "daily claim":
+                if claimed:
+                    self.term_lines.append("[INFO] Today's daily quest reward already claimed!")
+                else:
+                    dxp = self._award_xp(f"daily_{dq.day_key}", dq.reward_xp)
+                    self.engine.db.set_setting("daily_claimed", dq.day_key)
+                    self.term_lines.append(f"[PASS] Daily Quest claimed! +{dxp} XP (+{dq.reward_cr} CR bonus)")
+                    self.engine.sfx.play("level_up")
+            else:
+                st = "[CLAIMED]" if claimed else "[ACTIVE]"
+                self.term_lines.extend([
+                    f"=== DAILY QUEST {dq.day_key} {st} ===",
+                    f"  {dq.title}  (+{dq.reward_xp} XP)",
+                    f"  {dq.hint}  |  Claim: daily claim",
+                ])
             self.term_lines = self.term_lines[-24:]
             return
         if low == "attack":
@@ -769,6 +814,27 @@ class DesktopScene:
 
         if event.type == pygame.KEYDOWN:
             mods = pygame.key.get_mods()
+            # Global Ctrl+K / F1 Command Palette!
+            if ((mods & pygame.KMOD_CTRL) and event.key == pygame.K_k) or event.key == pygame.K_F1:
+                self.palette_open = not self.palette_open
+                self.palette_query = ""
+                self.engine.sfx.play("click")
+                return
+            if self.palette_open:
+                if event.key == pygame.K_ESCAPE:
+                    self.palette_open = False
+                elif event.key == pygame.K_RETURN:
+                    q = self.palette_query.strip().lower()
+                    hits = [(lbl, fn) for lbl, fn in self.palette_actions if q in lbl.lower()]
+                    self.palette_open = False
+                    if hits:
+                        hits[0][1]()
+                        self.engine.sfx.play("click")
+                elif event.key == pygame.K_BACKSPACE:
+                    self.palette_query = self.palette_query[:-1]
+                elif event.unicode and ord(event.unicode) >= 32:
+                    self.palette_query += event.unicode
+                return
             if event.key == pygame.K_ESCAPE:
                 self.engine.switch_scene("room")
                 return
@@ -1206,6 +1272,28 @@ class DesktopScene:
                     pygame.draw.circle(surf, PALETTE["amber"], (row_r.x + 18, row_r.centery), 7, 1)
                     pygame.draw.circle(surf, PALETTE["amber"], (row_r.x + 18, row_r.centery), 2)
                 surf.blit(get_font(13, bold=row_r.collidepoint(mpos)).render(lbl, True, PALETTE["text"]), (row_r.x + 38, row_r.y + 8))
+
+        if self.palette_open:
+            dim = pygame.Surface((VIRTUAL_W, VIRTUAL_H), pygame.SRCALPHA)
+            dim.fill((0, 0, 0, 120))
+            surf.blit(dim, (0, 0))
+            pr = pygame.Rect(VIRTUAL_W // 2 - 270, 96, 540, 404)
+            draw_glow_rect(surf, pr, PALETTE["cyan"], radius=12, layers=3, spread=4, max_alpha=36)
+            pygame.draw.rect(surf, (10, 16, 25), pr, border_radius=10)
+            pygame.draw.rect(surf, PALETTE["cyan"], pr, 1, border_radius=10)
+            draw_corner_ticks(surf, pr, PALETTE["green"], length=12, thickness=2, pad=4)
+            ib = pygame.Rect(pr.x + 14, pr.y + 14, pr.w - 28, 36)
+            pygame.draw.rect(surf, PALETTE["term_bg"], ib, border_radius=6)
+            pygame.draw.rect(surf, PALETTE["border_hi"], ib, 1, border_radius=6)
+            surf.blit(get_font(14).render(f"> {self.palette_query}_", True, PALETTE["cyan"]), (ib.x + 12, ib.y + 9))
+            q = self.palette_query.strip().lower()
+            hits = [(lbl, fn) for lbl, fn in self.palette_actions if q in lbl.lower()][:9]
+            for i, (lbl, _fn) in enumerate(hits):
+                rr = pygame.Rect(pr.x + 14, pr.y + 62 + i * 36, pr.w - 28, 32)
+                if i == 0:
+                    pygame.draw.rect(surf, (20, 38, 56), rr, border_radius=6)
+                    pygame.draw.rect(surf, PALETTE["green"], rr, 1, border_radius=6)
+                surf.blit(get_font(13, bold=(i == 0)).render(lbl, True, PALETTE["text"] if i == 0 else PALETTE["muted"]), (rr.x + 12, rr.y + 7))
 
         if self.toast_timer > 0 and self.toast_text:
             tr = pygame.Rect(VIRTUAL_W // 2 - 250, 14, 500, 40)
