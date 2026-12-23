@@ -24,6 +24,7 @@ a = Analysis(
         (str(ROOT / "assets"), "assets"),
         (str(ROOT / "locales"), "locales"),
         (str(ROOT / "content"), "content"),
+        (str(ROOT / "docker_lab"), "docker_lab"),
     ],
     hiddenimports=["yaml", "pygame", "PIL", "sqlite3"],
     hookspath=[],

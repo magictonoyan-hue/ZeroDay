@@ -145,6 +145,8 @@ def draw_app_icon(
         "browser": PALETTE["teal"],
         "netmap": (140, 120, 255),
         "vex": PALETTE["green"],
+        "shop": PALETTE["amber"],
+        "mail": PALETTE["cyan"],
     }
     acc = accents.get(app_id, PALETTE["cyan"])
     box = pygame.Rect(cx - size // 2, cy - size // 2, size, size)
@@ -213,6 +215,17 @@ def draw_app_icon(
         pygame.draw.polygon(surf, acc, diamond, 2)
         pygame.draw.circle(surf, PALETTE["cyan"], (cx, cy), 3)
         pygame.draw.circle(surf, (255, 255, 255), (cx, cy), 1)
+    elif app_id == "shop":
+        # Stylized cyber crate / bag
+        pygame.draw.rect(surf, (38, 28, 12), (cx - 10, cy - 4, 20, 15), border_radius=3)
+        pygame.draw.rect(surf, acc, (cx - 10, cy - 4, 20, 15), 2, border_radius=3)
+        pygame.draw.arc(surf, acc, (cx - 6, cy - 11, 12, 12), 0, math.pi, 2)
+        pygame.draw.circle(surf, PALETTE["green"], (cx, cy + 3), 2)
+    elif app_id == "mail":
+        # Sleek neon envelope
+        pygame.draw.rect(surf, (14, 30, 44), (cx - 11, cy - 8, 22, 16), border_radius=3)
+        pygame.draw.rect(surf, acc, (cx - 11, cy - 8, 22, 16), 2, border_radius=3)
+        pygame.draw.lines(surf, acc, False, [(cx - 10, cy - 7), (cx, cy + 1), (cx + 10, cy - 7)], 2)
 
 
 def draw_glass_window_chrome(

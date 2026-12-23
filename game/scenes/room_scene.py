@@ -25,6 +25,14 @@ class RoomScene:
         self.hover = ""
         self._rain = [[random.uniform(315, 965), random.uniform(60, 385), random.uniform(210, 340)] for _ in range(60)]
         self._steam = [[random.random(), random.random()] for _ in range(9)]
+        self._bg_png: pygame.Surface | None = None
+        try:
+            from app.core.paths import resource_path
+            bg_p = resource_path("assets", "room", "room_bg.png")
+            if bg_p.exists():
+                self._bg_png = pygame.transform.smoothscale(pygame.image.load(str(bg_p)).convert_alpha(), (VIRTUAL_W, 720))
+        except Exception:
+            self._bg_png = None
 
         self.zones = {
             "bed": pygame.Rect(38, 452, 246, 92),
@@ -151,7 +159,25 @@ class RoomScene:
         owned = get_owned_items(self.engine.db)
         monitors = 3 if ("triple_monitor" in owned or xp >= 1200) else (2 if ("dual_monitor" in owned or xp >= 300) else 1)
         stickers = [a.sticker for a in list_unlocked(self.engine.db)]
-        draw_pixel_room(surf, self._t, self._rain, self._steam, monitors=monitors, stickers=stickers, hover_zone=self.hover)
+        if self._bg_png is not None:
+            surf.blit(self._bg_png, (0, 0))
+            # Live animated rain streaks clipped strictly inside the panoramic window glass
+            win_clip = pygame.Rect(216, 178, 848, 224)
+            prev_clip = surf.get_clip()
+            surf.set_clip(win_clip)
+            for dx, dy, _spd in self._rain:
+                ry = 178 + (dy % 224)
+                pygame.draw.line(surf, (120, 200, 230), (int(dx), int(ry)), (int(dx) - 4, int(ry) + 14), 1)
+            surf.set_clip(prev_clip)
+            # Live glowing achievement stickers on right wall
+            for i, stk in enumerate(stickers[:6]):
+                sr = pygame.Rect(1040 + (i % 3) * 58, 134 + (i // 3) * 32, 50, 22)
+                pygame.draw.rect(surf, (14, 34, 42), sr, border_radius=4)
+                pygame.draw.rect(surf, PALETTE["green"], sr, 1, border_radius=4)
+                st_t = get_font(10, bold=True).render(stk, True, PALETTE["green"])
+                surf.blit(st_t, st_t.get_rect(center=sr.center))
+        else:
+            draw_pixel_room(surf, self._t, self._rain, self._steam, monitors=monitors, stickers=stickers, hover_zone=self.hover)
 
         # Warm synth ambient lamp glow (purchased in ATX-Shop!)
         if "synth_lamp" in owned:

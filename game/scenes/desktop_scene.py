@@ -10,13 +10,14 @@ import pygame
 from app.core.achievements import format_achievements_report, unlock_achievement
 from app.core.career_tracks import format_career_report
 from app.core.dirty_data import DirtyDataset, generate_messy_auth_log, generate_messy_csv, generate_messy_jsonl
+from app.core.docker_lab import docker_lab_down, docker_lab_status, docker_lab_up
 from app.core.exam_generator import ExamGenerator
 from app.core.live_tools import compile_and_run_c, format_tools_report
 from app.core.portfolio_export import export_github_portfolio
 from app.core.rag_engine import RagEngine
 from app.core.rank_daily import format_stats_report, get_rank_info, get_today_quest
-from app.core.shop import buy_item, format_shop_report, get_owned_items
-from app.core.story_arc import format_story_mail, make_story_choice
+from app.core.shop import ITEMS as SHOP_ITEMS, buy_item, format_shop_report, get_owned_items
+from app.core.story_arc import CHAPTERS as STORY_CHAPTERS, format_story_mail, get_story_state, make_story_choice
 from app.core.virtual_net import find_host, format_netscan
 from app.core.shell_emu import run_emu_command
 from game.gfx import (
@@ -85,7 +86,7 @@ BUILTIN_CMDS = [
     "exam", "answer", "interview", "tools", "dirty", "career", "difficulty",
     "attack", "block", "ask", "export", "achievements", "sound",
     "stats", "rank", "daily",
-    "story", "mail", "shop", "buy", "outfit", "netscan", "ssh", "exit",
+    "story", "mail", "shop", "buy", "outfit", "netscan", "ssh", "exit", "dockerlab",
 ]
 
 LOCAL_PAGES = {
@@ -149,6 +150,8 @@ class DesktopScene:
             GameWindow("browser", "Browser · Local Lab", "Browser", pygame.Rect(210, 44, 680, 490)),
             GameWindow("netmap", "NetMap · Corp Lab", "NetMap", pygame.Rect(190, 58, 700, 450)),
             GameWindow("vex", "VEX Notes · Local RAG", "VEX", pygame.Rect(270, 54, 620, 480)),
+            GameWindow("shop", "ATX-Shop · Upgrades", "Shop", pygame.Rect(220, 46, 660, 510)),
+            GameWindow("mail", "ATX-Mail · PROTOCOL: ZERO", "Mail", pygame.Rect(240, 62, 640, 430)),
             GameWindow("guide", "Mission Guide", "Guide", pygame.Rect(838, 20, 424, 628)),
             GameWindow("terminal", ">_  Terminal", "Terminal", pygame.Rect(126, 20, 696, 628)),
         ]
@@ -231,6 +234,9 @@ class DesktopScene:
             ("Open Browser (Lab)", lambda: self._focus_win(self._get_win("browser"))),
             ("Open NetMap", lambda: self._focus_win(self._get_win("netmap"))),
             ("Open VEX Notes (RAG)", lambda: self._focus_win(self._get_win("vex"))),
+            ("Open ATX-Shop (GUI)", lambda: self._focus_win(self._get_win("shop"))),
+            ("Open ATX-Mail (GUI Story)", lambda: self._focus_win(self._get_win("mail"))),
+            ("Docker 3-Node Lab Status", lambda: self._run_terminal_cmd("dockerlab status")),
             ("Start Live Attack (Red vs Blue)", self._start_attack),
             ("Show Daily Quest", lambda: self._run_terminal_cmd("daily")),
             ("Show Operator Stats & Rank", lambda: self._run_terminal_cmd("stats")),
@@ -468,6 +474,7 @@ class DesktopScene:
             self.term_lines = self.term_lines[-24:]
             return
         if low in ("story", "mail"):
+            self._focus_win(self._get_win("mail"))
             self.term_lines.extend(format_story_mail(self.engine.db))
             self.term_lines = self.term_lines[-24:]
             return
@@ -487,7 +494,18 @@ class DesktopScene:
             self.term_lines = self.term_lines[-24:]
             return
         if low == "shop":
+            self._focus_win(self._get_win("shop"))
             self.term_lines.extend(format_shop_report(self.engine.db))
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("dockerlab"):
+            arg = low.split()[1] if len(low.split()) > 1 else "status"
+            if arg == "up":
+                self.term_lines.extend(docker_lab_up())
+            elif arg == "down":
+                self.term_lines.extend(docker_lab_down())
+            else:
+                self.term_lines.extend(docker_lab_status())
             self.term_lines = self.term_lines[-24:]
             return
         if low.startswith("buy "):
@@ -1050,7 +1068,7 @@ class DesktopScene:
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             ty = VIRTUAL_H - self.TASKBAR_H
             if self.start_open:
-                menu_ids = ["terminal", "missions", "files", "editor", "browser", "netmap", "vex", "room"]
+                menu_ids = ["terminal", "missions", "files", "editor", "browser", "netmap", "vex", "shop", "mail", "room"]
                 mr = pygame.Rect(10, ty - (len(menu_ids) * 38 + 18), 232, len(menu_ids) * 38 + 18)
                 if mr.collidepoint(mpos):
                     idx = (my - mr.y - 9) // 38
@@ -1195,6 +1213,68 @@ class DesktopScene:
                     self.firewall_blocking = not self.firewall_blocking
                     self.netmap_note = "FIREWALL: BLOCKING BOT/SRC traffic!" if self.firewall_blocking else "FIREWALL: OPEN (click to block BOT/SRC)."
                 self.engine.sfx.play("click")
+        elif w.app_id == "shop":
+            owned = get_owned_items(self.engine.db)
+            for i, it in enumerate(SHOP_ITEMS):
+                btn_r = pygame.Rect(b.right - 134, b.y + 52 + i * 56 + 6, 114, 34)
+                if btn_r.collidepoint(mpos):
+                    if it.id in owned:
+                        if it.id.startswith("hoodie_"):
+                            col = it.id.split("_", 1)[1]
+                            self.engine.db.set_setting("outfit", col)
+                            self.toast_text = f"Outfit changed to {col}!"
+                            self.toast_timer = 2.5
+                    else:
+                        ok, msg = buy_item(self.engine.db, it.id)
+                        self.toast_text = msg
+                        self.toast_timer = 3.0
+                        self.engine.sfx.play("level_up" if ok else "error")
+                    return
+        elif w.app_id == "mail":
+            ch_idx, choices = get_story_state(self.engine.db)
+            if len(choices) < len(STORY_CHAPTERS):
+                for num, y_off in ((1, 210), (2, 260)):
+                    cr = pygame.Rect(b.x + 20, b.y + y_off, b.w - 40, 38)
+                    if cr.collidepoint(mpos):
+                        ok, msg, xpb, crb = make_story_choice(self.engine.db, num)
+                        if ok:
+                            dxp = self._award_xp("story_ch", xpb)
+                            self.engine.db.add_credits(crb)
+                            self.toast_text = f"{msg} (+{dxp} XP, +{crb} CR)"
+                            self.toast_timer = 3.5
+                            self.engine.sfx.play("level_up")
+                        return
+        elif w.app_id == "shop":
+            owned = get_owned_items(self.engine.db)
+            for i, it in enumerate(SHOP_ITEMS):
+                btn_r = pygame.Rect(b.right - 134, b.y + 56 + i * 56, 114, 34)
+                if btn_r.collidepoint(mpos):
+                    if it.id in owned:
+                        if it.id.startswith("hoodie_"):
+                            col = it.id.split("_", 1)[1]
+                            self.engine.db.set_setting("outfit", col)
+                            self.toast_text = f"Outfit changed to {col}!"
+                            self.toast_timer = 2.5
+                    else:
+                        ok, msg = buy_item(self.engine.db, it.id)
+                        self.toast_text = msg
+                        self.toast_timer = 3.0
+                        self.engine.sfx.play("level_up" if ok else "error")
+                    return
+        elif w.app_id == "mail":
+            ch_idx, choices = get_story_state(self.engine.db)
+            if len(choices) < len(STORY_CHAPTERS):
+                for num, y_off in ((1, 210), (2, 260)):
+                    cr = pygame.Rect(b.x + 20, b.y + y_off, b.w - 40, 38)
+                    if cr.collidepoint(mpos):
+                        ok, msg, xpb, crb = make_story_choice(self.engine.db, num)
+                        if ok:
+                            dxp = self._award_xp("story_ch", xpb)
+                            self.engine.db.add_credits(crb)
+                            self.toast_text = f"{msg} (+{dxp} XP, +{crb} CR)"
+                            self.toast_timer = 3.5
+                            self.engine.sfx.play("level_up")
+                        return
         elif w.app_id == "editor":
             if pygame.Rect(b.right - 92, b.y + 6, 80, 24).collidepoint(mpos):
                 self._save_editor_file()
@@ -1334,7 +1414,7 @@ class DesktopScene:
             items = [
                 ("terminal", "Terminal"), ("missions", "Missions"), ("files", "Files"),
                 ("editor", "Editor"), ("browser", "Browser"), ("netmap", "NetMap"),
-                ("vex", "VEX Notes"), ("room", "Back to Room"),
+                ("vex", "VEX Notes"), ("shop", "ATX-Shop"), ("mail", "ATX-Mail"), ("room", "Back to Room"),
             ]
             mr = pygame.Rect(10, ty - (len(items) * 38 + 18), 232, len(items) * 38 + 18)
             sh = pygame.Surface((mr.w + 20, mr.h + 20), pygame.SRCALPHA)
@@ -1421,6 +1501,10 @@ class DesktopScene:
             self._draw_netmap(surf, b)
         elif w.app_id == "vex":
             self._draw_vex(surf, b)
+        elif w.app_id == "shop":
+            self._draw_shop(surf, b, mpos)
+        elif w.app_id == "mail":
+            self._draw_mail(surf, b, mpos)
         surf.set_clip(prev)
         draw_resize_grip(surf, w.rect, focused)
 
@@ -1513,6 +1597,45 @@ class DesktopScene:
         for i, ln in enumerate(self.vex_results[:16]):
             col = PALETTE["amber"] if ln.startswith("[") else PALETTE["text"]
             surf.blit(get_font(12).render(ln, True, col), (b.x + 14, b.y + 58 + i * 21))
+
+    def _draw_shop(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
+        cr = int(self.engine.db.get_room_state().get("credits", 0))
+        owned = get_owned_items(self.engine.db)
+        surf.blit(get_font(15, bold=True).render(f"ATX-SHOP  ·  Balance: {cr} CR", True, PALETTE["amber"]), (b.x + 20, b.y + 14))
+        pygame.draw.line(surf, PALETTE["border"], (b.x, b.y + 44), (b.right, b.y + 44))
+        for i, it in enumerate(SHOP_ITEMS):
+            ry = b.y + 52 + i * 56
+            card = pygame.Rect(b.x + 16, ry, b.w - 32, 46)
+            pygame.draw.rect(surf, (16, 24, 36), card, border_radius=7)
+            pygame.draw.rect(surf, PALETTE["green"] if it.id in owned else PALETTE["border_hi"], card, 1, border_radius=7)
+            surf.blit(get_font(13, bold=True).render(it.title, True, PALETTE["text"]), (card.x + 14, card.y + 6))
+            surf.blit(get_font(11).render(it.desc, True, PALETTE["muted"]), (card.x + 14, card.y + 25))
+            btn_r = pygame.Rect(b.right - 134, ry + 6, 114, 34)
+            if it.id in owned:
+                lbl = "Wear" if it.id.startswith("hoodie_") else "Owned"
+                draw_game_button(surf, btn_r, lbl, PALETTE["green"], hovered=btn_r.collidepoint(mpos), font_size=11)
+            else:
+                can = cr >= it.cost_cr
+                draw_game_button(surf, btn_r, f"Buy {it.cost_cr} CR", PALETTE["amber"] if can else PALETTE["dim"], hovered=btn_r.collidepoint(mpos) and can, primary=can, font_size=11)
+
+    def _draw_mail(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
+        ch_idx, choices = get_story_state(self.engine.db)
+        c = STORY_CHAPTERS[ch_idx]
+        done_all = len(choices) >= len(STORY_CHAPTERS)
+        surf.blit(get_font(14, bold=True).render(f"CHAPTER {ch_idx + 1}/{len(STORY_CHAPTERS)}  ·  From: {c.sender}", True, PALETTE["cyan"]), (b.x + 20, b.y + 18))
+        surf.blit(get_font(16, bold=True).render(c.subject, True, PALETTE["green"]), (b.x + 20, b.y + 46))
+        pygame.draw.line(surf, PALETTE["border"], (b.x + 20, b.y + 78), (b.right - 20, b.y + 78))
+        y = b.y + 96
+        for ln in wrap_text(c.body, get_font(14), b.w - 40)[:5]:
+            surf.blit(get_font(14).render(ln, True, PALETTE["text"]), (b.x + 20, y))
+            y += 24
+        if not done_all:
+            for num, y_off, text in ((1, 210, c.choice1), (2, 260, c.choice2)):
+                cr = pygame.Rect(b.x + 20, b.y + y_off, b.w - 40, 38)
+                draw_game_button(surf, cr, f"[{num}]  {text}", PALETTE["cyan"] if num == 1 else PALETTE["amber"], hovered=cr.collidepoint(mpos), primary=(num == 1), font_size=12)
+            surf.blit(get_font(12).render(f"Reward: +{c.xp_bonus} XP  ·  +{c.cr_bonus} CR", True, PALETTE["muted"]), (b.x + 20, b.y + 320))
+        else:
+            surf.blit(get_font(14, bold=True).render("✓ PROTOCOL: ZERO story complete!", True, PALETTE["green"]), (b.x + 20, b.y + 230))
 
     def _draw_guide(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
         m = self.engine.active_mission
