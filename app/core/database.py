@@ -654,6 +654,19 @@ class Database:
         )
         self.conn.commit()
 
+    def set_credits(self, value: int) -> None:
+        self.conn.execute(
+            "UPDATE room_state SET credits = ?, updated_at = ? WHERE id = 1",
+            (max(0, int(value)), _utc_now()),
+        )
+        self.conn.commit()
+
+    def add_credits(self, delta: int) -> int:
+        cur = int(self.get_room_state().get("credits", 0))
+        nxt = max(0, cur + int(delta))
+        self.set_credits(nxt)
+        return nxt
+
     # --- Catalog index, Practice Stats & Skill Tree ---
     def sync_modules_catalog(self, cards: list[Any]) -> None:
         now = _utc_now()

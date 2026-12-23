@@ -1,6 +1,9 @@
-"""Pure-Python cross-platform shell command emulator (works identically on Windows, macOS & Linux)."""
+"""Pure-Python cross-platform POSIX shell emulator with REAL pipelines (|), redirects (> / >>),
+and core Unix utilities: grep, wc, head, tail, sort, uniq, cut, awk, sed, sha256sum, diff."""
 from __future__ import annotations
 
+import difflib
+import hashlib
 import os
 import re
 import shlex
@@ -8,28 +11,11 @@ import shutil
 import stat
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 
-def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list[str]]:
-    """Execute basic POSIX commands purely in Python inside sandbox_root.
-    Returns (new_cwd, output_lines).
-    """
-    raw = cmd.strip()
-    if not raw:
-        return cwd, []
-
-    # Support output redirection: `... > file` or `... >> file`
-    redir_mode: str | None = None
-    redir_target: Path | None = None
-    for op in (">>", ">"):
-        if f" {op} " in raw:
-            left, right = raw.rsplit(f" {op} ", 1)
-            raw = left.strip()
-            redir_mode = "a" if op == ">>" else "w"
-            redir_target = (cwd / right.strip().strip("'\"")).resolve()
-            break
-
+def _run_stage(raw: str, cwd: Path, sandbox_root: Path, stdin_lines: list[str] | None) -> tuple[Path, list[str]]:
     try:
         parts = shlex.split(raw, posix=True)
     except ValueError as exc:
@@ -37,10 +23,17 @@ def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list
     if not parts:
         return cwd, []
 
-    head = parts[0]
-    args = parts[1:]
+    head, args = parts[0], parts[1:]
     out: list[str] = []
     new_cwd = cwd
+
+    def _read_input(fname: str | None) -> list[str] | None:
+        if fname:
+            fp = (cwd / fname).resolve()
+            if fp.is_file():
+                return fp.read_text(encoding="utf-8", errors="replace").splitlines()
+            return None
+        return stdin_lines if stdin_lines is not None else []
 
     try:
         if head == "pwd":
@@ -65,6 +58,8 @@ def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list
             else:
                 out = [f"cd: {arg}: No such file or directory"]
         elif head == "cat":
+            if not args and stdin_lines is not None:
+                out = list(stdin_lines)
             for a in args:
                 fp = (cwd / a).resolve()
                 if fp.exists() and fp.is_file():
@@ -119,16 +114,131 @@ def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list
             flags = [a for a in args if a.startswith("-")]
             non_flags = [a for a in args if not a.startswith("-")]
             icase = any("i" in f for f in flags)
+            invert = any("v" in f for f in flags)
             count_only = any("c" in f for f in flags)
-            if len(non_flags) >= 2:
-                pat, fname = non_flags[0], non_flags[1]
-                fp = (cwd / fname).resolve()
-                if fp.is_file():
-                    rx = re.compile(re.escape(pat), re.IGNORECASE if icase else 0)
-                    matches = [ln for ln in fp.read_text(encoding="utf-8", errors="replace").splitlines() if rx.search(ln)]
-                    out = [str(len(matches))] if count_only else matches
-                else:
+            if non_flags:
+                pat = non_flags[0]
+                fname = non_flags[1] if len(non_flags) >= 2 else None
+                data = _read_input(fname)
+                if data is None:
                     out = [f"grep: {fname}: No such file or directory"]
+                else:
+                    rx = re.compile(re.escape(pat), re.IGNORECASE if icase else 0)
+                    matches = [ln for ln in data if bool(rx.search(ln)) != invert]
+                    out = [str(len(matches))] if count_only else matches
+        elif head == "wc":
+            flags = [a for a in args if a.startswith("-")]
+            non_flags = [a for a in args if not a.startswith("-")]
+            data = _read_input(non_flags[0] if non_flags else None)
+            if data is None:
+                out = [f"wc: {non_flags[0]}: No such file or directory"]
+            else:
+                if any("l" in f for f in flags):
+                    out = [str(len(data))]
+                else:
+                    words = sum(len(ln.split()) for ln in data)
+                    chars = sum(len(ln) + 1 for ln in data)
+                    out = [f"{len(data)} {words} {chars}"]
+        elif head in ("head", "tail"):
+            n = 10
+            non_flags = []
+            i = 0
+            while i < len(args):
+                if args[i] == "-n" and i + 1 < len(args) and args[i + 1].isdigit():
+                    n = int(args[i + 1]); i += 2; continue
+                if args[i].startswith("-") and args[i][1:].isdigit():
+                    n = int(args[i][1:]); i += 1; continue
+                non_flags.append(args[i]); i += 1
+            data = _read_input(non_flags[0] if non_flags else None)
+            if data is None:
+                out = [f"{head}: {non_flags[0]}: No such file or directory"]
+            else:
+                out = data[:n] if head == "head" else data[-n:]
+        elif head == "sort":
+            rev = "-r" in args
+            numeric = "-n" in args
+            non_flags = [a for a in args if not a.startswith("-")]
+            data = _read_input(non_flags[0] if non_flags else None) or []
+            if numeric:
+                def _key(ln: str):
+                    m = re.search(r"-?\d+", ln)
+                    return int(m.group(0)) if m else 0
+                out = sorted(data, key=_key, reverse=rev)
+            else:
+                out = sorted(data, reverse=rev)
+        elif head == "uniq":
+            cnt = "-c" in args
+            non_flags = [a for a in args if not a.startswith("-")]
+            data = _read_input(non_flags[0] if non_flags else None) or []
+            if cnt:
+                c = Counter(data)
+                out = [f"{v:4d} {k}" for k, v in c.items()]
+            else:
+                seen: list[str] = []
+                for ln in data:
+                    if not seen or seen[-1] != ln:
+                        seen.append(ln)
+                out = seen
+        elif head == "cut":
+            delim = "\t"
+            field = 1
+            non_flags = []
+            i = 0
+            while i < len(args):
+                if args[i] == "-d" and i + 1 < len(args):
+                    delim = args[i + 1]; i += 2; continue
+                if args[i].startswith("-d"):
+                    delim = args[i][2:]; i += 1; continue
+                if args[i] == "-f" and i + 1 < len(args) and args[i + 1].isdigit():
+                    field = int(args[i + 1]); i += 2; continue
+                if args[i].startswith("-f") and args[i][2:].isdigit():
+                    field = int(args[i][2:]); i += 1; continue
+                non_flags.append(args[i]); i += 1
+            data = _read_input(non_flags[0] if non_flags else None) or []
+            out = [ln.split(delim)[field - 1] if delim in ln and len(ln.split(delim)) >= field else ln for ln in data]
+        elif head == "awk":
+            non_flags = [a for a in args if not a.startswith("-")]
+            if non_flags:
+                prog = non_flags[0]
+                fname = non_flags[1] if len(non_flags) >= 2 else None
+                data = _read_input(fname) or []
+                cols = [int(x) for x in re.findall(r"\$(\d+)", prog)]
+                if cols:
+                    for ln in data:
+                        toks = ln.split()
+                        vals = [toks[c - 1] if 1 <= c <= len(toks) else "" for c in cols]
+                        out.append(" ".join(vals))
+                else:
+                    out = data
+        elif head == "sed":
+            non_flags = [a for a in args if not a.startswith("-")]
+            if non_flags:
+                expr = non_flags[0]
+                fname = non_flags[1] if len(non_flags) >= 2 else None
+                data = _read_input(fname) or []
+                m = re.match(r"^s(.)(.*?)\1(.*?)\1(g?)$", expr)
+                if m:
+                    _, old, new, gflag = m.groups()
+                    out = [re.sub(old, new, ln, count=0 if gflag == "g" else 1) for ln in data]
+                else:
+                    out = data
+        elif head == "sha256sum":
+            for a in args:
+                fp = (cwd / a).resolve()
+                if fp.is_file():
+                    h = hashlib.sha256(fp.read_bytes()).hexdigest()
+                    out.append(f"{h}  {a}")
+                else:
+                    out.append(f"sha256sum: {a}: No such file or directory")
+        elif head == "diff":
+            non_flags = [a for a in args if not a.startswith("-")]
+            if len(non_flags) >= 2:
+                f1 = (cwd / non_flags[0]).resolve()
+                f2 = (cwd / non_flags[1]).resolve()
+                if f1.is_file() and f2.is_file():
+                    l1 = f1.read_text(encoding="utf-8", errors="replace").splitlines()
+                    l2 = f2.read_text(encoding="utf-8", errors="replace").splitlines()
+                    out = list(difflib.unified_diff(l1, l2, fromfile=non_flags[0], tofile=non_flags[1], lineterm=""))
         elif head == "find":
             start = (cwd / (args[0] if args and not args[0].startswith("-") else ".")).resolve()
             name_pat = None
@@ -153,7 +263,7 @@ def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list
                     elif re.match(r"^[0-7]{3,4}$", mode_s):
                         os.chmod(fp, int(mode_s, 8))
                 else:
-                    out.append(f"chmod: {fname}: No such file or directory")
+                    out = [f"chmod: {fname}: No such file or directory"]
         elif head in ("python3", "python"):
             proc = subprocess.run([sys.executable, *args], cwd=str(cwd), capture_output=True, text=True, timeout=8)
             txt = (proc.stdout + proc.stderr).strip()
@@ -163,11 +273,55 @@ def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list
     except Exception as exc:
         out = [f"{head}: {exc}"]
 
+    return new_cwd, out
+
+
+def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list[str]]:
+    """Execute POSIX commands with real pipelines (`|`) and redirection (`>` / `>>`) inside sandbox_root."""
+    raw = cmd.strip()
+    if not raw:
+        return cwd, []
+
+    redir_mode: str | None = None
+    redir_target: Path | None = None
+    for op in (">>", ">"):
+        if f" {op} " in raw:
+            left, right = raw.rsplit(f" {op} ", 1)
+            raw = left.strip()
+            redir_mode = "a" if op == ">>" else "w"
+            redir_target = (cwd / right.strip().strip("'\"")).resolve()
+            break
+
+    # Split pipeline stages respecting quotes
+    stages: list[str] = []
+    cur = ""
+    in_q: str | None = None
+    for ch in raw:
+        if ch in ("'", '"'):
+            if in_q == ch:
+                in_q = None
+            elif in_q is None:
+                in_q = ch
+            cur += ch
+        elif ch == "|" and in_q is None:
+            if cur.strip():
+                stages.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        stages.append(cur.strip())
+
+    lines: list[str] | None = None
+    new_cwd = cwd
+    for st in stages:
+        new_cwd, lines = _run_stage(st, new_cwd, sandbox_root, lines)
+    out = lines or []
+
     if redir_target and redir_mode:
         if redir_target == sandbox_root or sandbox_root in redir_target.parents:
             redir_target.parent.mkdir(parents=True, exist_ok=True)
-            mode = "a" if redir_mode == "a" else "w"
-            with redir_target.open(mode, encoding="utf-8") as f:
+            with redir_target.open(redir_mode, encoding="utf-8") as f:
                 if out:
                     f.write("\n".join(out) + "\n")
             return new_cwd, []

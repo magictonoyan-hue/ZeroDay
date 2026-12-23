@@ -15,6 +15,9 @@ from app.core.live_tools import compile_and_run_c, format_tools_report
 from app.core.portfolio_export import export_github_portfolio
 from app.core.rag_engine import RagEngine
 from app.core.rank_daily import format_stats_report, get_rank_info, get_today_quest
+from app.core.shop import buy_item, format_shop_report, get_owned_items
+from app.core.story_arc import format_story_mail, make_story_choice
+from app.core.virtual_net import find_host, format_netscan
 from app.core.shell_emu import run_emu_command
 from game.gfx import (
     build_desktop_wallpaper,
@@ -82,6 +85,7 @@ BUILTIN_CMDS = [
     "exam", "answer", "interview", "tools", "dirty", "career", "difficulty",
     "attack", "block", "ask", "export", "achievements", "sound",
     "stats", "rank", "daily",
+    "story", "mail", "shop", "buy", "outfit", "netscan", "ssh", "exit",
 ]
 
 LOCAL_PAGES = {
@@ -218,6 +222,7 @@ class DesktopScene:
         self.toast_timer = 0.0
         self.palette_open = False
         self.palette_query = ""
+        self.remote_host = None
         self.palette_actions = [
             ("Open Missions (271)", lambda: self._focus_win(self._get_win("missions"))),
             ("Open Terminal", lambda: self._focus_win(self._get_win("terminal"))),
@@ -231,6 +236,9 @@ class DesktopScene:
             ("Show Operator Stats & Rank", lambda: self._run_terminal_cmd("stats")),
             ("Show Career Tracks", lambda: self._run_terminal_cmd("career")),
             ("Show Achievements", lambda: self._run_terminal_cmd("achievements")),
+            ("Open ATX-Mail (Story Arc)", lambda: self._run_terminal_cmd("story")),
+            ("Open ATX-Shop (CR Upgrades)", lambda: self._run_terminal_cmd("shop")),
+            ("Scan Virtual Lab (netscan)", lambda: self._run_terminal_cmd("netscan")),
             ("Export GitHub Portfolio", lambda: self._run_terminal_cmd("export")),
             ("Toggle Rain Ambient", lambda: self._run_terminal_cmd("sound rain")),
             ("Return to Living Room", lambda: self.engine.switch_scene("room")),
@@ -453,10 +461,84 @@ class DesktopScene:
         if low == "help":
             self.term_lines.extend([
                 "Missions: missions | start <1..271|id> | hint | verify | notes",
-                "Practice: exam [1-13] | answer <v> | interview <txt> | career",
-                "20/10:    attack | block <ip> | ask <q> | export | achievements | sound",
-                "30/10:    stats | rank | daily | daily claim | Ctrl+K (Command Palette)",
+                "Story/Net: story | story choose 1/2 | netscan | ssh <host> | exit",
+                "Shop/Pro: shop | buy <id> | outfit <color> | exam [1-13] | career",
+                "20/30:    attack | block <ip> | ask <q> | export | stats | daily | Ctrl+K",
             ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low in ("story", "mail"):
+            self.term_lines.extend(format_story_mail(self.engine.db))
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("story choose "):
+            arg = low.split()[-1]
+            if arg in ("1", "2"):
+                ok, msg, xpb, crb = make_story_choice(self.engine.db, int(arg))
+                if ok:
+                    dxp = self._award_xp("story_ch", xpb)
+                    self.engine.db.add_credits(crb)
+                    self.term_lines.extend([f"[STORY] {msg[:60]}", f"  +{dxp} XP  +{crb} CR"])
+                    self.engine.sfx.play("level_up")
+                else:
+                    self.term_lines.append(msg)
+            else:
+                self.term_lines.append("Usage: story choose 1  or  story choose 2")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "shop":
+            self.term_lines.extend(format_shop_report(self.engine.db))
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("buy "):
+            item_id = cmd.split(" ", 1)[1].strip()
+            ok, msg = buy_item(self.engine.db, item_id)
+            self.term_lines.append(f"[{'PASS' if ok else 'FAIL'}] {msg}")
+            self.engine.sfx.play("level_up" if ok else "error")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("outfit "):
+            color = cmd.split(" ", 1)[1].strip().lower()
+            if color == "green" or f"hoodie_{color}" in get_owned_items(self.engine.db):
+                self.engine.db.set_setting("outfit", color)
+                self.term_lines.append(f"[OK] Character hoodie outfit set to: {color}")
+            else:
+                self.term_lines.append(f"Buy 'hoodie_{color}' in shop first! (default: green)")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "netscan":
+            self.term_lines.extend(format_netscan())
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("ssh "):
+            target = cmd.split(" ", 1)[1].strip()
+            vh = find_host(target)
+            if vh:
+                self.remote_host = vh
+                self.term_lines.extend([
+                    f"Connected to {vh.hostname} ({vh.ip}) — {vh.banner}",
+                    f"Files: {'  '.join(vh.files.keys())}  (use 'ls', 'cat <file>', 'exit')",
+                ])
+                self.engine.sfx.play("boot")
+            else:
+                self.term_lines.append(f"ssh: host '{target}' unreachable. Run 'netscan'.")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if self.remote_host:
+            if low == "exit":
+                self.term_lines.append(f"Connection to {self.remote_host.hostname} closed.")
+                self.remote_host = None
+            elif low == "ls":
+                self.term_lines.append("  ".join(self.remote_host.files.keys()))
+            elif low.startswith("cat "):
+                fn = cmd.split(" ", 1)[1].strip()
+                txt = self.remote_host.files.get(fn)
+                if txt is not None:
+                    self.term_lines.extend(txt.splitlines())
+                else:
+                    self.term_lines.append(f"cat: {fn}: No such file")
+            else:
+                self.term_lines.append(f"[{self.remote_host.hostname}] try: ls | cat <file> | exit")
             self.term_lines = self.term_lines[-24:]
             return
         if low in ("stats", "rank"):

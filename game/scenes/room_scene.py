@@ -144,10 +144,44 @@ class RoomScene:
 
     def draw(self, surf: pygame.Surface) -> None:
         from app.core.achievements import list_unlocked
+        from app.core.shop import get_owned_items
+        import math
+
         xp = int(self.engine.db.get_profile().get("xp", 0))
-        monitors = 3 if xp >= 1200 else (2 if xp >= 300 else 1)
+        owned = get_owned_items(self.engine.db)
+        monitors = 3 if ("triple_monitor" in owned or xp >= 1200) else (2 if ("dual_monitor" in owned or xp >= 300) else 1)
         stickers = [a.sticker for a in list_unlocked(self.engine.db)]
         draw_pixel_room(surf, self._t, self._rain, self._steam, monitors=monitors, stickers=stickers, hover_zone=self.hover)
+
+        # Warm synth ambient lamp glow (purchased in ATX-Shop!)
+        if "synth_lamp" in owned:
+            lg = pygame.Surface((320, 320), pygame.SRCALPHA)
+            for rad, alpha in ((150, 14), (105, 18), (65, 22), (32, 26)):
+                pygame.draw.circle(lg, (255, 168, 40, alpha), (160, 160), rad)
+            surf.blit(lg, (780, 260))
+
+        # Soft floor reflection under PC monitors
+        refl = pygame.Surface((420, 70), pygame.SRCALPHA)
+        pygame.draw.ellipse(refl, (0, 210, 255, 18), (0, 0, 420, 70))
+        surf.blit(refl, (400, self.FLOOR_Y - 10))
+
+        # Animated cyber cat pet walking near the bed/desk!
+        if "neon_cat" in owned:
+            cx = int(280 + math.sin(self._t * 0.45) * 90)
+            cy = self.FLOOR_Y - 6
+            pygame.draw.ellipse(surf, (18, 28, 44), (cx - 18, cy - 10, 36, 18))
+            pygame.draw.ellipse(surf, PALETTE["cyan"], (cx - 18, cy - 10, 36, 18), 1)
+            pygame.draw.circle(surf, (18, 28, 44), (cx + 16, cy - 12), 8)
+            pygame.draw.circle(surf, PALETTE["green"], (cx + 18, cy - 13), 2)
+            tail_y = cy - 18 + int(math.sin(self._t * 4.5) * 5)
+            pygame.draw.line(surf, PALETTE["cyan"], (cx - 16, cy - 4), (cx - 28, tail_y), 2)
+
+        # Custom hoodie rim accent around character
+        outfit_map = {"green": PALETTE["green"], "cyan": PALETTE["cyan"], "amber": PALETTE["amber"], "purple": PALETTE["purple"]}
+        outfit_col = outfit_map.get(self.engine.db.get_setting("outfit", "green") or "green", PALETTE["green"])
+        halo = pygame.Surface((80, 120), pygame.SRCALPHA)
+        pygame.draw.ellipse(halo, (*outfit_col, 24), (8, 12, 64, 96))
+        surf.blit(halo, (int(self.char_x) - 40, self.FLOOR_Y - 112))
         draw_pixel_character(surf, self.char_x, self.FLOOR_Y, state=self.state, t=self._t, facing=self.facing)
 
         if self.hover:
