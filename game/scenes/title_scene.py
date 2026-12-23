@@ -28,6 +28,10 @@ class TitleScene:
             self.engine.sfx.play("boot")
             self.engine.switch_scene("room")
         elif self.btn_new.handle_event(event, mpos, sfx):
+            self.engine.active_mission = None
+            self.engine.active_workspace = None
+            self.engine.db.set_setting("difficulty", "zero")
+            self.engine.sfx.play("boot")
             self.engine.switch_scene("room")
         elif self.btn_endless.handle_event(event, mpos, sfx):
             self.engine.switch_scene("desktop")

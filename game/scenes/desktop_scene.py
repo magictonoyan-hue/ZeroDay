@@ -1,14 +1,13 @@
-"""DesktopScene (HD 1280x720): Real Linux-style ATX-OS Desktop with live app interoperability."""
+"""DesktopScene (HD 1280x720): Full native ATX-OS Desktop with all 271 missions, real Editor, 4-tab Guide & live labs."""
 from __future__ import annotations
 
 import re
-import subprocess
 from datetime import datetime
 from pathlib import Path
 import pygame
 
 from app.core.career_tracks import format_career_report
-from app.core.dirty_data import generate_messy_auth_log, generate_messy_csv, generate_messy_jsonl
+from app.core.dirty_data import DirtyDataset, generate_messy_auth_log, generate_messy_csv, generate_messy_jsonl
 from app.core.exam_generator import ExamGenerator
 from app.core.live_tools import format_tools_report
 from app.core.rag_engine import RagEngine
@@ -29,7 +28,7 @@ from game.ui import strip_md, wrap_text
 class GameWindow:
     """Real OS window: drag title bar, resize corner, minimize, maximize/restore, close."""
 
-    def __init__(self, app_id: str, title: str, tab_label: str, rect: pygame.Rect, min_w: int = 280, min_h: int = 200) -> None:
+    def __init__(self, app_id: str, title: str, tab_label: str, rect: pygame.Rect, min_w: int = 300, min_h: int = 220) -> None:
         self.app_id = app_id
         self.title = title
         self.tab_label = tab_label
@@ -76,8 +75,42 @@ BUILTIN_CMDS = [
     "pwd", "ls", "cd", "cat", "mkdir", "touch", "rm", "cp", "mv",
     "grep", "find", "echo", "chmod", "python3", "clear", "help",
     "missions", "start", "hint", "verify", "check", "notes",
-    "exam", "answer", "interview", "tools", "dirty", "career",
+    "exam", "answer", "interview", "tools", "dirty", "career", "difficulty",
 ]
+
+LOCAL_PAGES = {
+    "http://web.lab.local/health": [
+        "HTTP/1.1 200 OK",
+        "Server: nginx/1.24.0 (ATX-Lab)",
+        "Content-Type: application/json",
+        "X-Content-Type-Options: nosniff",
+        "",
+        '{"status": "ok", "lab": "web.lab.local"}',
+        "Try: /robots.txt  /backup-old  /admin",
+    ],
+    "http://web.lab.local/robots.txt": [
+        "HTTP/1.1 200 OK",
+        "Content-Type: text/plain",
+        "",
+        "User-agent: *",
+        "Disallow: /admin",
+        "Disallow: /backup-old",
+    ],
+    "http://web.lab.local/backup-old": [
+        "HTTP/1.1 200 OK",
+        "Content-Type: text/plain",
+        "",
+        "# Old backup config note (simulated lab):",
+        "FLAG{check_robots_and_backups}",
+        "Tip: never leave backup files inside web root!",
+    ],
+    "http://web.lab.local/admin": [
+        "HTTP/1.1 403 Forbidden",
+        "Content-Type: application/json",
+        "",
+        '{"error": "authentication required"}',
+    ],
+}
 
 
 class DesktopScene:
@@ -93,22 +126,25 @@ class DesktopScene:
         self.rag = RagEngine(engine.db.db_path)
         self.exam_gen = ExamGenerator()
         self.active_exam = None
+        self.active_dirty: DirtyDataset | None = None
+        self.difficulty = engine.db.get_setting("difficulty", "zero") or "zero"
+        if self.difficulty not in ("zero", "bachelor", "master"):
+            self.difficulty = "zero"
 
         # Windows (z-order: last element is topmost/focused)
         self.windows: list[GameWindow] = [
-            GameWindow("missions", "Missions · Stage 1", "Missions", pygame.Rect(156, 38, 760, 560)),
-            GameWindow("files", "Files · ~/lab", "Files", pygame.Rect(184, 58, 520, 440)),
-            GameWindow("editor", "Editor", "Editor", pygame.Rect(420, 74, 620, 480)),
-            GameWindow("browser", "Browser · Local Lab", "Browser", pygame.Rect(220, 52, 660, 480)),
-            GameWindow("netmap", "NetMap · Corp Lab", "NetMap", pygame.Rect(200, 70, 680, 440)),
-            GameWindow("vex", "VEX Notes · Local RAG", "VEX", pygame.Rect(280, 64, 600, 460)),
+            GameWindow("missions", "Missions · All 15 Stages (271)", "Missions", pygame.Rect(146, 26, 780, 590)),
+            GameWindow("files", "Files · ~/lab", "Files", pygame.Rect(174, 48, 540, 470)),
+            GameWindow("editor", "Editor", "Editor", pygame.Rect(126, 20, 696, 628)),
+            GameWindow("browser", "Browser · Local Lab", "Browser", pygame.Rect(210, 44, 680, 490)),
+            GameWindow("netmap", "NetMap · Corp Lab", "NetMap", pygame.Rect(190, 58, 700, 450)),
+            GameWindow("vex", "VEX Notes · Local RAG", "VEX", pygame.Rect(270, 54, 620, 480)),
             GameWindow("guide", "Mission Guide", "Guide", pygame.Rect(838, 20, 424, 628)),
-            GameWindow("terminal", ">_  Terminal", "Terminal", pygame.Rect(126, 20, 700, 628)),
+            GameWindow("terminal", ">_  Terminal", "Terminal", pygame.Rect(126, 20, 696, 628)),
         ]
-        # Clean initial "jump in and start" desktop: ONLY Terminal open!
         self._get_win("terminal").visible = True
 
-        # Left desktop icon column (double-click to open)
+        # Left desktop icon column
         self.icons = [
             ("terminal", ">_", "Terminal", pygame.Rect(14, 18, 92, 74)),
             ("missions", "◈", "Missions", pygame.Rect(14, 102, 92, 74)),
@@ -119,62 +155,80 @@ class DesktopScene:
             ("vex", "✦", "VEX Notes", pygame.Rect(14, 522, 92, 74)),
         ]
 
+        # Missions browser state (ALL 15 stages, scrollable!)
+        self.stage_idx = 0
+        self.missions_scroll = 0
+
         # Terminal state
         self.cwd: Path = (engine.active_workspace or Path.cwd()).resolve()
         self.term_lines: list[str] = [
-            "ATX-OS v2.0 (isolated Linux sandbox)",
-            "Type 'missions' to list lessons, 'start 01' to begin, or 'help'.",
+            f"ATX-OS v2.5 (271 missions · diff: {self.difficulty})",
+            "Try: missions | start 01 | start 254 | exam 6 | dirty auth | career | tools",
             "",
         ]
         self.term_input = ""
         self.term_history: list[str] = []
         self.hist_idx = 0
-        self.active_input = "terminal"  # terminal | editor | vex
+        self.active_input = "terminal"  # terminal | editor | vex | browser
 
-        # Mission Guide state
+        # Mission Guide state (4 tabs: step | theory | example | life)
+        self.guide_tab = "step"
         self.step_idx = 0
         self.done_steps: set[int] = set()
         self.hint_open = False
         self.verify_msg = ""
         self.verify_ok = False
 
-        # Editor state (real file backing!)
+        # Editor state (real cursor + scroll + real file backing!)
         self.editor_file: Path | None = None
-        self.editor_lines: list[str] = ["# Double-click a file in Files to edit", ""]
+        self.editor_lines: list[str] = ["# Double-click a file in Files or start a code mission", ""]
+        self.ed_row = 0
+        self.ed_col = 0
+        self.ed_scroll = 0
         self.editor_dirty = False
 
         # VEX Local RAG state
         self.vex_query = ""
         self.vex_results: list[str] = ["Type a query and press Enter (e.g. chmod, grep, SQLi, CIDR)."]
 
-        # Browser state (local lab only)
+        # Browser state (interactive local lab URLs)
         self.browser_url = "http://web.lab.local/health"
-        self.browser_body = [
-            "HTTP/1.1 200 OK",
-            "Server: nginx/1.24.0 (ATX-Lab)",
-            "Content-Type: application/json",
-            "",
-            '{"status": "ok", "lab": "web.lab.local", "hint": "Try /backup-old"}',
-        ]
+        self.browser_body = list(LOCAL_PAGES[self.browser_url])
 
-        # Files click tracking
+        # NetMap interactive state
+        self.firewall_blocking = False
+        self.netmap_note = "Click FIREWALL node to toggle blocking BOT/SRC traffic."
+
+        # Files state
         self._file_entries: list[Path] = []
+        self.files_scroll = 0
 
     def on_enter(self) -> None:
         if self.engine.active_workspace:
             self.cwd = self.engine.active_workspace.resolve()
         self._refresh_files()
 
+    def _all_stages(self):
+        return [s for t in self.engine.loader.tiers for s in t.stages]
+
+    def _all_modules(self):
+        out = []
+        for s in self._all_stages():
+            out.extend(s.modules)
+        return out
+
     def _get_win(self, app_id: str) -> GameWindow | None:
         return next((w for w in self.windows if w.app_id == app_id), None)
 
-    def _focus_win(self, w: GameWindow) -> None:
+    def _focus_win(self, w: GameWindow | None) -> None:
+        if not w:
+            return
         if w in self.windows:
             self.windows.remove(w)
             self.windows.append(w)
         w.visible = True
         w.minimized = False
-        if w.app_id in ("terminal", "editor", "vex"):
+        if w.app_id in ("terminal", "editor", "vex", "browser"):
             self.active_input = w.app_id
         if w.app_id == "files":
             self._refresh_files()
@@ -184,6 +238,7 @@ class DesktopScene:
             self._file_entries = sorted(self.cwd.iterdir(), key=lambda p: (not p.is_dir(), p.name.lower()))
         except Exception:
             self._file_entries = []
+        self.files_scroll = min(self.files_scroll, max(0, len(self._file_entries) - 1))
 
     def _open_file_in_editor(self, path: Path) -> None:
         if not path.exists() or path.is_dir():
@@ -194,6 +249,9 @@ class DesktopScene:
         except Exception:
             text = ""
         self.editor_lines = text.splitlines() or [""]
+        self.ed_row = 0
+        self.ed_col = 0
+        self.ed_scroll = 0
         self.editor_dirty = False
         ew = self._get_win("editor")
         if ew:
@@ -209,55 +267,79 @@ class DesktopScene:
         self.term_lines.append(f"[saved] {self.editor_file.name}")
         self.engine.sfx.play("coffee")
 
-    def _stage1_modules(self):
-        return [s for t in self.engine.loader.tiers for s in t.stages if s.id == 1][0].modules
-
-    def _start_mission_by_num(self, num: int) -> None:
-        mods = self._stage1_modules()
-        if 1 <= num <= len(mods):
-            card = mods[num - 1]
-            m = self.engine.loader.load_mission(card.id)
-            if m:
-                self.engine.active_mission = m
-                self.engine.active_workspace = self.engine.loader.prepare_workspace(m)
-                self.cwd = self.engine.active_workspace.resolve()
-                self.step_idx = 0
-                self.done_steps.clear()
-                self.hint_open = False
-                self.verify_msg = ""
-                self._refresh_files()
-                self.term_lines.extend([
-                    f"=== Started M{m.number:02d}: {m.title} ===",
-                    f"cd ~/lab/{m.id}",
-                    f"Goal: {strip_md(m.checklist[0] if m.checklist else m.summary)[:58]}",
-                ])
-                # Arrange Terminal + Guide side-by-side cleanly!
-                tw = self._get_win("terminal")
-                gw = self._get_win("guide")
-                if tw and gw:
-                    tw.rect = pygame.Rect(126, 20, 696, 628)
-                    gw.rect = pygame.Rect(838, 20, 424, 628)
-                    self._focus_win(tw)
-                    self._focus_win(gw)
-                self.engine.sfx.play("boot")
+    def _start_mission_by_ref(self, ref: str) -> None:
+        ref_clean = ref.strip().lower()
+        all_mods = self._all_modules()
+        card = None
+        if ref_clean.isdigit():
+            num = int(ref_clean)
+            card = next((m for m in all_mods if m.number == num), None)
         else:
-            self.term_lines.append(f"start: mission {num:02d} not found (use 01..16)")
+            card = next((m for m in all_mods if m.id.lower() == ref_clean), None)
+        if not card:
+            self.term_lines.append(f"start: mission '{ref}' not found (use 1..{len(all_mods)} or id)")
+            return
+        m = self.engine.loader.load_mission(card.id)
+        if not m:
+            self.term_lines.append(f"start: could not load {card.id}")
+            return
+        self.engine.active_mission = m
+        self.engine.active_workspace = self.engine.loader.prepare_workspace(m)
+        self.cwd = self.engine.active_workspace.resolve()
+        self.step_idx = 0
+        self.done_steps.clear()
+        self.hint_open = False
+        self.verify_msg = ""
+        self.guide_tab = "step"
+        self._refresh_files()
+        self.term_lines.extend([
+            f"=== Started M{m.number:03d}: {m.title[:48]} ===",
+            f"cd ~/lab/{m.id}  (kind={m.kind}, diff={self.difficulty})",
+        ])
+        tw = self._get_win("terminal")
+        gw = self._get_win("guide")
+        if gw:
+            gw.rect = pygame.Rect(838, 20, 424, 628)
+        if m.kind == "code" and m.target_file:
+            tf = self.cwd / m.target_file
+            if not tf.exists() and m.starter_code:
+                tf.write_text(m.starter_code, encoding="utf-8")
+            ew = self._get_win("editor")
+            if ew:
+                ew.rect = pygame.Rect(126, 20, 696, 628)
+            self._open_file_in_editor(tf)
+            self._focus_win(gw)
+        else:
+            if tw:
+                tw.rect = pygame.Rect(126, 20, 696, 628)
+            self._focus_win(tw)
+            self._focus_win(gw)
+        self.engine.sfx.play("boot")
 
     def _current_steps(self) -> list[str]:
         m = self.engine.active_mission
         if not m:
-            return ["Type 'start 01' in Terminal to begin!"]
+            return ["Type 'start 01' (or open Missions) to begin!"]
         return list(m.checklist) or [m.goal_zero or m.summary]
 
     def _step_cmd(self, step_text: str) -> str:
         matches = [m.strip() for m in re.findall(r"`([^`]+)`", step_text) if m.strip()]
         if not matches:
             return ""
-        # Prefer full command (contains space) over bare filename
         for cand in reversed(matches):
             if " " in cand:
                 return cand
         return matches[0]
+
+    def _award_xp(self, mission_id: str, base_xp: int) -> int:
+        needs = self.engine.db.get_needs()
+        mult = 1.15 if needs.get("focus", 0) >= 80 else 1.0
+        if self.difficulty == "bachelor":
+            mult *= 1.35
+        elif self.difficulty == "master":
+            mult *= 1.75
+        dxp = self.engine.db.record_attempt(mission_id, self.difficulty, True, 1, 1, base_xp, mult, [])
+        return dxp
 
     def _autocomplete_terminal(self) -> None:
         parts = self.term_input.split()
@@ -285,100 +367,51 @@ class DesktopScene:
         self.term_history.append(cmd)
         self.hist_idx = len(self.term_history)
         self.term_lines.append(f"atx@lab:~$ {cmd}")
-
         low = cmd.lower()
+
         if low == "clear":
             self.term_lines = []
             return
         if low == "help":
             self.term_lines.extend([
-                "OS cmds: missions | start 01 | hint | verify | notes",
-                "Pro:     exam [1-13] | answer <v> | interview <txt>",
-                "Labs:    tools | dirty auth|jsonl|csv | career",
-                "Shell:   pwd ls cd cat mkdir touch rm cp mv grep find echo chmod python3",
+                "Missions: missions | start <1..271|id> | hint | verify | notes",
+                "Practice: exam [1-13] | answer <v> | interview <txt> | career",
+                "Labs:     tools | dirty auth|jsonl|csv | dirty check <val>",
+                "System:   difficulty zero|bachelor|master | clear | pwd ls cd cat...",
             ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("difficulty"):
+            parts = low.split()
+            if len(parts) > 1 and parts[1] in ("zero", "bachelor", "master"):
+                self.difficulty = parts[1]
+                self.engine.db.set_setting("difficulty", self.difficulty)
+                self.term_lines.append(f"[OK] Difficulty set to: {self.difficulty}")
+            else:
+                self.term_lines.append(f"Current: {self.difficulty} (use: zero | bachelor | master)")
             return
         if low == "tools":
             self.term_lines.extend(format_tools_report())
             self.term_lines = self.term_lines[-24:]
             return
         if low == "career":
-            prog = self.engine.db.get_all_progress()
-            self.term_lines.extend(format_career_report(prog))
-            self.term_lines = self.term_lines[-24:]
-            return
-        if low == "exam" or low.startswith("exam "):
-            parts = cmd.split()
-            stage = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 1
-            stage = max(1, min(13, stage))
-            ch = self.exam_gen.generate(stage)
-            self.active_exam = ch
-            self.term_lines.extend([
-                f"=== {ch.title} (seed #{ch.seed}) ===",
-                ch.prompt[:66],
-                f"Hint: {ch.unit_hint}  |  Use: answer <value>",
-            ])
-            self.term_lines = self.term_lines[-24:]
-            return
-        if low.startswith("answer "):
-            if not self.active_exam:
-                self.term_lines.append("No active exam. Run: exam 1")
-                return
-            ans = cmd.split(" ", 1)[1]
-            if self.active_exam.check_answer(ans):
-                self.term_lines.extend([
-                    "[PASS] Correct! Now mini-interview:",
-                    self.active_exam.interview_q[:66],
-                    "Use: interview <your explanation>",
-                ])
-                self.engine.sfx.play("level_up")
-                self.engine.spawn_sparks(480, 320, PALETTE["green"], 20)
-            else:
-                self.term_lines.append("[FAIL] Not quite. Try again or run: exam <stage> (new seed)")
-                self.engine.sfx.play("error")
-            self.term_lines = self.term_lines[-24:]
-            return
-        if low.startswith("interview "):
-            if not self.active_exam:
-                self.term_lines.append("No active exam. Run: exam 1")
-                return
-            ans = cmd.split(" ", 1)[1]
-            ok, hits, total = self.active_exam.check_interview(ans)
-            status = "[PASS]" if ok else "[INFO]"
-            self.term_lines.extend([
-                f"{status} Interview keywords matched: {hits}/{total}",
-                self.active_exam.interview_explanation[:66],
-            ])
-            self.term_lines = self.term_lines[-24:]
-            return
-        if low == "dirty" or low.startswith("dirty "):
-            kind = cmd.split()[1].lower() if len(cmd.split()) > 1 else "auth"
-            if kind == "jsonl":
-                ds = generate_messy_jsonl(self.cwd)
-            elif kind == "csv":
-                ds = generate_messy_csv(self.cwd)
-            else:
-                ds = generate_messy_auth_log(self.cwd)
-            self.term_lines.extend([
-                f"[OK] Generated {ds.name} ({ds.line_count} lines) in ~/lab/",
-                ds.summary[:66],
-            ])
-            self._refresh_files()
+            self.term_lines.extend(format_career_report(self.engine.db.get_all_progress()))
             self.term_lines = self.term_lines[-24:]
             return
         if low == "missions":
+            stages = self._all_stages()
+            st = stages[self.stage_idx % len(stages)]
             prog = self.engine.db.get_all_progress()
-            for m in self._stage1_modules()[:10]:
+            self.term_lines.append(f"=== Stage {st.id}/{len(stages)}: {st.title[:40]} ===")
+            for m in st.modules[:10]:
                 ok = "[OK]" if prog.get(m.id, {}).get("status") == "completed" else "[  ]"
-                self.term_lines.append(f"{ok} {m.number:02d}  {m.title[:44]}")
-            self.term_lines.append("Use: start 01   (or open Missions icon)")
+                self.term_lines.append(f"{ok} {m.number:03d}  {m.title[:44]}")
+            self.term_lines.append("Use: start <num>  or open Missions icon for all 15 stages")
+            self.term_lines = self.term_lines[-24:]
             return
         if low.startswith("start "):
-            arg = low.split()[1]
-            if arg.isdigit():
-                self._start_mission_by_num(int(arg))
-            else:
-                self.term_lines.append("Usage: start 01")
+            self._start_mission_by_ref(cmd.split(" ", 1)[1])
+            self.term_lines = self.term_lines[-24:]
             return
         if low == "hint":
             m = self.engine.active_mission
@@ -394,15 +427,100 @@ class DesktopScene:
         if low == "notes":
             self._focus_win(self._get_win("vex"))
             return
+        if low == "exam" or low.startswith("exam "):
+            parts = cmd.split()
+            stage = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 1
+            ch = self.exam_gen.generate(max(1, min(13, stage)))
+            self.active_exam = ch
+            self.term_lines.extend([
+                f"=== {ch.title} (seed #{ch.seed}) ===",
+                ch.prompt[:66],
+                f"Hint: {ch.unit_hint}  |  Use: answer <value>",
+            ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("answer "):
+            if not self.active_exam:
+                self.term_lines.append("No active exam. Run: exam 1")
+                return
+            ans = cmd.split(" ", 1)[1]
+            if self.active_exam.check_answer(ans):
+                dxp = self._award_xp(f"exam_s{self.active_exam.stage}_{self.active_exam.seed}", 120)
+                self.term_lines.extend([
+                    f"[PASS] Correct! +{dxp} XP saved. Mini-interview:",
+                    self.active_exam.interview_q[:66],
+                    "Use: interview <your explanation>",
+                ])
+                self.engine.sfx.play("level_up")
+                self.engine.spawn_sparks(480, 320, PALETTE["green"], 22)
+            else:
+                self.term_lines.append("[FAIL] Not quite. Try again or run: exam <stage>")
+                self.engine.sfx.play("error")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("interview "):
+            if not self.active_exam:
+                self.term_lines.append("No active exam. Run: exam 1")
+                return
+            ans = cmd.split(" ", 1)[1]
+            ok, hits, total = self.active_exam.check_interview(ans)
+            if ok:
+                dxp = self._award_xp(f"iv_s{self.active_exam.stage}_{self.active_exam.seed}", 60)
+                self.term_lines.append(f"[PASS] Interview ({hits}/{total}) +{dxp} XP saved!")
+                self.engine.sfx.play("level_up")
+            else:
+                self.term_lines.append(f"[INFO] Keywords matched: {hits}/{total}")
+            self.term_lines.append(self.active_exam.interview_explanation[:66])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("dirty check "):
+            if not self.active_dirty:
+                self.term_lines.append("No dirty dataset active. Run: dirty auth|jsonl|csv")
+                return
+            val = cmd.split(" ", 2)[2].strip().lower()
+            gt = self.active_dirty.ground_truth
+            ok = False
+            if "attacker_ip" in gt:
+                ok = val == gt["attacker_ip"].lower()
+            elif "high_or_critical" in gt:
+                ok = val == str(gt["high_or_critical"])
+            elif "inactive_admins" in gt:
+                got_set = {x.strip().lower() for x in val.replace(" ", ",").split(",") if x.strip()}
+                ok = got_set == {x.lower() for x in gt["inactive_admins"]}
+            if ok:
+                dxp = self._award_xp(f"dirty_{self.active_dirty.name}", 150)
+                self.term_lines.append(f"[PASS] Exact match! +{dxp} XP saved.")
+                self.engine.sfx.play("level_up")
+            else:
+                self.term_lines.append("[FAIL] Incorrect. Re-check the messy dataset in ~/lab/.")
+                self.engine.sfx.play("error")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "dirty" or low.startswith("dirty "):
+            kind = cmd.split()[1].lower() if len(cmd.split()) > 1 else "auth"
+            if kind == "jsonl":
+                ds = generate_messy_jsonl(self.cwd)
+            elif kind == "csv":
+                ds = generate_messy_csv(self.cwd)
+            else:
+                ds = generate_messy_auth_log(self.cwd)
+            self.active_dirty = ds
+            self.term_lines.extend([
+                f"[OK] Generated {ds.name} ({ds.line_count} lines) in ~/lab/",
+                ds.summary[:66],
+                "Submit with: dirty check <answer>",
+            ])
+            self._refresh_files()
+            self.term_lines = self.term_lines[-24:]
+            return
 
         sandbox_root = (self.engine.active_workspace or self.cwd).resolve()
         new_cwd, lines = run_emu_command(cmd, self.cwd, sandbox_root)
         self.cwd = new_cwd
         for ln in lines[:18]:
             self.term_lines.append(ln[:66])
-        self._refresh_files()  # Live sync to Files window!
+        self._refresh_files()
 
-        # Auto-advance Guide step
         steps = self._current_steps()
         if self.step_idx < len(steps):
             sc = self._step_cmd(steps[self.step_idx])
@@ -418,15 +536,29 @@ class DesktopScene:
         m = self.engine.active_mission
         ws = self.engine.active_workspace
         if not m or not ws:
+            self.verify_msg = "No active mission"
+            self.verify_ok = False
             return
-        res = self.engine.runner.verify(m, ws, m.starter_code, "zero")
+        if self.editor_dirty and self.editor_file:
+            self._save_editor_file()
+        code = ""
+        if m.target_file and (ws / m.target_file).exists():
+            code = (ws / m.target_file).read_text(encoding="utf-8")
+        res = self.engine.runner.verify(m, ws, code or m.starter_code, self.difficulty)
         self.verify_ok = res.passed
         if res.passed:
+            needs = self.engine.db.get_needs()
+            mult = 1.15 if needs.get("focus", 0) >= 80 else 1.0
+            if self.difficulty == "bachelor":
+                mult *= 1.35
+            elif self.difficulty == "master":
+                mult *= 1.75
             dxp = self.engine.db.record_attempt(
-                m.id, "zero", True, res.score, res.max_score, m.xp, 1.0,
+                m.id, self.difficulty, True, res.score, res.max_score, m.xp, mult,
                 [{"name": c.name, "passed": c.passed, "message": c.message} for c in res.checks],
             )
-            self.verify_msg = f"PASS ({res.score}/{res.max_score}) +{dxp} XP"
+            bonus_tag = " (Focus×1.15)" if needs.get("focus", 0) >= 80 else ""
+            self.verify_msg = f"PASS ({res.score}/{res.max_score}) +{dxp} XP{bonus_tag}"
             self.engine.sfx.play("level_up")
             self.engine.spawn_sparks(1040, 440, PALETTE["green"], 26)
         else:
@@ -446,8 +578,25 @@ class DesktopScene:
             out.append("")
         self.vex_results = out
 
+    def _ensure_ed_visible(self) -> None:
+        if self.ed_row < self.ed_scroll:
+            self.ed_scroll = self.ed_row
+        elif self.ed_row >= self.ed_scroll + 22:
+            self.ed_scroll = self.ed_row - 21
+
     def handle_event(self, event: pygame.event.Event, mpos: tuple[int, int]) -> None:
         mx, my = mpos
+        if event.type == pygame.MOUSEWHEEL:
+            top = self.windows[-1] if self.windows else None
+            if top and top.visible and not top.minimized:
+                if top.app_id == "missions":
+                    self.missions_scroll = max(0, self.missions_scroll - event.y * 2)
+                elif top.app_id == "files":
+                    self.files_scroll = max(0, min(max(0, len(self._file_entries) - 8), self.files_scroll - event.y * 2))
+                elif top.app_id == "editor":
+                    self.ed_scroll = max(0, min(max(0, len(self.editor_lines) - 10), self.ed_scroll - event.y * 2))
+            return
+
         if event.type == pygame.KEYDOWN:
             mods = pygame.key.get_mods()
             if event.key == pygame.K_ESCAPE:
@@ -475,23 +624,74 @@ class DesktopScene:
                     self.engine.sfx.play("key")
                 return
             if self.active_input == "editor":
+                if not self.editor_lines:
+                    self.editor_lines = [""]
                 if (mods & pygame.KMOD_CTRL) and event.key == pygame.K_s:
                     self._save_editor_file()
+                elif event.key == pygame.K_LEFT:
+                    if self.ed_col > 0:
+                        self.ed_col -= 1
+                    elif self.ed_row > 0:
+                        self.ed_row -= 1
+                        self.ed_col = len(self.editor_lines[self.ed_row])
+                elif event.key == pygame.K_RIGHT:
+                    if self.ed_col < len(self.editor_lines[self.ed_row]):
+                        self.ed_col += 1
+                    elif self.ed_row + 1 < len(self.editor_lines):
+                        self.ed_row += 1
+                        self.ed_col = 0
+                elif event.key == pygame.K_UP and self.ed_row > 0:
+                    self.ed_row -= 1
+                    self.ed_col = min(self.ed_col, len(self.editor_lines[self.ed_row]))
+                elif event.key == pygame.K_DOWN and self.ed_row + 1 < len(self.editor_lines):
+                    self.ed_row += 1
+                    self.ed_col = min(self.ed_col, len(self.editor_lines[self.ed_row]))
+                elif event.key == pygame.K_HOME:
+                    self.ed_col = 0
+                elif event.key == pygame.K_END:
+                    self.ed_col = len(self.editor_lines[self.ed_row])
+                elif event.key == pygame.K_TAB:
+                    ln = self.editor_lines[self.ed_row]
+                    self.editor_lines[self.ed_row] = ln[:self.ed_col] + "    " + ln[self.ed_col:]
+                    self.ed_col += 4
+                    self.editor_dirty = True
                 elif event.key == pygame.K_RETURN:
-                    self.editor_lines.append("")
+                    ln = self.editor_lines[self.ed_row]
+                    self.editor_lines[self.ed_row] = ln[:self.ed_col]
+                    self.editor_lines.insert(self.ed_row + 1, ln[self.ed_col:])
+                    self.ed_row += 1
+                    self.ed_col = 0
                     self.editor_dirty = True
                 elif event.key == pygame.K_BACKSPACE:
-                    if self.editor_lines and self.editor_lines[-1]:
-                        self.editor_lines[-1] = self.editor_lines[-1][:-1]
-                    elif len(self.editor_lines) > 1:
-                        self.editor_lines.pop()
-                    self.editor_dirty = True
+                    if self.ed_col > 0:
+                        ln = self.editor_lines[self.ed_row]
+                        self.editor_lines[self.ed_row] = ln[:self.ed_col - 1] + ln[self.ed_col:]
+                        self.ed_col -= 1
+                        self.editor_dirty = True
+                    elif self.ed_row > 0:
+                        prev = self.editor_lines[self.ed_row - 1]
+                        self.ed_col = len(prev)
+                        self.editor_lines[self.ed_row - 1] = prev + self.editor_lines.pop(self.ed_row)
+                        self.ed_row -= 1
+                        self.editor_dirty = True
                 elif event.unicode and ord(event.unicode) >= 32:
-                    if not self.editor_lines:
-                        self.editor_lines.append("")
-                    self.editor_lines[-1] += event.unicode
+                    ln = self.editor_lines[self.ed_row]
+                    self.editor_lines[self.ed_row] = ln[:self.ed_col] + event.unicode + ln[self.ed_col:]
+                    self.ed_col += 1
                     self.editor_dirty = True
                     self.engine.sfx.play("key")
+                self._ensure_ed_visible()
+                return
+            if self.active_input == "browser":
+                if event.key == pygame.K_RETURN:
+                    url = self.browser_url.strip()
+                    self.browser_body = list(LOCAL_PAGES.get(url, [
+                        "HTTP/1.1 404 Not Found", "", f"Unknown lab URL: {url}", "Try: http://web.lab.local/health",
+                    ]))
+                elif event.key == pygame.K_BACKSPACE:
+                    self.browser_url = self.browser_url[:-1]
+                elif event.unicode and ord(event.unicode) >= 32:
+                    self.browser_url += event.unicode
                 return
             if self.active_input == "vex":
                 if event.key == pygame.K_RETURN:
@@ -523,52 +723,43 @@ class DesktopScene:
 
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             ty = VIRTUAL_H - self.TASKBAR_H
-            # Start Menu button
-            if pygame.Rect(10, ty + 6, 86, 32).collidepoint(mpos):
-                self.start_open = not self.start_open
-                self.engine.sfx.play("click")
-                return
-
             if self.start_open:
-                menu_items = [
-                    ("terminal", ">_  Terminal"), ("missions", "◈  Missions"), ("files", "▣  Files"),
-                    ("editor", "</> Editor"), ("browser", "◎  Browser"), ("netmap", "⬡  NetMap"),
-                    ("vex", "✦  VEX Notes"), ("room", "⌂  Back to Room"),
-                ]
-                mr = pygame.Rect(10, ty - (len(menu_items) * 32 + 12), 210, len(menu_items) * 32 + 12)
+                menu_ids = ["terminal", "missions", "files", "editor", "browser", "netmap", "vex", "room"]
+                mr = pygame.Rect(10, ty - (len(menu_ids) * 38 + 18), 232, len(menu_ids) * 38 + 18)
                 if mr.collidepoint(mpos):
-                    idx = (my - mr.y - 6) // 32
-                    if 0 <= idx < len(menu_items):
-                        aid = menu_items[idx][0]
-                        self.start_open = False
-                        self.engine.sfx.play("click")
+                    idx = (my - mr.y - 9) // 38
+                    self.start_open = False
+                    if 0 <= idx < len(menu_ids):
+                        aid = menu_ids[idx]
                         if aid == "room":
                             self.engine.switch_scene("room")
                         else:
                             self._focus_win(self._get_win(aid))
+                        self.engine.sfx.play("click")
                     return
                 self.start_open = False
 
-            # Language toggle
-            if pygame.Rect(VIRTUAL_W - 150, ty + 8, 66, 28).collidepoint(mpos):
-                lang = self.engine.i18n.toggle()
-                self.engine.db.set_setting("language", lang)
+            if pygame.Rect(10, ty + 6, 90, 32).collidepoint(mpos):
+                self.start_open = not self.start_open
                 self.engine.sfx.play("click")
                 return
 
-            # Taskbar window buttons
-            bx = 106
+            if pygame.Rect(VIRTUAL_W - 150, ty + 8, 64, 28).collidepoint(mpos):
+                self.engine.i18n.toggle()
+                self.engine.db.set_setting("language", self.engine.i18n.lang)
+                self.engine.sfx.play("click")
+                return
+
+            bx = 110
             for w in self.windows:
                 if not w.visible:
                     continue
-                wr = pygame.Rect(bx, ty + 6, 108, 32)
-                if wr.collidepoint(mpos):
+                if pygame.Rect(bx, ty + 6, 110, 32).collidepoint(mpos):
                     self._focus_win(w)
                     self.engine.sfx.play("click")
                     return
-                bx += 114
+                bx += 116
 
-            # Topmost windows hit test
             for w in reversed(self.windows):
                 if not w.visible or w.minimized:
                     continue
@@ -598,7 +789,6 @@ class DesktopScene:
                     self._handle_window_click(w, mpos)
                     return
 
-            # Desktop icons (double-click to open!)
             now_ms = pygame.time.get_ticks()
             for app_id, _, _, r in self.icons:
                 if r.collidepoint(mpos):
@@ -612,52 +802,87 @@ class DesktopScene:
     def _handle_window_click(self, w: GameWindow, mpos: tuple[int, int]) -> None:
         b = w.body_rect()
         if w.app_id == "guide":
-            steps = self._current_steps()
-            cmd = self._step_cmd(steps[self.step_idx]) if steps else ""
-            if cmd and pygame.Rect(b.x + 18, b.y + 300, b.w - 36, 38).collidepoint(mpos):
-                self.term_input = cmd
-                self.active_input = "terminal"
-                self._focus_win(self._get_win("terminal"))
-                self.engine.sfx.play("click")
-            elif pygame.Rect(b.x + 18, b.y + 354, b.w - 36, 34).collidepoint(mpos):
-                self.hint_open = not self.hint_open
-                self.engine.sfx.play("click")
-            elif pygame.Rect(b.right - 156, b.bottom - 52, 138, 36).collidepoint(mpos):
+            # 4 tab buttons across top of guide
+            tabs = ("step", "theory", "example", "life")
+            tw = (b.w - 36) // 4
+            for i, tid in enumerate(tabs):
+                tr = pygame.Rect(b.x + 18 + i * tw, b.y + 12, tw - 4, 28)
+                if tr.collidepoint(mpos):
+                    self.guide_tab = tid
+                    self.engine.sfx.play("click")
+                    return
+            if self.guide_tab == "step":
+                steps = self._current_steps()
+                cmd = self._step_cmd(steps[self.step_idx]) if steps else ""
+                if cmd and pygame.Rect(b.x + 18, b.y + 322, b.w - 36, 38).collidepoint(mpos):
+                    self.term_input = cmd
+                    self.active_input = "terminal"
+                    self._focus_win(self._get_win("terminal"))
+                    self.engine.sfx.play("click")
+                elif pygame.Rect(b.x + 18, b.y + 372, b.w - 36, 34).collidepoint(mpos):
+                    self.hint_open = not self.hint_open
+                    self.engine.sfx.play("click")
+                elif pygame.Rect(b.x + 18, b.bottom - 52, 74, 36).collidepoint(mpos) and self.step_idx > 0:
+                    self.step_idx -= 1
+                elif pygame.Rect(b.x + 102, b.bottom - 52, 74, 36).collidepoint(mpos) and self.step_idx < len(steps) - 1:
+                    self.step_idx += 1
+            if pygame.Rect(b.right - 160, b.bottom - 52, 142, 36).collidepoint(mpos):
                 self._run_verify()
-            elif pygame.Rect(b.x + 18, b.bottom - 52, 74, 36).collidepoint(mpos) and self.step_idx > 0:
-                self.step_idx -= 1
-            elif pygame.Rect(b.x + 102, b.bottom - 52, 74, 36).collidepoint(mpos) and self.step_idx < len(steps) - 1:
-                self.step_idx += 1
         elif w.app_id == "missions":
-            idx = (mpos[1] - (b.y + 52)) // 30
-            mods = self._stage1_modules()
-            if 0 <= idx < len(mods):
+            stages = self._all_stages()
+            if pygame.Rect(b.x + 16, b.y + 12, 42, 30).collidepoint(mpos):
+                self.stage_idx = (self.stage_idx - 1) % len(stages)
+                self.missions_scroll = 0
+                return
+            if pygame.Rect(b.right - 58, b.y + 12, 42, 30).collidepoint(mpos):
+                self.stage_idx = (self.stage_idx + 1) % len(stages)
+                self.missions_scroll = 0
+                return
+            idx = (mpos[1] - (b.y + 58)) // 32 + self.missions_scroll
+            st = stages[self.stage_idx]
+            if 0 <= idx < len(st.modules):
                 w.visible = False
-                self._start_mission_by_num(idx + 1)
+                self._start_mission_by_ref(st.modules[idx].id)
         elif w.app_id == "files":
-            idx = (mpos[1] - (b.y + 46)) // 26
+            if pygame.Rect(b.x + 14, b.y + 46, 120, 24).collidepoint(mpos):
+                root = (self.engine.active_workspace or self.cwd).resolve()
+                if self.cwd != root and self.cwd.parent != self.cwd:
+                    self.cwd = self.cwd.parent
+                    self.files_scroll = 0
+                    self._refresh_files()
+                return
+            idx = (mpos[1] - (b.y + 76)) // 26 + self.files_scroll
             if 0 <= idx < len(self._file_entries):
                 entry = self._file_entries[idx]
                 if entry.is_dir():
                     self.cwd = entry
+                    self.files_scroll = 0
                     self._refresh_files()
                 else:
                     self._open_file_in_editor(entry)
+        elif w.app_id == "netmap":
+            fw_rect = pygame.Rect(b.x + 214, b.y + 156, 132, 48)
+            if fw_rect.collidepoint(mpos):
+                self.firewall_blocking = not self.firewall_blocking
+                self.netmap_note = "FIREWALL: BLOCKING BOT/SRC traffic!" if self.firewall_blocking else "FIREWALL: OPEN (click to block BOT/SRC)."
+                self.engine.sfx.play("click")
+        elif w.app_id == "editor":
+            if pygame.Rect(b.right - 120, b.y + 6, 106, 24).collidepoint(mpos):
+                self._save_editor_file()
 
     def update(self, dt: float) -> None:
         self._t += dt
 
     def draw(self, surf: pygame.Surface) -> None:
         mpos = pygame.mouse.get_pos()
-        # Scale mouse pos only if engine scales window
-        win_w, win_h = pygame.display.get_surface().get_size() if pygame.display.get_surface() else (VIRTUAL_W, VIRTUAL_H)
-        if win_w > 0 and win_h > 0:
-            mpos = (int(mpos[0] * VIRTUAL_W / win_w), int(mpos[1] * VIRTUAL_H / win_h))
+        ds = pygame.display.get_surface()
+        if ds:
+            ww, wh = ds.get_size()
+            if ww > 0 and wh > 0:
+                mpos = (int(mpos[0] * VIRTUAL_W / ww), int(mpos[1] * VIRTUAL_H / wh))
 
-        # 1. Atmospheric cached wallpaper
         surf.blit(self._wallpaper, (0, 0))
 
-        # 2. Desktop shortcut icons with bespoke vector art & hover glow
         f11 = get_font(11, bold=True)
         for app_id, _ico, label, r in self.icons:
             hov = r.collidepoint(mpos)
@@ -676,20 +901,18 @@ class DesktopScene:
             surf.blit(lt_sh, (lx, r.y + 57))
             surf.blit(lt, (lx, r.y + 56))
 
-        # 3. Floating Windows
         for i, w in enumerate(self.windows):
             if not w.visible or w.minimized:
                 continue
             self._draw_window(surf, w, i == len(self.windows) - 1, mpos)
 
-        # 4. Frosted Bottom Taskbar
         ty = VIRTUAL_H - self.TASKBAR_H
         tb_s = pygame.Surface((VIRTUAL_W, self.TASKBAR_H), pygame.SRCALPHA)
         pygame.draw.rect(tb_s, (8, 12, 20, 240), (0, 0, VIRTUAL_W, self.TASKBAR_H))
         pygame.draw.rect(tb_s, (18, 28, 42, 160), (0, 0, VIRTUAL_W, 14))
         surf.blit(tb_s, (0, ty))
         pygame.draw.line(surf, PALETTE["border_hi"], (0, ty), (VIRTUAL_W, ty), 1)
-        pygame.draw.line(surf, (0, 210, 255), (0, ty), (180, ty), 1)
+        pygame.draw.line(surf, PALETTE["cyan"], (0, ty), (180, ty), 1)
 
         sb = pygame.Rect(10, ty + 6, 90, 32)
         draw_game_button(surf, sb, "▸ ATX", PALETTE["green"], hovered=sb.collidepoint(mpos) or self.start_open, primary=self.start_open, font_size=13)
@@ -706,13 +929,11 @@ class DesktopScene:
             pygame.draw.rect(surf, PALETTE["cyan"] if active else (PALETTE["border_hi"] if hov else PALETTE["border"]), wr, 1, border_radius=6)
             if active:
                 pygame.draw.rect(surf, PALETTE["green"], (wr.x + 18, wr.bottom - 3, wr.w - 36, 2), border_radius=1)
-            dot_c = PALETTE["green"] if active else PALETTE["dim"]
-            pygame.draw.circle(surf, dot_c, (wr.x + 13, wr.centery), 2)
+            pygame.draw.circle(surf, PALETTE["green"] if active else PALETTE["dim"], (wr.x + 13, wr.centery), 2)
             tl = get_font(12, bold=True).render(w.tab_label, True, PALETTE["text"] if active else PALETTE["muted"])
             surf.blit(tl, (wr.x + 22, wr.centery - tl.get_height() // 2))
             bx += 116
 
-        # Right telemetry tray pill
         tray_r = pygame.Rect(VIRTUAL_W - 328, ty + 6, 318, 32)
         pygame.draw.rect(surf, (12, 18, 28), tray_r, border_radius=6)
         pygame.draw.rect(surf, PALETTE["border"], tray_r, 1, border_radius=6)
@@ -728,14 +949,9 @@ class DesktopScene:
 
         if self.start_open:
             items = [
-                ("terminal", "Terminal"),
-                ("missions", "Missions"),
-                ("files", "Files"),
-                ("editor", "Editor"),
-                ("browser", "Browser"),
-                ("netmap", "NetMap"),
-                ("vex", "VEX Notes"),
-                ("room", "Back to Room"),
+                ("terminal", "Terminal"), ("missions", "Missions"), ("files", "Files"),
+                ("editor", "Editor"), ("browser", "Browser"), ("netmap", "NetMap"),
+                ("vex", "VEX Notes"), ("room", "Back to Room"),
             ]
             mr = pygame.Rect(10, ty - (len(items) * 38 + 18), 232, len(items) * 38 + 18)
             sh = pygame.Surface((mr.w + 20, mr.h + 20), pygame.SRCALPHA)
@@ -757,11 +973,7 @@ class DesktopScene:
                 surf.blit(get_font(13, bold=row_r.collidepoint(mpos)).render(lbl, True, PALETTE["text"]), (row_r.x + 38, row_r.y + 8))
 
     def _draw_window(self, surf: pygame.Surface, w: GameWindow, focused: bool, mpos: tuple[int, int] = (0, 0)) -> None:
-        draw_glass_window_chrome(
-            surf, w.rect, w.title, focused,
-            w.min_rect(), w.max_rect(), w.close_rect(), mpos,
-        )
-
+        draw_glass_window_chrome(surf, w.rect, w.title, focused, w.min_rect(), w.max_rect(), w.close_rect(), mpos)
         b = w.body_rect()
         prev = surf.get_clip()
         surf.set_clip(b)
@@ -772,8 +984,6 @@ class DesktopScene:
                 col = PALETTE["green"]
                 if ln.startswith("==="):
                     col = PALETTE["amber"]
-                elif ln.startswith("[PASS]"):
-                    col = PALETTE["green"]
                 elif ln.startswith("[FAIL]") or "error" in ln.lower() or "not found" in ln.lower():
                     col = PALETTE["red"]
                 elif ln.startswith("atx@"):
@@ -787,11 +997,11 @@ class DesktopScene:
         elif w.app_id == "guide":
             self._draw_guide(surf, b, mpos)
         elif w.app_id == "missions":
-            self._draw_missions(surf, b)
+            self._draw_missions(surf, b, mpos)
         elif w.app_id == "files":
             self._draw_files(surf, b)
         elif w.app_id == "editor":
-            self._draw_editor(surf, b)
+            self._draw_editor(surf, b, mpos)
         elif w.app_id == "browser":
             self._draw_browser(surf, b)
         elif w.app_id == "netmap":
@@ -799,57 +1009,75 @@ class DesktopScene:
         elif w.app_id == "vex":
             self._draw_vex(surf, b)
         surf.set_clip(prev)
-
         draw_resize_grip(surf, w.rect, focused)
 
     def _draw_files(self, surf: pygame.Surface, b: pygame.Rect) -> None:
-        surf.blit(get_font(13, bold=True).render(f"Path: {self.cwd}", True, PALETTE["cyan"]), (b.x + 14, b.y + 12))
+        surf.blit(get_font(12, bold=True).render(f"Path: {self.cwd}", True, PALETTE["cyan"]), (b.x + 14, b.y + 12))
         pygame.draw.line(surf, PALETTE["border"], (b.x, b.y + 38), (b.right, b.y + 38))
         f13 = get_font(13)
-        if not self._file_entries:
-            surf.blit(f13.render("(empty folder)", True, PALETTE["muted"]), (b.x + 14, b.y + 52))
-        for i, entry in enumerate(self._file_entries[:14]):
+        surf.blit(f13.render("[UP]   ..", True, PALETTE["cyan"]), (b.x + 14, b.y + 46))
+        visible = self._file_entries[self.files_scroll:self.files_scroll + 14]
+        for i, entry in enumerate(visible):
             icon = "[DIR] " if entry.is_dir() else "[FILE]"
             col = PALETTE["amber"] if entry.is_dir() else PALETTE["text"]
-            surf.blit(f13.render(f"{icon}  {entry.name}", True, col), (b.x + 14, b.y + 50 + i * 26))
+            surf.blit(f13.render(f"{icon}  {entry.name}", True, col), (b.x + 14, b.y + 76 + i * 26))
 
-    def _draw_editor(self, surf: pygame.Surface, b: pygame.Rect) -> None:
-        tag = f"{self.editor_file.name if self.editor_file else 'untitled'}{' *' if self.editor_dirty else ''}   (Ctrl+S save)"
+    def _draw_editor(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
+        tag = f"{self.editor_file.name if self.editor_file else 'untitled'}{' *' if self.editor_dirty else ''}   Ln {self.ed_row + 1}, Col {self.ed_col + 1}   (Ctrl+S)"
         surf.blit(get_font(12, bold=True).render(tag, True, PALETTE["amber"] if self.editor_dirty else PALETTE["cyan"]), (b.x + 14, b.y + 10))
-        pygame.draw.line(surf, PALETTE["border"], (b.x, b.y + 34), (b.right, b.y + 34))
+        sr = pygame.Rect(b.right - 120, b.y + 6, 106, 24)
+        draw_game_button(surf, sr, "Save", PALETTE["green"], hovered=sr.collidepoint(mpos), font_size=11)
+        pygame.draw.line(surf, PALETTE["border"], (b.x, b.y + 36), (b.right, b.y + 36))
+        pygame.draw.rect(surf, PALETTE["term_bg"], (b.x, b.y + 37, b.w, b.h - 37))
         ft = get_font(14)
-        for i, ln in enumerate(self.editor_lines[:18]):
-            surf.blit(get_font(12).render(f"{i+1:02d}", True, PALETTE["dim"]), (b.x + 10, b.y + 44 + i * 22))
-            surf.blit(ft.render(ln, True, PALETTE["text"]), (b.x + 38, b.y + 44 + i * 22))
+        show_cur = int(self._t * 2) % 2 == 0 and self.active_input == "editor"
+        for i in range(24):
+            idx = self.ed_scroll + i
+            if idx >= len(self.editor_lines):
+                break
+            y = b.y + 46 + i * 22
+            if idx == self.ed_row:
+                pygame.draw.rect(surf, (16, 28, 42), (b.x, y - 2, b.w, 22))
+            surf.blit(get_font(12).render(f"{idx + 1:03d}", True, PALETTE["cyan"] if idx == self.ed_row else PALETTE["dim"]), (b.x + 8, y + 2))
+            ln = self.editor_lines[idx]
+            surf.blit(ft.render(ln, True, PALETTE["text"]), (b.x + 42, y))
+            if show_cur and idx == self.ed_row:
+                cx = b.x + 42 + ft.size(ln[:self.ed_col])[0]
+                pygame.draw.line(surf, PALETTE["green"], (cx, y), (cx, y + 18), 2)
 
     def _draw_browser(self, surf: pygame.Surface, b: pygame.Rect) -> None:
         bar = pygame.Rect(b.x + 14, b.y + 12, b.w - 28, 30)
-        pygame.draw.rect(surf, PALETTE["term_bg"], bar, border_radius=4)
-        pygame.draw.rect(surf, PALETTE["border_hi"], bar, 1, border_radius=4)
-        surf.blit(get_font(13).render(self.browser_url, True, PALETTE["cyan"]), (bar.x + 10, bar.y + 7))
-        for i, ln in enumerate(self.browser_body):
+        pygame.draw.rect(surf, PALETTE["term_bg"], bar, border_radius=5)
+        pygame.draw.rect(surf, PALETTE["cyan"] if self.active_input == "browser" else PALETTE["border_hi"], bar, 1, border_radius=5)
+        cur = "_" if self.active_input == "browser" and int(self._t * 2) % 2 == 0 else ""
+        surf.blit(get_font(13).render(self.browser_url + cur, True, PALETTE["cyan"]), (bar.x + 10, bar.y + 7))
+        for i, ln in enumerate(self.browser_body[:16]):
             surf.blit(get_font(13).render(ln, True, PALETTE["green"]), (b.x + 14, b.y + 60 + i * 22))
 
     def _draw_netmap(self, surf: pygame.Surface, b: pygame.Rect) -> None:
+        fw_col = PALETTE["green"] if self.firewall_blocking else PALETTE["amber"]
         nodes = [
             (b.x + 110, b.y + 180, "BOT / SRC", PALETTE["red"]),
-            (b.x + 280, b.y + 180, "FIREWALL", PALETTE["amber"]),
+            (b.x + 280, b.y + 180, "FIREWALL", fw_col),
             (b.x + 470, b.y + 110, "web.lab.local", PALETTE["cyan"]),
             (b.x + 470, b.y + 250, "auth-db", PALETTE["green"]),
         ]
-        for a, c in ((0, 1), (1, 2), (1, 3)):
-            pygame.draw.line(surf, PALETTE["border_hi"], (nodes[a][0], nodes[a][1]), (nodes[c][0], nodes[c][1]), 2)
+        line_col = PALETTE["red"] if not self.firewall_blocking else PALETTE["dim"]
+        pygame.draw.line(surf, line_col, (nodes[0][0], nodes[0][1]), (nodes[1][0], nodes[1][1]), 2)
+        pygame.draw.line(surf, PALETTE["border_hi"], (nodes[1][0], nodes[1][1]), (nodes[2][0], nodes[2][1]), 2)
+        pygame.draw.line(surf, PALETTE["border_hi"], (nodes[1][0], nodes[1][1]), (nodes[3][0], nodes[3][1]), 2)
         for nx, ny, lbl, col in nodes:
             nr = pygame.Rect(nx - 66, ny - 24, 132, 48)
-            pygame.draw.rect(surf, PALETTE["panel_alt"], nr, border_radius=6)
-            pygame.draw.rect(surf, col, nr, 2, border_radius=6)
+            pygame.draw.rect(surf, PALETTE["panel_alt"], nr, border_radius=8)
+            pygame.draw.rect(surf, col, nr, 2, border_radius=8)
             t = get_font(12, bold=True).render(lbl, True, col)
             surf.blit(t, t.get_rect(center=nr.center))
+        surf.blit(get_font(13, bold=True).render(self.netmap_note, True, fw_col), (b.x + 20, b.bottom - 38))
 
     def _draw_vex(self, surf: pygame.Surface, b: pygame.Rect) -> None:
         ib = pygame.Rect(b.x + 14, b.y + 12, b.w - 28, 32)
-        pygame.draw.rect(surf, PALETTE["term_bg"], ib, border_radius=4)
-        pygame.draw.rect(surf, PALETTE["cyan"], ib, 1, border_radius=4)
+        pygame.draw.rect(surf, PALETTE["term_bg"], ib, border_radius=5)
+        pygame.draw.rect(surf, PALETTE["cyan"], ib, 1, border_radius=5)
         surf.blit(get_font(13).render(f"Search RAG: {self.vex_query}_", True, PALETTE["text"]), (ib.x + 10, ib.y + 8))
         for i, ln in enumerate(self.vex_results[:16]):
             col = PALETTE["amber"] if ln.startswith("[") else PALETTE["text"]
@@ -859,63 +1087,96 @@ class DesktopScene:
         m = self.engine.active_mission
         if not m:
             return
-        steps = self._current_steps()
-        done_here = self.step_idx in self.done_steps
-        surf.blit(get_font(15, bold=True).render(f"M{m.number:02d}  ·  Шаг {self.step_idx + 1} / {len(steps)}", True, PALETTE["amber"]), (b.x + 18, b.y + 16))
-        pb = pygame.Rect(b.x + 18, b.y + 44, b.w - 36, 10)
-        pygame.draw.rect(surf, (18, 28, 42), pb, border_radius=5)
-        pygame.draw.rect(surf, PALETTE["border"], pb, 1, border_radius=5)
-        fw = int(pb.w * len(self.done_steps) / max(1, len(steps)))
-        if fw > 0:
-            pygame.draw.rect(surf, PALETTE["green"], (pb.x, pb.y, fw, pb.h), border_radius=5)
+        # 4 full-content tabs!
+        tab_defs = (("step", "Шаг"), ("theory", "Теория"), ("example", "Пример"), ("life", "Жизнь"))
+        tw = (b.w - 36) // 4
+        for i, (tid, lbl) in enumerate(tab_defs):
+            tr = pygame.Rect(b.x + 18 + i * tw, b.y + 12, tw - 4, 28)
+            draw_game_button(surf, tr, lbl, PALETTE["cyan"], hovered=tr.collidepoint(mpos), primary=self.guide_tab == tid, font_size=11)
 
-        raw_why = strip_md((m.blocks.get("simple") if m.blocks else "") or m.summary).strip()
-        why = raw_why.split(".")[0] + "." if "." in raw_why else raw_why
-        y = b.y + 68
-        for ln in wrap_text(why, get_font(13), b.w - 36)[:4]:
-            surf.blit(get_font(13).render(ln, True, PALETTE["muted"]), (b.x + 18, y))
-            y += 21
+        if self.guide_tab != "step":
+            blocks = m.blocks or {}
+            content = {
+                "theory": blocks.get("simple") or m.goal_zero or m.summary,
+                "example": blocks.get("examples") or (m.hints[0] if m.hints else m.summary),
+                "life": blocks.get("real_life") or m.summary,
+            }[self.guide_tab]
+            y = b.y + 56
+            for ln in wrap_text(strip_md(content), get_font(13), b.w - 36)[:21]:
+                surf.blit(get_font(13).render(ln, True, PALETTE["text"]), (b.x + 18, y))
+                y += 22
+        else:
+            steps = self._current_steps()
+            done_here = self.step_idx in self.done_steps
+            surf.blit(get_font(15, bold=True).render(f"M{m.number:03d}  ·  Шаг {self.step_idx + 1} / {len(steps)}", True, PALETTE["amber"]), (b.x + 18, b.y + 52))
+            pb = pygame.Rect(b.x + 18, b.y + 78, b.w - 36, 10)
+            pygame.draw.rect(surf, (18, 28, 42), pb, border_radius=5)
+            fw = int(pb.w * len(self.done_steps) / max(1, len(steps)))
+            if fw > 0:
+                pygame.draw.rect(surf, PALETTE["green"], (pb.x, pb.y, fw, pb.h), border_radius=5)
 
-        s_box = pygame.Rect(b.x + 14, b.y + 168, b.w - 28, 118)
-        pygame.draw.rect(surf, (16, 24, 36), s_box, border_radius=8)
-        pygame.draw.rect(surf, PALETTE["green"] if done_here else PALETTE["border_hi"], s_box, 1, border_radius=8)
-        draw_corner_ticks(surf, s_box, PALETTE["green"] if done_here else PALETTE["cyan"], length=8, thickness=1)
-        surf.blit(get_font(12, bold=True).render("✓ ШАГ ВЫПОЛНЕН" if done_here else "ЧТО СДЕЛАТЬ ПРЯМО СЕЙЧАС", True, PALETTE["green"]), (s_box.x + 14, s_box.y + 12))
-        sy = s_box.y + 40
-        for ln in wrap_text(strip_md(steps[self.step_idx]), get_font(14), s_box.w - 28)[:3]:
-            surf.blit(get_font(14).render(ln, True, PALETTE["text"]), (s_box.x + 14, sy))
-            sy += 23
+            why = strip_md((m.blocks.get("simple") if m.blocks else "") or m.summary).strip()
+            y = b.y + 98
+            for ln in wrap_text(why, get_font(13), b.w - 36)[:4]:
+                surf.blit(get_font(13).render(ln, True, PALETTE["muted"]), (b.x + 18, y))
+                y += 21
 
-        cmd = self._step_cmd(steps[self.step_idx])
-        pr = pygame.Rect(b.x + 18, b.y + 300, b.w - 36, 38)
-        draw_game_button(surf, pr, f"▸  Paste: {cmd}" if cmd else "Выполни шаг", PALETTE["cyan"], hovered=pr.collidepoint(mpos), font_size=13)
+            s_box = pygame.Rect(b.x + 14, b.y + 190, b.w - 28, 118)
+            pygame.draw.rect(surf, (16, 24, 36), s_box, border_radius=8)
+            pygame.draw.rect(surf, PALETTE["green"] if done_here else PALETTE["border_hi"], s_box, 1, border_radius=8)
+            draw_corner_ticks(surf, s_box, PALETTE["green"] if done_here else PALETTE["cyan"], length=8, thickness=1)
+            surf.blit(get_font(12, bold=True).render("✓ ШАГ ВЫПОЛНЕН" if done_here else "ЧТО СДЕЛАТЬ ПРЯМО СЕЙЧАС", True, PALETTE["green"]), (s_box.x + 14, s_box.y + 12))
+            sy = s_box.y + 40
+            for ln in wrap_text(strip_md(steps[self.step_idx]), get_font(14), s_box.w - 28)[:3]:
+                surf.blit(get_font(14).render(ln, True, PALETTE["text"]), (s_box.x + 14, sy))
+                sy += 23
 
-        hr = pygame.Rect(b.x + 18, b.y + 354, b.w - 36, 34)
-        draw_game_button(surf, hr, "▾  Скрыть подсказку" if self.hint_open else "▸  Показать подсказку", PALETTE["amber"], hovered=hr.collidepoint(mpos), font_size=12)
-        if self.hint_open and m.hints:
-            ht = strip_md(m.hints[min(self.step_idx, len(m.hints) - 1)])
-            hy = hr.bottom + 10
-            for ln in wrap_text(ht, get_font(13), b.w - 36)[:4]:
-                surf.blit(get_font(13).render(ln, True, PALETTE["text"]), (b.x + 18, hy))
-                hy += 20
+            cmd = self._step_cmd(steps[self.step_idx])
+            pr = pygame.Rect(b.x + 18, b.y + 322, b.w - 36, 38)
+            draw_game_button(surf, pr, f"▸  Paste: {cmd}" if cmd else "Выполни шаг", PALETTE["cyan"], hovered=pr.collidepoint(mpos), font_size=13)
+
+            hr = pygame.Rect(b.x + 18, b.y + 372, b.w - 36, 34)
+            draw_game_button(surf, hr, "▾  Скрыть подсказку" if self.hint_open else "▸  Показать подсказку", PALETTE["amber"], hovered=hr.collidepoint(mpos), font_size=12)
+            if self.hint_open and m.hints:
+                ht = strip_md(m.hints[min(self.step_idx, len(m.hints) - 1)])
+                hy = hr.bottom + 10
+                for ln in wrap_text(ht, get_font(13), b.w - 36)[:4]:
+                    surf.blit(get_font(13).render(ln, True, PALETTE["text"]), (b.x + 18, hy))
+                    hy += 20
+
+            for r, lbl, acc in (
+                (pygame.Rect(b.x + 18, b.bottom - 52, 74, 36), "←", PALETTE["muted"]),
+                (pygame.Rect(b.x + 102, b.bottom - 52, 74, 36), "→", PALETTE["muted"]),
+            ):
+                draw_game_button(surf, r, lbl, acc, hovered=r.collidepoint(mpos), font_size=12)
 
         if self.verify_msg:
-            surf.blit(get_font(14, bold=True).render(self.verify_msg, True, PALETTE["green"] if self.verify_ok else PALETTE["red"]), (b.x + 18, b.bottom - 84))
+            surf.blit(get_font(13, bold=True).render(self.verify_msg, True, PALETTE["green"] if self.verify_ok else PALETTE["red"]), (b.x + 18, b.bottom - 84))
+        vr = pygame.Rect(b.right - 160, b.bottom - 52, 142, 36)
+        draw_game_button(surf, vr, "✓  Проверить", PALETTE["green"], hovered=vr.collidepoint(mpos), primary=True, font_size=12)
 
-        for r, lbl, acc, prim in (
-            (pygame.Rect(b.x + 18, b.bottom - 52, 74, 36), "←", PALETTE["muted"], False),
-            (pygame.Rect(b.x + 102, b.bottom - 52, 74, 36), "→", PALETTE["muted"], False),
-            (pygame.Rect(b.right - 160, b.bottom - 52, 142, 36), "✓  Проверить", PALETTE["green"], True),
-        ):
-            draw_game_button(surf, r, lbl, acc, hovered=r.collidepoint(mpos), primary=prim, font_size=12)
-
-    def _draw_missions(self, surf: pygame.Surface, b: pygame.Rect) -> None:
-        mods = self._stage1_modules()
+    def _draw_missions(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
+        stages = self._all_stages()
+        st = stages[self.stage_idx % len(stages)]
         prog = self.engine.db.get_all_progress()
-        done_cnt = sum(1 for m in mods if prog.get(m.id, {}).get("status") == "completed")
-        surf.blit(get_font(16, bold=True).render(f"Stage 1: Linux & Terminal ({done_cnt}/{len(mods)})", True, PALETTE["cyan"]), (b.x + 18, b.y + 14))
-        for i, m in enumerate(mods):
-            st = prog.get(m.id, {}).get("status", "unlocked")
-            col = PALETTE["green"] if st == "completed" else PALETTE["text"]
-            mark = "[✓]" if st == "completed" else "[ ]"
-            surf.blit(get_font(14).render(f"{mark} #{m.number:02d}  {m.title}", True, col), (b.x + 18, b.y + 52 + i * 30))
+        done_cnt = sum(1 for m in st.modules if prog.get(m.id, {}).get("status") == "completed")
+        prev_r = pygame.Rect(b.x + 16, b.y + 12, 42, 30)
+        next_r = pygame.Rect(b.right - 58, b.y + 12, 42, 30)
+        draw_game_button(surf, prev_r, "◀", PALETTE["cyan"], hovered=prev_r.collidepoint(mpos), font_size=12)
+        draw_game_button(surf, next_r, "▶", PALETTE["cyan"], hovered=next_r.collidepoint(mpos), font_size=12)
+        hdr = f"Stage {st.id}/{len(stages)}: {st.title[:38]}  ({done_cnt}/{len(st.modules)})"
+        t = get_font(14, bold=True).render(hdr, True, PALETTE["cyan"])
+        surf.blit(t, t.get_rect(center=(b.centerx, b.y + 27)))
+        pygame.draw.line(surf, PALETTE["border"], (b.x, b.y + 50), (b.right, b.y + 50))
+        vis = st.modules[self.missions_scroll:self.missions_scroll + 16]
+        for i, m in enumerate(vis):
+            ry = b.y + 58 + i * 32
+            rr = pygame.Rect(b.x + 14, ry, b.w - 28, 28)
+            if rr.collidepoint(mpos):
+                pygame.draw.rect(surf, (20, 34, 52), rr, border_radius=5)
+                pygame.draw.rect(surf, PALETTE["cyan"], rr, 1, border_radius=5)
+            done = prog.get(m.id, {}).get("status") == "completed"
+            col = PALETTE["green"] if done else PALETTE["text"]
+            mark = "✓" if done else "○"
+            surf.blit(get_font(13).render(f"{mark} #{m.number:03d}  {m.title[:56]}", True, col), (rr.x + 10, rr.y + 6))
+            surf.blit(get_font(11, bold=True).render(f"{m.xp} XP", True, PALETTE["amber"]), (rr.right - 64, rr.y + 7))

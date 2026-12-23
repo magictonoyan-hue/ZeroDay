@@ -236,9 +236,9 @@ def draw_glass_window_chrome(
     if focused:
         draw_glow_rect(surf, rect, PALETTE["cyan"], radius=9, layers=2, spread=3, max_alpha=24)
 
-    # Window body glass backing
+    # Window body glass backing (high opacity prevents text bleed-through when windows overlap)
     body_s = pygame.Surface((rect.w, rect.h), pygame.SRCALPHA)
-    pygame.draw.rect(body_s, (10, 15, 23, 244 if focused else 228), (0, 0, rect.w, rect.h), border_radius=9)
+    pygame.draw.rect(body_s, (10, 15, 23, 253 if focused else 248), (0, 0, rect.w, rect.h), border_radius=9)
     surf.blit(body_s, rect.topleft)
 
     # Frosted glass title bar (32px)
