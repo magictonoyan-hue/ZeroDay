@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Однородные байты = 0', 'passed': abs(mod.shannon_entropy(b'aaaa') - 0.0) < 1e-6, 'message': 'Ожидалось 0.0'})
-    checks.append({'name': 'Равномерные 2 символа = 1.0', 'passed': abs(mod.shannon_entropy(b'ab' * 10) - 1.0) < 1e-6, 'message': 'Ожидалось 1.0'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Пустые байты = 0.0', 'passed': mod.shannon_entropy(b'') == 0.0, 'message': 'Ожидалось 0.0'})
+    checks.append({'name':'Все слабости','passed': mod.audit_crypto('AES-ECB','md5',64)==['SHORT_KEY','WEAK_CIPHER','WEAK_HASH'], 'message':'Ожидались 3 флага'})
+    checks.append({'name':'Сильный конфиг','passed': mod.audit_crypto('AES-256-GCM','sha256',256)==[], 'message':'Ожидался []'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

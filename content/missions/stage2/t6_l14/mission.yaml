@@ -1,0 +1,49 @@
+id: t6_l14
+number: 114
+tier: 2
+stage: 6
+title: Сертификаты X.509 и цепочки
+summary: Проверка срока действия и совпадения домена X.509 сертификата.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Сертификат HTTPS должен быть не просрочен и выдан для нужного домена (или
+    wildcard `*.example.com`).
+  bachelor: 'Сертификат HTTPS должен быть не просрочен и выдан для нужного домена
+    (или wildcard `*.example.com`).
+
+
+    Если сертификат истёк, браузер блокирует подключение, чтобы защитить пользователя
+    от подмены сервера.'
+  master: Реализуй задачу «Сертификаты X.509 и цепочки» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: host + pattern + days_left ---> VALID / INVALID
+goal:
+  zero: 'Реализуй `cert_matches(host: str, pattern: str, days_left: int) -> bool`
+    — верни `True`, если `days_left > 0` и `host` совпадает с `pattern` (поддержи
+    точное совпадение и `*.domain`).'
+  bachelor: 'Реализуй `cert_matches(host: str, pattern: str, days_left: int) -> bool`
+    — верни `True`, если `days_left > 0` и `host` совпадает с `pattern` (поддержи
+    точное совпадение и `*.domain`).'
+  master: 'Реализуй `cert_matches(host: str, pattern: str, days_left: int) -> bool`
+    — верни `True`, если `days_left > 0` и `host` совпадает с `pattern` (поддержи
+    точное совпадение и `*.domain`).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Сертификаты X.509 и цепочки
+  def: Проверка срока действия и совпадения домена X.509 сертификата.
+hints:
+- Для wildcard проверь `pattern.startswith('*.') and host.endswith(pattern[1:])`.
+starter_code: "def cert_matches(host: str, pattern: str, days_left: int) -> bool:\n\
+  \    # TODO: проверь срок и совпадение домена\n    return False\n"
+blocks:
+  simple: Сертификат HTTPS должен быть не просрочен и выдан для нужного домена (или
+    wildcard `*.example.com`).
+  real_life: Если сертификат истёк, браузер блокирует подключение, чтобы защитить
+    пользователя от подмены сервера.
+  examples: "Пример:\n  match_host('api.example.com', '*.example.com') -> True"

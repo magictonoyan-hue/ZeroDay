@@ -9,11 +9,9 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'gcd(48, 18)==6', 'passed': mod.gcd(48, 18) == 6, 'message': 'Ожидалось 6'})
-    checks.append({'name': 'is_prime(17)/is_prime(15)', 'passed': mod.is_prime(17) is True and mod.is_prime(15) is False, 'message': 'Ошибка проверки простоты'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] is_prime(1)==False', 'passed': mod.is_prime(1) is False and mod.is_prime(2) is True, 'message': 'Граничный случай 1 и 2'})
+    g = {'A':['B','C'],'B':['D'],'C':['E'],'E':['D'],'D':[]}
+    checks.append({'name':'Кратчайший путь = 2','passed': mod.shortest_hops(g,'A','D')==2 and mod.shortest_hops(g,'A','A')==0, 'message':'Проверь dist'})
+    checks.append({'name':'Нет пути = -1','passed': mod.shortest_hops(g,'D','A')==-1, 'message':'Ожидалось -1'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

@@ -3,52 +3,44 @@ number: 250
 tier: 3
 stage: 13
 title: '[RED] SSH tunneling и Pivoting на NetMap'
-summary: Сети · [BLUE] сегментация и аудит SSH-доступа.
+summary: '[BLUE защита] Контроль сегментации сети (запрет прямого маршрута из DMZ
+  в DB).'
 xp: 320
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
+  zero: Веб-сервер в DMZ не должен иметь прямого доступа к внутренним сегментам управления
+    и резервных копий.
+  bachelor: 'Веб-сервер в DMZ не должен иметь прямого доступа к внутренним сегментам
+    управления и резервных копий.
 
 
-    Тема урока: **[RED] SSH tunneling и Pivoting на NetMap**.'
-  bachelor: Практическое задание по теме «[RED] SSH tunneling и Pivoting на NetMap».
-    Инженер безопасности проверяет пути файлов на выход за корень (`Path Traversal`),
-    контролирует списки разрешённых хостов (против `SSRF`), отслеживает повтор `nonce`
-    и находит секреты в логах.
-  master: Выполни задачу «[RED] SSH tunneling и Pivoting на NetMap» чисто и с учётом
-    граничных условий (`verify.py`).
-diagram: '[Threat Scenario] ---> [ Защитная валидация / Аудит ] ---> [Угроза нейтрализована]'
+    Сегментация сети ограничивает ущерб при компрометации внешнего узла.'
+  master: Реализуй задачу «[RED] SSH tunneling и Pivoting на NetMap» чисто, оптимально
+    и с учётом граничных случаев.
+diagram: (src_zone, dst_zone) ---> policy ---> ALLOW/BLOCK
 goal:
-  zero: 'В рамках темы «[RED] SSH tunneling и Pivoting на NetMap»: Реализуй `escape_html(text:
-    str) -> str` и `is_safe_url(url: str) -> bool` (разрешает только `http://` и `https://`).'
-  bachelor: 'Реализуй `escape_html(text: str) -> str` и `is_safe_url(url: str) ->
-    bool` (разрешает только `http://` и `https://`).'
-  master: 'Реализуй `escape_html(text: str) -> str` и `is_safe_url(url: str) -> bool`
-    (разрешает только `http://` и `https://`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `segment_allowed(src_zone: str, dst_zone: str) -> bool` — запрещай
+    переходы из `''dmz''` в `''admin''` или `''backup''`, остальные разрешай.'
+  bachelor: 'Реализуй `segment_allowed(src_zone: str, dst_zone: str) -> bool` — запрещай
+    переходы из `''dmz''` в `''admin''` или `''backup''`, остальные разрешай.'
+  master: 'Реализуй `segment_allowed(src_zone: str, dst_zone: str) -> bool` — запрещай
+    переходы из `''dmz''` в `''admin''` или `''backup''`, остальные разрешай.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: Allowlist
-  def: 'Белый список: разрешено только то, что явно указано.'
-- term: Defense in Depth
-  def: Эшелонированная защита — несколько независимых слоёв контроля.
+- term: '[RED] SSH tunneling и Pivoting на NetMap'
+  def: '[BLUE защита] Контроль сегментации сети (запрет прямого маршрута из DMZ в
+    DB).'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного списка."
-starter_code: "import html\n\n\ndef escape_html(text: str) -> str:\n    # TODO: экранируй\
-  \ HTML-символы\n    return ''\n\n\ndef is_safe_url(url: str) -> bool:\n    # TODO:\
-  \ разреши только http:// и https:// (без учёта регистра)\n    return False\n"
+- Проверяй `(src.lower(), dst.lower())`.
+starter_code: "def segment_allowed(src_zone: str, dst_zone: str) -> bool:\n    return\
+  \ False\n"
 blocks:
-  simple: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
-    Тема урока: «[RED] SSH tunneling и Pivoting на NetMap».'
-  real_life: Инженер безопасности проверяет пути файлов на выход за корень (`Path
-    Traversal`), контролирует списки разрешённых хостов (против `SSRF`), отслеживает
-    повтор `nonce` и находит секреты в логах.
-  examples: "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного\
-    \ списка."
+  simple: Веб-сервер в DMZ не должен иметь прямого доступа к внутренним сегментам
+    управления и резервных копий.
+  real_life: Сегментация сети ограничивает ущерб при компрометации внешнего узла.
+  examples: "Пример:\n  ('dmz', 'backup') -> BLOCK"

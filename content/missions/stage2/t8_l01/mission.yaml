@@ -3,52 +3,42 @@ number: 148
 tier: 2
 stage: 8
 title: Base64 vs Hash vs Cipher
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Разница между кодированием (Base64), хэшированием и шифрованием.
 xp: 240
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: Base64 — НЕ шифрование (его может декодировать любой без ключа). Хэш — односторонний
+    отпечаток. Шифрование — обратимое преобразование с ключом.
+  bachelor: 'Base64 — НЕ шифрование (его может декодировать любой без ключа). Хэш
+    — односторонний отпечаток. Шифрование — обратимое преобразование с ключом.
 
 
-    Тема урока: **Base64 vs Hash vs Cipher**.'
-  bachelor: Практическое задание по теме «Base64 vs Hash vs Cipher». Инженеры проверяют
-    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.
-  master: Выполни задачу «Base64 vs Hash vs Cipher» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Частая ошибка новичков — «прятать» секреты в Base64.'
+  master: Реализуй задачу «Base64 vs Hash vs Cipher» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: Base64 (обратимо без ключа) != Hash (необратимо) != Cipher (ключ)
 goal:
-  zero: 'В рамках темы «Base64 vs Hash vs Cipher»: Реализуй `sign_hmac(key: bytes,
-    msg: bytes) -> str` (SHA-256 hex) и `verify_hmac(key: bytes, msg: bytes, sig:
-    str) -> bool` с константным временем сравнения.'
-  bachelor: 'Реализуй `sign_hmac(key: bytes, msg: bytes) -> str` (SHA-256 hex) и `verify_hmac(key:
-    bytes, msg: bytes, sig: str) -> bool` с константным временем сравнения.'
-  master: 'Реализуй `sign_hmac(key: bytes, msg: bytes) -> str` (SHA-256 hex) и `verify_hmac(key:
-    bytes, msg: bytes, sig: str) -> bool` с константным временем сравнения. Все проверки
-    `[MASTER]` должны пройти.'
+  zero: 'Реализуй `b64_roundtrip(text: str) -> tuple[str, str]` — верни `(encoded_b64_str,
+    decoded_str)`.'
+  bachelor: 'Реализуй `b64_roundtrip(text: str) -> tuple[str, str]` — верни `(encoded_b64_str,
+    decoded_str)`.'
+  master: 'Реализуй `b64_roundtrip(text: str) -> tuple[str, str]` — верни `(encoded_b64_str,
+    decoded_str)`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: Base64 vs Hash vs Cipher
+  def: Разница между кодированием (Base64), хэшированием и шифрованием.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "import hashlib\nimport hmac\n\n\ndef sign_hmac(key: bytes, msg: bytes)\
-  \ -> str:\n    # TODO: верни HMAC-SHA256 hex\n    return ''\n\n\ndef verify_hmac(key:\
-  \ bytes, msg: bytes, sig: str) -> bool:\n    # TODO: сравни через hmac.compare_digest\n\
-  \    return False\n"
+- Используй `base64.b64encode` и `base64.b64decode` с UTF-8.
+starter_code: "import base64\n\n\ndef b64_roundtrip(text: str) -> tuple[str, str]:\n\
+  \    # TODO: верни (encoded, decoded)\n    return ('', '')\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «Base64 vs Hash
-    vs Cipher».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: Base64 — НЕ шифрование (его может декодировать любой без ключа). Хэш — односторонний
+    отпечаток. Шифрование — обратимое преобразование с ключом.
+  real_life: Частая ошибка новичков — «прятать» секреты в Base64.
+  examples: "Пример:\n  base64.b64encode(data).decode('ascii')"

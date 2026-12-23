@@ -1,0 +1,44 @@
+id: t6_l10
+number: 110
+tier: 2
+stage: 6
+title: Сокеты на Python (TCP/UDP)
+summary: Валидация пары (host, port) перед открытием TCP-сокета.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Перед вызовом `socket.connect((host, port))` всегда проверяй, что хост не
+    пустой, а порт лежит в диапазоне `1..65535`.
+  bachelor: 'Перед вызовом `socket.connect((host, port))` всегда проверяй, что хост
+    не пустой, а порт лежит в диапазоне `1..65535`.
+
+
+    Защита сетевых клиентов от некорректного ввода и падений.'
+  master: Реализуй задачу «Сокеты на Python (TCP/UDP)» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: (host, port) ---> validate ---> OK / ValueError
+goal:
+  zero: 'Реализуй `validate_endpoint(host: str, port: int) -> bool` — верни `True`,
+    только если `host.strip()` не пуст (без пробелов внутри) и `1 <= port <= 65535`.'
+  bachelor: 'Реализуй `validate_endpoint(host: str, port: int) -> bool` — верни `True`,
+    только если `host.strip()` не пуст (без пробелов внутри) и `1 <= port <= 65535`.'
+  master: 'Реализуй `validate_endpoint(host: str, port: int) -> bool` — верни `True`,
+    только если `host.strip()` не пуст (без пробелов внутри) и `1 <= port <= 65535`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Сокеты на Python (TCP/UDP)
+  def: Валидация пары (host, port) перед открытием TCP-сокета.
+hints:
+- Учти `isinstance(port, int)` и `not isinstance(port, bool)`.
+starter_code: "def validate_endpoint(host: str, port: int) -> bool:\n    # TODO: проверь\
+  \ host и диапазон порта 1..65535\n    return False\n"
+blocks:
+  simple: Перед вызовом `socket.connect((host, port))` всегда проверяй, что хост не
+    пустой, а порт лежит в диапазоне `1..65535`.
+  real_life: Защита сетевых клиентов от некорректного ввода и падений.
+  examples: "Пример:\n  isinstance(port, int) and 1 <= port <= 65535"

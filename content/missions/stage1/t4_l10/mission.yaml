@@ -3,54 +3,46 @@ number: 73
 tier: 1
 stage: 4
 title: 'SQL: GROUP BY и агрегаты'
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: 'Группировка и агрегаты: GROUP BY, COUNT(*) и HAVING.'
 xp: 190
 kind: code
 language: sql
 target_file: solution.sql
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: '`GROUP BY` объединяет строки по ключу, `COUNT(*)` считает их количество,
+    а `HAVING` фильтрует уже сгруппированные результаты.'
+  bachelor: '`GROUP BY` объединяет строки по ключу, `COUNT(*)` считает их количество,
+    а `HAVING` фильтрует уже сгруппированные результаты.
 
 
-    Тема урока: **SQL: GROUP BY и агрегаты**.'
-  bachelor: 'Практическое задание по теме «SQL: GROUP BY и агрегаты». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.'
-  master: 'Выполни задачу «SQL: GROUP BY и агрегаты» чисто и с учётом граничных условий
-    (`verify.py`).'
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Найти все IP-адреса, с которых было 3 и более неудачных попыток входа.'
+  master: 'Реализуй задачу «SQL: GROUP BY и агрегаты» чисто, оптимально и с учётом
+    граничных случаев.'
+diagram: events -> GROUP BY ip -> HAVING COUNT(*) >= 3
 goal:
-  zero: 'В рамках темы «SQL: GROUP BY и агрегаты»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: Из таблицы `events(ip, status)` найди `(ip, COUNT(*))` для строк с `status
+    = 'FAIL'`, у которых `COUNT(*) >= 2`, отсортированных по `ip`.
+  bachelor: Из таблицы `events(ip, status)` найди `(ip, COUNT(*))` для строк с `status
+    = 'FAIL'`, у которых `COUNT(*) >= 2`, отсортированных по `ip`.
+  master: Из таблицы `events(ip, status)` найди `(ip, COUNT(*))` для строк с `status
+    = 'FAIL'`, у которых `COUNT(*) >= 2`, отсортированных по `ip`.
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.sql`
 - Запусти проверку `verify.py`
 glossary:
 - term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+  def: 'Группировка и агрегаты: GROUP BY, COUNT(*) и HAVING.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
+- '`WHERE` ставится ДО `GROUP BY`, `HAVING` — ПОСЛЕ.'
+starter_code: '-- TODO: GROUP BY ip ... HAVING COUNT(*) >= 2
 
-  SELECT 1 WHERE 0;
+  SELECT 1, 2 WHERE 0;
 
   '
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «SQL: GROUP BY и агрегаты».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: '`GROUP BY` объединяет строки по ключу, `COUNT(*)` считает их количество,
+    а `HAVING` фильтрует уже сгруппированные результаты.'
+  real_life: Найти все IP-адреса, с которых было 3 и более неудачных попыток входа.
+  examples: "Пример:\n  SELECT ip, COUNT(*) FROM events GROUP BY ip HAVING COUNT(*)\
+    \ >= 3;"

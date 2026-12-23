@@ -1,8 +1,3 @@
-def gcd(a: int, b: int) -> int:
-    # TODO: алгоритм Евклида
-    return 0
-
-
-def is_prime(n: int) -> bool:
-    # TODO: проверка простоты числа
+def allow_access(is_auth: bool, is_admin: bool, is_owner: bool, is_banned: bool) -> bool:
+    # TODO: правило доступа
     return False

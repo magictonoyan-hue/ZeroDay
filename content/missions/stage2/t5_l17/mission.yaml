@@ -1,0 +1,47 @@
+id: t5_l17
+number: 96
+tier: 2
+stage: 5
+title: Каналы (pipes) и IPC
+summary: Моделирование однонаправленного канала (pipe FIFO).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Канал (pipe) связывает вывод одного процесса со вводом другого по принципу
+    FIFO (первым вошёл — первым вышел).
+  bachelor: 'Канал (pipe) связывает вывод одного процесса со вводом другого по принципу
+    FIFO (первым вошёл — первым вышел).
+
+
+    Конвейеры Linux (`cat log | grep err | wc -l`) и межпроцессное взаимодействие
+    (IPC) работают через pipes.'
+  master: Реализуй задачу «Каналы (pipes) и IPC» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: Producer --write--> [pipe FIFO] --read--> Consumer
+goal:
+  zero: 'Реализуй класс `BytePipe` с методами `write(msg: str)` и `read() -> str |
+    None` (возвращает самое старое сообщение или `None`).'
+  bachelor: 'Реализуй класс `BytePipe` с методами `write(msg: str)` и `read() -> str
+    | None` (возвращает самое старое сообщение или `None`).'
+  master: 'Реализуй класс `BytePipe` с методами `write(msg: str)` и `read() -> str
+    | None` (возвращает самое старое сообщение или `None`).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Каналы (pipes) и IPC
+  def: Моделирование однонаправленного канала (pipe FIFO).
+hints:
+- Используй `deque.append` и `deque.popleft`.
+starter_code: "from collections import deque\n\n\nclass BytePipe:\n    def __init__(self):\n\
+  \        self._q = deque()\n\n    def write(self, msg: str) -> None:\n        pass\n\
+  \n    def read(self):\n        return None\n"
+blocks:
+  simple: Канал (pipe) связывает вывод одного процесса со вводом другого по принципу
+    FIFO (первым вошёл — первым вышел).
+  real_life: Конвейеры Linux (`cat log | grep err | wc -l`) и межпроцессное взаимодействие
+    (IPC) работают через pipes.
+  examples: "Пример:\n  from collections import deque"

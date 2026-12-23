@@ -3,50 +3,42 @@ number: 157
 tier: 2
 stage: 8
 title: Генерация случайности (CSPRNG)
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Генерация криптостойких случайных байтов (secrets.token_bytes).
 xp: 240
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: Для ключей, соли и токенов всегда используй CSPRNG (`secrets`), а не обычный
+    `random`.
+  bachelor: 'Для ключей, соли и токенов всегда используй CSPRNG (`secrets`), а не
+    обычный `random`.
 
 
-    Тема урока: **Генерация случайности (CSPRNG)**.'
-  bachelor: Практическое задание по теме «Генерация случайности (CSPRNG)». Инженеры
-    проверяют подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.
-  master: Выполни задачу «Генерация случайности (CSPRNG)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Предсказуемые токены восстановления пароля — реальная критическая уязвимость.'
+  master: Реализуй задачу «Генерация случайности (CSPRNG)» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: CSPRNG ---> n случайных байт
 goal:
-  zero: 'В рамках темы «Генерация случайности (CSPRNG)»: Реализуй `has_reused_nonce(nonces:
-    list[str]) -> bool` — верни `True`, если хотя бы один `nonce` повторяется (критическая
-    ошибка в AES-GCM!).'
-  bachelor: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
-    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!).'
-  master: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
-    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!). Все проверки
-    `[MASTER]` должны пройти.'
+  zero: 'Реализуй `csprng_key(num_bytes: int = 32) -> bytes` — если `num_bytes < 16`,
+    выброси `ValueError`; иначе верни `secrets.token_bytes(num_bytes)`.'
+  bachelor: 'Реализуй `csprng_key(num_bytes: int = 32) -> bytes` — если `num_bytes
+    < 16`, выброси `ValueError`; иначе верни `secrets.token_bytes(num_bytes)`.'
+  master: 'Реализуй `csprng_key(num_bytes: int = 32) -> bytes` — если `num_bytes <
+    16`, выброси `ValueError`; иначе верни `secrets.token_bytes(num_bytes)`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: Генерация случайности (CSPRNG)
+  def: Генерация криптостойких случайных байтов (secrets.token_bytes).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "def has_reused_nonce(nonces: list[str]) -> bool:\n    # TODO: верни\
-  \ True при наличии повтора nonce\n    return False\n"
+- Проверь минимум 16 байт (128 бит).
+starter_code: "import secrets\n\n\ndef csprng_key(num_bytes: int = 32) -> bytes:\n\
+  \    # TODO: верни криптостойкий ключ >= 16 байт\n    return b''\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «Генерация случайности
-    (CSPRNG)».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: Для ключей, соли и токенов всегда используй CSPRNG (`secrets`), а не обычный
+    `random`.
+  real_life: Предсказуемые токены восстановления пароля — реальная критическая уязвимость.
+  examples: "Пример:\n  secrets.token_bytes(n)"

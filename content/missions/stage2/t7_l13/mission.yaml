@@ -3,52 +3,44 @@ number: 134
 tier: 2
 stage: 7
 title: Загрузка файлов и Path Traversal
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Проверка расширения и пути загружаемого файла (Path Traversal).
 xp: 240
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: При загрузке файлов нельзя сохранять их под сырым именем от клиента — оно
+    может содержать `../` или опасное расширение вроде `.php`/`.sh`.
+  bachelor: 'При загрузке файлов нельзя сохранять их под сырым именем от клиента —
+    оно может содержать `../` или опасное расширение вроде `.php`/`.sh`.
 
 
-    Тема урока: **Загрузка файлов и Path Traversal**.'
-  bachelor: Практическое задание по теме «Загрузка файлов и Path Traversal». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.
-  master: Выполни задачу «Загрузка файлов и Path Traversal» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Используй allowlist расширений и `Path(name).name`.'
+  master: Реализуй задачу «Загрузка файлов и Path Traversal» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: filename ---> ext allowlist + path check ---> SAFE/BLOCK
 goal:
-  zero: 'В рамках темы «Загрузка файлов и Path Traversal»: Реализуй `escape_html(text:
-    str) -> str` и `is_safe_url(url: str) -> bool` (разрешает только `http://` и `https://`).'
-  bachelor: 'Реализуй `escape_html(text: str) -> str` и `is_safe_url(url: str) ->
-    bool` (разрешает только `http://` и `https://`).'
-  master: 'Реализуй `escape_html(text: str) -> str` и `is_safe_url(url: str) -> bool`
-    (разрешает только `http://` и `https://`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_safe_upload(filename: str) -> bool` — без `''..''`, `''/''`,
+    `''\\''` и с расширением из `{''.png'', ''.jpg'', ''.pdf''}` (без учёта регистра).'
+  bachelor: 'Реализуй `is_safe_upload(filename: str) -> bool` — без `''..''`, `''/''`,
+    `''\\''` и с расширением из `{''.png'', ''.jpg'', ''.pdf''}` (без учёта регистра).'
+  master: 'Реализуй `is_safe_upload(filename: str) -> bool` — без `''..''`, `''/''`,
+    `''\\''` и с расширением из `{''.png'', ''.jpg'', ''.pdf''}` (без учёта регистра).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: Загрузка файлов и Path Traversal
+  def: Проверка расширения и пути загружаемого файла (Path Traversal).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "import html\n\n\ndef escape_html(text: str) -> str:\n    # TODO: экранируй\
-  \ HTML-символы\n    return ''\n\n\ndef is_safe_url(url: str) -> bool:\n    # TODO:\
-  \ разреши только http:// и https:// (без учёта регистра)\n    return False\n"
+- Используй `Path(filename).suffix.lower()`.
+starter_code: "from pathlib import Path\n\n\ndef is_safe_upload(filename: str) ->\
+  \ bool:\n    # TODO: проверь отсутствие ../ и расширение (.png, .jpg, .pdf)\n  \
+  \  return False\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «Загрузка файлов
-    и Path Traversal».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: При загрузке файлов нельзя сохранять их под сырым именем от клиента — оно
+    может содержать `../` или опасное расширение вроде `.php`/`.sh`.
+  real_life: Используй allowlist расширений и `Path(name).name`.
+  examples: "Пример:\n  ext in {'.png', '.jpg', '.pdf'} and '/' not in name and '..'\
+    \ not in name"

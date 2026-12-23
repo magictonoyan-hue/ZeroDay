@@ -1,3 +1,3 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+def is_safe_printf(call: str) -> bool:
+    # TODO: проверь, что первый аргумент printf — строковый литерал
+    return False

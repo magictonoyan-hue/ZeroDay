@@ -3,56 +3,45 @@ number: 236
 tier: 3
 stage: 12
 title: Структура Incident Report
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Валидация структуры отчёта об инциденте (Incident Report).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: 'Качественный Incident Report отвечает на вопросы: что случилось, корневая
+    причина, какие IoC и что исправлено.'
+  bachelor: 'Качественный Incident Report отвечает на вопросы: что случилось, корневая
+    причина, какие IoC и что исправлено.
 
 
-    Тема урока: **Структура Incident Report**.'
-  bachelor: Практическое задание по теме «Структура Incident Report». Команда реагирования
-    (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует чёткие рекомендации.
-  master: Выполни задачу «Структура Incident Report» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Итоговый документ для руководства, клиентов и регуляторов.'
+  master: Реализуй задачу «Структура Incident Report» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: report{} ---> complete? / missing[]
 goal:
-  zero: 'В рамках темы «Структура Incident Report»: Реализуй `ip_in_cidr(ip: str,
-    cidr: str) -> bool` — проверь принадлежность IPv4-адреса подсети CIDR (при невалидном
-    вводе верни `False`).'
-  bachelor: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`).'
-  master: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`). Все проверки `[MASTER]`
-    должны пройти.'
+  zero: 'Реализуй `validate_ir_report(report: dict) -> list[str]` — верни отсортированный
+    список пустых/отсутствующих полей из `(''summary'', ''root_cause'', ''iocs'',
+    ''remediation'')`.'
+  bachelor: 'Реализуй `validate_ir_report(report: dict) -> list[str]` — верни отсортированный
+    список пустых/отсутствующих полей из `(''summary'', ''root_cause'', ''iocs'',
+    ''remediation'')`.'
+  master: 'Реализуй `validate_ir_report(report: dict) -> list[str]` — верни отсортированный
+    список пустых/отсутствующих полей из `(''summary'', ''root_cause'', ''iocs'',
+    ''remediation'')`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Структура Incident Report
+  def: Валидация структуры отчёта об инциденте (Incident Report).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "import ipaddress\n\n\ndef ip_in_cidr(ip: str, cidr: str) -> bool:\n\
-  \    # TODO: используй ipaddress.ip_address и ip_network(strict=False)\n    return\
-  \ False\n"
+- Проверяй `not report.get(f)`.
+starter_code: "FIELDS = ('summary', 'root_cause', 'iocs', 'remediation')\n\n\ndef\
+  \ validate_ir_report(report: dict) -> list[str]:\n    return list(FIELDS)\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Структура Incident Report».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: 'Качественный Incident Report отвечает на вопросы: что случилось, корневая
+    причина, какие IoC и что исправлено.'
+  real_life: Итоговый документ для руководства, клиентов и регуляторов.
+  examples: "Пример:\n  fields = ('summary','root_cause','iocs','remediation')"

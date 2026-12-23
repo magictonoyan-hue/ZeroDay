@@ -1,0 +1,45 @@
+id: t5_l12
+number: 91
+tier: 2
+stage: 5
+title: AddressSanitizer (ASan) и UBSan
+summary: Разбор отчёта AddressSanitizer (извлечение типа ошибки).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'AddressSanitizer (ASan) перекомпилирует код с проверками памяти и при сбое
+    печатает точную причину: `heap-use-after-free`, `heap-buffer-overflow` и т.д.'
+  bachelor: 'AddressSanitizer (ASan) перекомпилирует код с проверками памяти и при
+    сбое печатает точную причину: `heap-use-after-free`, `heap-buffer-overflow` и
+    т.д.
+
+
+    Фуззинг (AFL++, libFuzzer) почти всегда запускают вместе с ASan и UBSan.'
+  master: Реализуй задачу «AddressSanitizer (ASan) и UBSan» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: ASan report ---> regex ---> 'heap-buffer-overflow'
+goal:
+  zero: 'Реализуй `parse_asan_error(report: str) -> str | None` — извлеки тип ошибки
+    сразу после `''AddressSanitizer: ''`.'
+  bachelor: 'Реализуй `parse_asan_error(report: str) -> str | None` — извлеки тип
+    ошибки сразу после `''AddressSanitizer: ''`.'
+  master: 'Реализуй `parse_asan_error(report: str) -> str | None` — извлеки тип ошибки
+    сразу после `''AddressSanitizer: ''`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: AddressSanitizer (ASan) и UBSan
+  def: Разбор отчёта AddressSanitizer (извлечение типа ошибки).
+hints:
+- Используй `re.search(r'AddressSanitizer:\s+([a-z0-9-]+)', report)`.
+starter_code: "import re\n\n\ndef parse_asan_error(report: str):\n    # TODO: верни\
+  \ тип ошибки ASan или None\n    return None\n"
+blocks:
+  simple: 'AddressSanitizer (ASan) перекомпилирует код с проверками памяти и при сбое
+    печатает точную причину: `heap-use-after-free`, `heap-buffer-overflow` и т.д.'
+  real_life: Фуззинг (AFL++, libFuzzer) почти всегда запускают вместе с ASan и UBSan.
+  examples: "Пример:\n  'ERROR: AddressSanitizer: heap-buffer-overflow on ...'"

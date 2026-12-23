@@ -1,6 +1,6 @@
-BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}
+import secrets
 
 
-def is_allowed_target(host: str, allowlist: set[str]) -> bool:
-    # TODO: защитная проверка allowlist против SSRF
-    return False
+def new_session_id() -> str:
+    # TODO: верни 64 hex-символа (256 бит)
+    return ''

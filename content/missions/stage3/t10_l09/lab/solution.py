@@ -1,6 +1,6 @@
-from collections import Counter
+import re
 
 
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def find_b64_blobs(text: str, min_len: int = 24) -> list[str]:
+    # TODO: найди длинные Base64-подобные строки
+    return []

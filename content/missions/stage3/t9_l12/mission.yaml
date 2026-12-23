@@ -3,48 +3,42 @@ number: 180
 tier: 3
 stage: 9
 title: RELRO и таблицы GOT/PLT
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Оценка уровня защиты RELRO (Full > Partial > No).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: Full RELRO делает таблицу GOT доступной только для чтения после загрузки программы,
+    предотвращая её перезапись.
+  bachelor: 'Full RELRO делает таблицу GOT доступной только для чтения после загрузки
+    программы, предотвращая её перезапись.
 
 
-    Тема урока: **RELRO и таблицы GOT/PLT**.'
-  bachelor: Практическое задание по теме «RELRO и таблицы GOT/PLT». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «RELRO и таблицы GOT/PLT» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Аудит hardening-флагов бинарных пакетов Linux-дистрибутивов.'
+  master: Реализуй задачу «RELRO и таблицы GOT/PLT» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: RELRO level ---> PASS / WARN / FAIL
 goal:
-  zero: 'В рамках темы «RELRO и таблицы GOT/PLT»: Реализуй `shannon_entropy(data:
-    bytes) -> float` — вычисли энтропию Шеннона (в битах на байт, от `0.0` до `8.0`).'
-  bachelor: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`).'
-  master: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `relro_status(level: str) -> str`: `''full''`→`''PASS''`, `''partial''`→`''WARN''`,
+    иначе `''FAIL''`.'
+  bachelor: 'Реализуй `relro_status(level: str) -> str`: `''full''`→`''PASS''`, `''partial''`→`''WARN''`,
+    иначе `''FAIL''`.'
+  master: 'Реализуй `relro_status(level: str) -> str`: `''full''`→`''PASS''`, `''partial''`→`''WARN''`,
+    иначе `''FAIL''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: RELRO и таблицы GOT/PLT
+  def: Оценка уровня защиты RELRO (Full > Partial > No).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "import math\nfrom collections import Counter\n\n\ndef shannon_entropy(data:\
-  \ bytes) -> float:\n    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))\n\
-  \    return -1.0\n"
+- Нормализуй `level.strip().lower()`.
+starter_code: "def relro_status(level: str) -> str:\n    # TODO: оцени уровень RELRO\n\
+  \    return 'FAIL'\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «RELRO и таблицы GOT/PLT».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: Full RELRO делает таблицу GOT доступной только для чтения после загрузки
+    программы, предотвращая её перезапись.
+  real_life: Аудит hardening-флагов бинарных пакетов Linux-дистрибутивов.
+  examples: "Пример:\n  'Full' -> 'PASS', 'Partial' -> 'WARN', 'No' -> 'FAIL'"

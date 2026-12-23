@@ -3,55 +3,45 @@ number: 221
 tier: 3
 stage: 11
 title: 'Экзамен Этапа 11: Cloud, Docker/Kubernetes и DevSecOps'
-summary: Итоговая комплексная проверка всех навыков темы «Cloud, Docker/Kubernetes
-  и DevSecOps».
+summary: 'Экзамен Этапа 11: комплексный DevSecOps-гейт перед релизом.'
 xp: 800
 kind: exam
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: 'Сводная проверка контейнера: non-root, read-only FS, отсутствие критичных
+    CVE и наличие подписи.'
+  bachelor: 'Сводная проверка контейнера: non-root, read-only FS, отсутствие критичных
+    CVE и наличие подписи.
 
 
-    Тема урока: **Экзамен Этапа 11: Cloud, Docker/Kubernetes и DevSecOps**.'
-  bachelor: 'Практическое задание по теме «Экзамен Этапа 11: Cloud, Docker/Kubernetes
-    и DevSecOps». DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.'
-  master: 'Выполни задачу «Экзамен Этапа 11: Cloud, Docker/Kubernetes и DevSecOps»
-    чисто и с учётом граничных условий (`verify.py`).'
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Финальный security gate перед деплоем в продакшен.'
+  master: 'Реализуй задачу «Экзамен Этапа 11: Cloud, Docker/Kubernetes и DevSecOps»
+    чисто, оптимально и с учётом граничных случаев.'
+diagram: '[user, ro, cves, signed] ---> PASS / BLOCK'
 goal:
-  zero: 'В рамках темы «Экзамен Этапа 11: Cloud, Docker/Kubernetes и DevSecOps»: Реализуй
-    `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни `''ROOT_USER''`
-    если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `release_gate(non_root: bool, read_only: bool, critical_cves: int,
+    signed: bool) -> dict` — верни `{''deploy'': bool, ''blockers'': sorted_list}`
+    (коды: `''ROOT''`, `''WRITABLE_FS''`, `''CRITICAL_CVE''`, `''UNSIGNED''`).'
+  bachelor: 'Реализуй `release_gate(non_root: bool, read_only: bool, critical_cves:
+    int, signed: bool) -> dict` — верни `{''deploy'': bool, ''blockers'': sorted_list}`
+    (коды: `''ROOT''`, `''WRITABLE_FS''`, `''CRITICAL_CVE''`, `''UNSIGNED''`).'
+  master: 'Реализуй `release_gate(non_root: bool, read_only: bool, critical_cves:
+    int, signed: bool) -> dict` — верни `{''deploy'': bool, ''blockers'': sorted_list}`
+    (коды: `''ROOT''`, `''WRITABLE_FS''`, `''CRITICAL_CVE''`, `''UNSIGNED''`).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Экзамен Этапа 11
+  def: 'Экзамен Этапа 11: комплексный DevSecOps-гейт перед релизом.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Собирай список нарушений независимо.
+starter_code: "def release_gate(non_root: bool, read_only: bool, critical_cves: int,\
+  \ signed: bool) -> dict:\n    return {'deploy': False, 'blockers': []}\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Экзамен Этапа 11: Cloud, Docker/Kubernetes и DevSecOps».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: 'Сводная проверка контейнера: non-root, read-only FS, отсутствие критичных
+    CVE и наличие подписи.'
+  real_life: Финальный security gate перед деплоем в продакшен.
+  examples: "Пример:\n  {'deploy': not blockers, 'blockers': blockers}"

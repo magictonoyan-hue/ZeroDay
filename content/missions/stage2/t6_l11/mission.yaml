@@ -1,0 +1,50 @@
+id: t6_l11
+number: 111
+tier: 2
+stage: 6
+title: '[TOOL] Захват пакетов: tcpdump'
+summary: Формирование безопасного BPF-фильтра для tcpdump.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: BPF-фильтры позволяют захватывать только нужный трафик (например, `tcp and
+    port 443`), не забивая диск шумом.
+  bachelor: 'BPF-фильтры позволяют захватывать только нужный трафик (например, `tcp
+    and port 443`), не забивая диск шумом.
+
+
+    Во время инцидента инженер пишет узкий фильтр для `tcpdump -i eth0 ''host 10.0.0.5
+    and port 22''`.'
+  master: 'Реализуй задачу «[TOOL] Захват пакетов: tcpdump» чисто, оптимально и с
+    учётом граничных случаев.'
+diagram: host/port/proto ---> ' and '.join(parts)
+goal:
+  zero: 'Реализуй `build_bpf(proto: str = '''', host: str = '''', port: int | None
+    = None) -> str` — соедини непустые части через `'' and ''` (порядок: `proto`,
+    `host X`, `port Y`).'
+  bachelor: 'Реализуй `build_bpf(proto: str = '''', host: str = '''', port: int |
+    None = None) -> str` — соедини непустые части через `'' and ''` (порядок: `proto`,
+    `host X`, `port Y`).'
+  master: 'Реализуй `build_bpf(proto: str = '''', host: str = '''', port: int | None
+    = None) -> str` — соедини непустые части через `'' and ''` (порядок: `proto`,
+    `host X`, `port Y`).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: '[TOOL] Захват пакетов'
+  def: Формирование безопасного BPF-фильтра для tcpdump.
+hints:
+- Добавляй части в список только если они заданы.
+starter_code: "def build_bpf(proto: str = '', host: str = '', port=None) -> str:\n\
+  \    # TODO: собери BPF-выражение\n    return ''\n"
+blocks:
+  simple: BPF-фильтры позволяют захватывать только нужный трафик (например, `tcp and
+    port 443`), не забивая диск шумом.
+  real_life: Во время инцидента инженер пишет узкий фильтр для `tcpdump -i eth0 'host
+    10.0.0.5 and port 22'`.
+  examples: "Пример:\n  build_bpf(host='10.0.0.5', port=443) -> 'host 10.0.0.5 and\
+    \ port 443'"

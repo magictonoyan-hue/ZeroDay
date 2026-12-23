@@ -3,49 +3,44 @@ number: 158
 tier: 2
 stage: 8
 title: 'Асимметрия: основы RSA'
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: 'Учебный RSA: шифрование/дешифрование маленького числа pow(m, e, n).'
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: В RSA открытый ключ `(e, n)` шифрует число `m -> m^e mod n`, а закрытый ключ
+    `(d, n)` расшифровывает `c -> c^d mod n`.
+  bachelor: 'В RSA открытый ключ `(e, n)` шифрует число `m -> m^e mod n`, а закрытый
+    ключ `(d, n)` расшифровывает `c -> c^d mod n`.
 
 
-    Тема урока: **Асимметрия: основы RSA**.'
-  bachelor: 'Практическое задание по теме «Асимметрия: основы RSA». Инженеры проверяют
-    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.'
-  master: 'Выполни задачу «Асимметрия: основы RSA» чисто и с учётом граничных условий
-    (`verify.py`).'
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    В реальных системах RSA используют только с padding (OAEP) и ключами от 2048–4096
+    бит.'
+  master: 'Реализуй задачу «Асимметрия: основы RSA» чисто, оптимально и с учётом граничных
+    случаев.'
+diagram: m --(e,n)--> c --(d,n)--> m
 goal:
-  zero: 'В рамках темы «Асимметрия: основы RSA»: Реализуй `gcd(a: int, b: int) ->
-    int` (алгоритм Евклида) и `is_prime(n: int) -> bool`.'
-  bachelor: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
-    int) -> bool`.'
-  master: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
-    int) -> bool`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `rsa_demo(m: int, e: int, d: int, n: int) -> tuple[int, int]` —
+    верни `(ciphertext, decrypted)`.'
+  bachelor: 'Реализуй `rsa_demo(m: int, e: int, d: int, n: int) -> tuple[int, int]`
+    — верни `(ciphertext, decrypted)`.'
+  master: 'Реализуй `rsa_demo(m: int, e: int, d: int, n: int) -> tuple[int, int]`
+    — верни `(ciphertext, decrypted)`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: Асимметрия
+  def: 'Учебный RSA: шифрование/дешифрование маленького числа pow(m, e, n).'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "def gcd(a: int, b: int) -> int:\n    # TODO: алгоритм Евклида\n   \
-  \ return 0\n\n\ndef is_prime(n: int) -> bool:\n    # TODO: проверка простоты числа\n\
-  \    return False\n"
+- Используй встроенный `pow(x, y, n)`.
+starter_code: "def rsa_demo(m: int, e: int, d: int, n: int) -> tuple[int, int]:\n\
+  \    # TODO: верни (c, m_back)\n    return (0, 0)\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «Асимметрия:
-    основы RSA».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: В RSA открытый ключ `(e, n)` шифрует число `m -> m^e mod n`, а закрытый
+    ключ `(d, n)` расшифровывает `c -> c^d mod n`.
+  real_life: В реальных системах RSA используют только с padding (OAEP) и ключами
+    от 2048–4096 бит.
+  examples: "Пример:\n  c = pow(m, e, n); m2 = pow(c, d, n)"

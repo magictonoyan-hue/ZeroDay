@@ -3,55 +3,42 @@ number: 144
 tier: 2
 stage: 7
 title: Написание unit-тестов патчей
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Проверка регрессионного теста патча безопасности.
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: Каждый фикс уязвимости должен сопровождаться автотестом, чтобы ошибка не вернулась
+    в следующем релизе.
+  bachelor: 'Каждый фикс уязвимости должен сопровождаться автотестом, чтобы ошибка
+    не вернулась в следующем релизе.
 
 
-    Тема урока: **Написание unit-тестов патчей**.'
-  bachelor: Практическое задание по теме «Написание unit-тестов патчей». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.
-  master: Выполни задачу «Написание unit-тестов патчей» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Security regression tests запускаются на каждом PR.'
+  master: Реализуй задачу «Написание unit-тестов патчей» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: fn + cases[(inp, exp)] ---> True / False
 goal:
-  zero: 'В рамках темы «Написание unit-тестов патчей»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `run_regression(fn, cases: list[tuple]) -> dict` — верни `{''passed'':
+    n_ok, ''failed'': n_fail}`.'
+  bachelor: 'Реализуй `run_regression(fn, cases: list[tuple]) -> dict` — верни `{''passed'':
+    n_ok, ''failed'': n_fail}`.'
+  master: 'Реализуй `run_regression(fn, cases: list[tuple]) -> dict` — верни `{''passed'':
+    n_ok, ''failed'': n_fail}`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: Написание unit-тестов патчей
+  def: Проверка регрессионного теста патча безопасности.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Считай совпадения `fn(inp) == exp`.
+starter_code: "def run_regression(fn, cases: list[tuple]) -> dict:\n    # TODO: прогони\
+  \ все пары (inp, expected)\n    return {'passed': 0, 'failed': 0}\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «Написание unit-тестов
-    патчей».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: Каждый фикс уязвимости должен сопровождаться автотестом, чтобы ошибка не
+    вернулась в следующем релизе.
+  real_life: Security regression tests запускаются на каждом PR.
+  examples: "Пример:\n  all(fn(inp) == exp for inp, exp in cases)"

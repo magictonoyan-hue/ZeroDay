@@ -3,54 +3,44 @@ number: 65
 tier: 1
 stage: 4
 title: Ветки и слияние (branch/merge)
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Проверка правил именования веток и слияния в main.
 xp: 190
 kind: code
-language: sql
-target_file: solution.sql
+language: python
+target_file: solution.py
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: Ветки (`git branch`) позволяют разрабатывать фичи изолированно, не ломая стабильную
+    ветку `main`.
+  bachelor: 'Ветки (`git branch`) позволяют разрабатывать фичи изолированно, не ломая
+    стабильную ветку `main`.
 
 
-    Тема урока: **Ветки и слияние (branch/merge)**.'
-  bachelor: Практическое задание по теме «Ветки и слияние (branch/merge)». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.
-  master: Выполни задачу «Ветки и слияние (branch/merge)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    В командах используют префиксы `feat/`, `fix/`, `sec/` и запрещают прямой пуш
+    в `main`.'
+  master: Реализуй задачу «Ветки и слияние (branch/merge)» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: "main ---o---o---M\n             \\ /\n    fix/auth  o"
 goal:
-  zero: 'В рамках темы «Ветки и слияние (branch/merge)»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: 'Реализуй `is_valid_branch(name: str) -> bool` — разрешены только ветки с
+    префиксом `feat/`, `fix/`, `sec/` и непустым именем без пробелов.'
+  bachelor: 'Реализуй `is_valid_branch(name: str) -> bool` — разрешены только ветки
+    с префиксом `feat/`, `fix/`, `sec/` и непустым именем без пробелов.'
+  master: 'Реализуй `is_valid_branch(name: str) -> bool` — разрешены только ветки
+    с префиксом `feat/`, `fix/`, `sec/` и непустым именем без пробелов.'
 checklist:
-- Прочитай теорию и разбор реального применения
-- Реализуй решение в `solution.sql`
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: Ветки и слияние (branch/merge)
+  def: Проверка правил именования веток и слияния в main.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
-
-  '
+- Проверь `' ' not in name` и `prefix in ('feat/', 'fix/', 'sec/')`.
+starter_code: "def is_valid_branch(name: str) -> bool:\n    # TODO: проверь префикс\
+  \ feat/, fix/, sec/ и отсутствие пробелов\n    return False\n"
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «Ветки и слияние (branch/merge)».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: Ветки (`git branch`) позволяют разрабатывать фичи изолированно, не ломая
+    стабильную ветку `main`.
+  real_life: В командах используют префиксы `feat/`, `fix/`, `sec/` и запрещают прямой
+    пуш в `main`.
+  examples: "Пример:\n  git checkout -b fix/auth-timeout"

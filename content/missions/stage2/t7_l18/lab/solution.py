@@ -1,6 +1,3 @@
-BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}
-
-
-def is_allowed_target(host: str, allowlist: set[str]) -> bool:
-    # TODO: защитная проверка allowlist против SSRF
+def redeem_once(used: set[str], code: str) -> bool:
+    # TODO: одноразовое применение кода
     return False

@@ -1,3 +1,3 @@
-def safe_slice(buf: bytes, offset: int, length: int) -> bytes:
-    # TODO: проверь границы и верни buf[offset:offset+length]
-    return b''
+def cfi_allow(target_addr: int, valid_entries: set[int]) -> bool:
+    # TODO: разреши переход только на валидную точку входа
+    return False

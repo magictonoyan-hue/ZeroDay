@@ -1,0 +1,44 @@
+id: t6_l08
+number: 108
+tier: 2
+stage: 6
+title: UDP и протоколы реального времени
+summary: Сопоставление стандартных UDP-портов с сервисами.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: UDP не устанавливает соединение и не гарантирует доставку, поэтому он быстрый
+    — на нём работают DNS (53), DHCP (67/68), NTP (123) и QUIC (443).
+  bachelor: 'UDP не устанавливает соединение и не гарантирует доставку, поэтому он
+    быстрый — на нём работают DNS (53), DHCP (67/68), NTP (123) и QUIC (443).
+
+
+    Правильная фильтрация UDP защищает от amplification-атак (например, DNS/NTP).'
+  master: Реализуй задачу «UDP и протоколы реального времени» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: UDP:53 -> DNS   |   UDP:123 -> NTP   |   UDP:161 -> SNMP
+goal:
+  zero: 'Реализуй `udp_service(port: int) -> str`: `53`→`''DNS''`, `67`→`''DHCP''`,
+    `123`→`''NTP''`, `161`→`''SNMP''`, `514`→`''SYSLOG''`, иначе `''OTHER''`.'
+  bachelor: 'Реализуй `udp_service(port: int) -> str`: `53`→`''DNS''`, `67`→`''DHCP''`,
+    `123`→`''NTP''`, `161`→`''SNMP''`, `514`→`''SYSLOG''`, иначе `''OTHER''`.'
+  master: 'Реализуй `udp_service(port: int) -> str`: `53`→`''DNS''`, `67`→`''DHCP''`,
+    `123`→`''NTP''`, `161`→`''SNMP''`, `514`→`''SYSLOG''`, иначе `''OTHER''`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: UDP и протоколы реального времени
+  def: Сопоставление стандартных UDP-портов с сервисами.
+hints:
+- Используй словарь.
+starter_code: "def udp_service(port: int) -> str:\n    # TODO: верни имя UDP-сервиса\n\
+  \    return 'OTHER'\n"
+blocks:
+  simple: UDP не устанавливает соединение и не гарантирует доставку, поэтому он быстрый
+    — на нём работают DNS (53), DHCP (67/68), NTP (123) и QUIC (443).
+  real_life: Правильная фильтрация UDP защищает от amplification-атак (например, DNS/NTP).
+  examples: "Пример:\n  53->DNS, 123->NTP, 161->SNMP"

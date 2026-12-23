@@ -9,9 +9,7 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Повтор найден', 'passed': mod.has_reused_nonce(['n1', 'n2', 'n1']) is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Все уникальны', 'passed': mod.has_reused_nonce(['n1', 'n2', 'n3']) is False, 'message': 'Ожидался False'})
+    checks.append({'name':'Поиск unsafe deser','passed': mod.find_unsafe_deser('x = pickle.loads(b); json.loads(s)')==['pickle.loads'], 'message':'Неверный результат'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

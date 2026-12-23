@@ -3,55 +3,44 @@ number: 76
 tier: 1
 stage: 4
 title: '[TOOL] SQLite в Python (параметры)'
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Защита от SQL-инъекций через параметризованные запросы.
 xp: 190
 kind: code
-language: sql
-target_file: solution.sql
+language: python
+target_file: solution.py
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: Никогда не склеивай пользовательский ввод с SQL-строкой через f-строки! Передавай
+    значения отдельно кортежем параметров `(username,)`.
+  bachelor: 'Никогда не склеивай пользовательский ввод с SQL-строкой через f-строки!
+    Передавай значения отдельно кортежем параметров `(username,)`.
 
 
-    Тема урока: **[TOOL] SQLite в Python (параметры)**.'
-  bachelor: Практическое задание по теме «[TOOL] SQLite в Python (параметры)». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.
-  master: Выполни задачу «[TOOL] SQLite в Python (параметры)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Параметризация полностью отделяет код запроса от данных — даже строка `'' OR ''1''=''1`
+    будет воспринята просто как имя пользователя.'
+  master: Реализуй задачу «[TOOL] SQLite в Python (параметры)» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: SQL template + (?,) params ---> безопасно (без SQLi)
 goal:
-  zero: 'В рамках темы «[TOOL] SQLite в Python (параметры)»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: 'Реализуй `get_user_role(con, username: str) -> str | None` используя СТРОГО
+    параметризованный запрос `?`.'
+  bachelor: 'Реализуй `get_user_role(con, username: str) -> str | None` используя
+    СТРОГО параметризованный запрос `?`.'
+  master: 'Реализуй `get_user_role(con, username: str) -> str | None` используя СТРОГО
+    параметризованный запрос `?`.'
 checklist:
-- Прочитай теорию и разбор реального применения
-- Реализуй решение в `solution.sql`
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: '[TOOL] SQLite в Python (параметры)'
+  def: Защита от SQL-инъекций через параметризованные запросы.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
-
-  '
+- Верни `row[0] if row else None`.
+starter_code: "def get_user_role(con, username: str):\n    # TODO: параметризованный\
+  \ SELECT role FROM users WHERE name = ?\n    return None\n"
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «[TOOL] SQLite в Python
-    (параметры)».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: Никогда не склеивай пользовательский ввод с SQL-строкой через f-строки!
+    Передавай значения отдельно кортежем параметров `(username,)`.
+  real_life: Параметризация полностью отделяет код запроса от данных — даже строка
+    `' OR '1'='1` будет воспринята просто как имя пользователя.
+  examples: "Пример:\n  con.execute('SELECT role FROM users WHERE name = ?', (name,))"

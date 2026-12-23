@@ -1,0 +1,46 @@
+id: t5_l04
+number: 83
+tier: 2
+stage: 5
+title: Сигналы и демоны Linux
+summary: Классификация сигналов Linux (SIGTERM, SIGKILL, SIGHUP).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Сигналы позволяют ОС и администратору управлять процессами: мягко остановить
+    (`SIGTERM`), принудительно убить (`SIGKILL`) или перечитать конфиг (`SIGHUP`).'
+  bachelor: 'Сигналы позволяют ОС и администратору управлять процессами: мягко остановить
+    (`SIGTERM`), принудительно убить (`SIGKILL`) или перечитать конфиг (`SIGHUP`).
+
+
+    Сервисы должны перехватывать `SIGTERM` для корректного закрытия файлов и соединений
+    с БД.'
+  master: Реализуй задачу «Сигналы и демоны Linux» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: kill -15 PID ---> graceful shutdown
+goal:
+  zero: 'Реализуй `signal_action(sig: int) -> str`: `1`→`''reload''`, `2` или `15`→`''graceful_stop''`,
+    `9`→`''force_kill''`, иначе `''unknown''`.'
+  bachelor: 'Реализуй `signal_action(sig: int) -> str`: `1`→`''reload''`, `2` или
+    `15`→`''graceful_stop''`, `9`→`''force_kill''`, иначе `''unknown''`.'
+  master: 'Реализуй `signal_action(sig: int) -> str`: `1`→`''reload''`, `2` или `15`→`''graceful_stop''`,
+    `9`→`''force_kill''`, иначе `''unknown''`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Сигналы и демоны Linux
+  def: Классификация сигналов Linux (SIGTERM, SIGKILL, SIGHUP).
+hints:
+- Используй словарь.
+starter_code: "def signal_action(sig: int) -> str:\n    # TODO: сопоставь номер сигнала\
+  \ с действием\n    return 'unknown'\n"
+blocks:
+  simple: 'Сигналы позволяют ОС и администратору управлять процессами: мягко остановить
+    (`SIGTERM`), принудительно убить (`SIGKILL`) или перечитать конфиг (`SIGHUP`).'
+  real_life: Сервисы должны перехватывать `SIGTERM` для корректного закрытия файлов
+    и соединений с БД.
+  examples: "Пример:\n  1->SIGHUP, 2->SIGINT, 9->SIGKILL, 15->SIGTERM"

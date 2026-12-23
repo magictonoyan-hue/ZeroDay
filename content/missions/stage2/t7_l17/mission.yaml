@@ -3,55 +3,46 @@ number: 138
 tier: 2
 stage: 7
 title: Rate limiting и защита от brute-force
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Ограничитель частоты запросов (sliding window rate limiter).
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: Rate limiting не даёт перебирать пароли или класть API тысячами запросов в
+    секунду.
+  bachelor: 'Rate limiting не даёт перебирать пароли или класть API тысячами запросов
+    в секунду.
 
 
-    Тема урока: **Rate limiting и защита от brute-force**.'
-  bachelor: Практическое задание по теме «Rate limiting и защита от brute-force».
-    AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль
-    доступа и параметризованные запросы.
-  master: Выполни задачу «Rate limiting и защита от brute-force» чисто и с учётом
-    граничных условий (`verify.py`).
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Защита `/login`, `/reset-password` и публичных API-эндпоинтов.'
+  master: Реализуй задачу «Rate limiting и защита от brute-force» чисто, оптимально
+    и с учётом граничных случаев.
+diagram: timestamps ---> window filter ---> allow if len < limit
 goal:
-  zero: 'В рамках темы «Rate limiting и защита от brute-force»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `allow_request(timestamps: list[float], now: float, window: float,
+    limit: int) -> bool` — верни `True`, если число запросов с `now - ts < window`
+    строго меньше `limit`.'
+  bachelor: 'Реализуй `allow_request(timestamps: list[float], now: float, window:
+    float, limit: int) -> bool` — верни `True`, если число запросов с `now - ts <
+    window` строго меньше `limit`.'
+  master: 'Реализуй `allow_request(timestamps: list[float], now: float, window: float,
+    limit: int) -> bool` — верни `True`, если число запросов с `now - ts < window`
+    строго меньше `limit`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: Rate limiting и защита от brute-force
+  def: Ограничитель частоты запросов (sliding window rate limiter).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Посчитай `recent = sum(1 for t in timestamps if now - t < window)`.
+starter_code: "def allow_request(timestamps: list[float], now: float, window: float,\
+  \ limit: int) -> bool:\n    # TODO: проверь лимит запросов в окне window\n    return\
+  \ False\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «Rate limiting и
-    защита от brute-force».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: Rate limiting не даёт перебирать пароли или класть API тысячами запросов
+    в секунду.
+  real_life: Защита `/login`, `/reset-password` и публичных API-эндпоинтов.
+  examples: "Пример:\n  keep timestamps where now - ts < window"

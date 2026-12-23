@@ -9,9 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Экранирование < >', 'passed': '&lt;' in mod.escape_html('<b/>') and '<' not in mod.escape_html('<b/>'), 'message': 'Символы не экранированы'})
-    checks.append({'name': 'Проверка схемы URL', 'passed': mod.is_safe_url('https://example.com') is True and mod.is_safe_url('javascript:alert(1)') is False, 'message': 'Разрешён небезопасный URL'})
+    r = mod.render_comment('<a>', 'hi "all"')
+    checks.append({'name':'Экранирование HTML','passed': '&lt;a&gt;' in r and '&quot;' in r and r.startswith('<p><b>'), 'message':f'Получено: {r!r}'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

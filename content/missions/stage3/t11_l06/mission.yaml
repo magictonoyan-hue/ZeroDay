@@ -3,54 +3,45 @@ number: 211
 tier: 3
 stage: 11
 title: Секреты и KMS/Vault
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Поиск жёстко зашитых секретов в переменных окружения.
 xp: 290
 kind: terminal
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: Секреты (пароли, ключи, токены) должны подставляться из Vault/KMS, а не храниться
+    открытым текстом в конфиге.
+  bachelor: 'Секреты (пароли, ключи, токены) должны подставляться из Vault/KMS, а
+    не храниться открытым текстом в конфиге.
 
 
-    Тема урока: **Секреты и KMS/Vault**.'
-  bachelor: Практическое задание по теме «Секреты и KMS/Vault». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «Секреты и KMS/Vault» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Сканирование `.yaml` и `.env` файлов перед коммитом.'
+  master: Реализуй задачу «Секреты и KMS/Vault» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: env{} ---> detect plain secrets
 goal:
-  zero: 'В рамках темы «Секреты и KMS/Vault»: Реализуй `is_safe_path(base_dir: str,
-    rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `find_plain_secrets(env: dict[str, str]) -> list[str]` — верни отсортированный
+    список ключей, чьё имя содержит `''SECRET''`, `''TOKEN''` или `''PASSWORD''`,
+    а значение не начинается с `''vault:''` или `''${''`.'
+  bachelor: 'Реализуй `find_plain_secrets(env: dict[str, str]) -> list[str]` — верни
+    отсортированный список ключей, чьё имя содержит `''SECRET''`, `''TOKEN''` или
+    `''PASSWORD''`, а значение не начинается с `''vault:''` или `''${''`.'
+  master: 'Реализуй `find_plain_secrets(env: dict[str, str]) -> list[str]` — верни
+    отсортированный список ключей, чьё имя содержит `''SECRET''`, `''TOKEN''` или
+    `''PASSWORD''`, а значение не начинается с `''vault:''` или `''${''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Секреты и KMS/Vault
+  def: Поиск жёстко зашитых секретов в переменных окружения.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Сравнивай ключи в верхнем регистре.
+starter_code: "def find_plain_secrets(env: dict[str, str]) -> list[str]:\n    return\
+  \ []\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Секреты и KMS/Vault».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: Секреты (пароли, ключи, токены) должны подставляться из Vault/KMS, а не
+    храниться открытым текстом в конфиге.
+  real_life: Сканирование `.yaml` и `.env` файлов перед коммитом.
+  examples: "Пример:\n  key contains SECRET/TOKEN/PASSWORD and value not '${...}'"

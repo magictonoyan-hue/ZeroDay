@@ -1,3 +1,2 @@
-def audit_dockerfile(text: str) -> list[str]:
-    # TODO: проверь наличие USER и отсутствие :latest в FROM
-    return []
+def safe_decrypt_error(kind: str) -> str:
+    return kind

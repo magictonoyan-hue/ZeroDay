@@ -9,9 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Непокрытые категории', 'passed': mod.missing_stride(['S', 't', 'E']) == ['D', 'I', 'R'], 'message': 'Ожидалось [D, I, R]'})
-    checks.append({'name': 'Полное покрытие', 'passed': mod.missing_stride(list('STRIDE')) == [], 'message': 'Ожидался пустой список'})
+    rs = [{'name':'low','likelihood':1,'impact':2},{'name':'crit','likelihood':5,'impact':5},{'name':'mid','likelihood':3,'impact':3}]
+    checks.append({'name':'Порядок рисков','passed': mod.rank_risks(rs)==['crit','mid','low'], 'message':'Неверный порядок'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

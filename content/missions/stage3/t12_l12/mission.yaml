@@ -3,56 +3,42 @@ number: 233
 tier: 3
 stage: 12
 title: Построение DFD-диаграмм
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Поиск границ доверия (trust boundaries) на DFD-диаграмме.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: На диаграмме потоков данных (DFD) самые опасные связи — те, что пересекают
+    границу доверия между разными зонами (например, `internet` → `internal`).
+  bachelor: 'На диаграмме потоков данных (DFD) самые опасные связи — те, что пересекают
+    границу доверия между разными зонами (например, `internet` → `internal`).
 
 
-    Тема урока: **Построение DFD-диаграмм**.'
-  bachelor: Практическое задание по теме «Построение DFD-диаграмм». Команда реагирования
-    (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует чёткие рекомендации.
-  master: Выполни задачу «Построение DFD-диаграмм» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Первый шаг моделирования угроз перед запуском новой архитектуры.'
+  master: Реализуй задачу «Построение DFD-диаграмм» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: internet --(boundary!)--> api_gateway
 goal:
-  zero: 'В рамках темы «Построение DFD-диаграмм»: Реализуй `ip_in_cidr(ip: str, cidr:
-    str) -> bool` — проверь принадлежность IPv4-адреса подсети CIDR (при невалидном
-    вводе верни `False`).'
-  bachelor: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`).'
-  master: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`). Все проверки `[MASTER]`
-    должны пройти.'
+  zero: 'Реализуй `boundary_crossings(edges: list[tuple[str, str]], zones: dict[str,
+    str]) -> list[tuple[str, str]]` — верни рёбра, у которых зоны `src` и `dst` различаются.'
+  bachelor: 'Реализуй `boundary_crossings(edges: list[tuple[str, str]], zones: dict[str,
+    str]) -> list[tuple[str, str]]` — верни рёбра, у которых зоны `src` и `dst` различаются.'
+  master: 'Реализуй `boundary_crossings(edges: list[tuple[str, str]], zones: dict[str,
+    str]) -> list[tuple[str, str]]` — верни рёбра, у которых зоны `src` и `dst` различаются.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Построение DFD-диаграмм
+  def: Поиск границ доверия (trust boundaries) на DFD-диаграмме.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "import ipaddress\n\n\ndef ip_in_cidr(ip: str, cidr: str) -> bool:\n\
-  \    # TODO: используй ipaddress.ip_address и ip_network(strict=False)\n    return\
-  \ False\n"
+- Используй `zones.get(src) != zones.get(dst)`.
+starter_code: "def boundary_crossings(edges: list[tuple[str, str]], zones: dict[str,\
+  \ str]) -> list[tuple[str, str]]:\n    return []\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Построение DFD-диаграмм».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: На диаграмме потоков данных (DFD) самые опасные связи — те, что пересекают
+    границу доверия между разными зонами (например, `internet` → `internal`).
+  real_life: Первый шаг моделирования угроз перед запуском новой архитектуры.
+  examples: "Пример:\n  zone[src] != zone[dst]"

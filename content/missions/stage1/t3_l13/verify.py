@@ -9,10 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    g = {'A': ['B', 'C'], 'B': ['D'], 'C': [], 'D': ['A']}
-    checks.append({'name': 'Путь существует', 'passed': mod.can_reach(g, 'A', 'D') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Пути нет (с циклом)', 'passed': mod.can_reach(g, 'C', 'D') is False, 'message': 'Ожидался False'})
+    checks.append({'name':'3 интервала -> 2','passed': mod.max_non_overlapping([(1,4),(2,3),(3,5)])==2, 'message':'Ожидалось 2'})
+    checks.append({'name':'Пустой','passed': mod.max_non_overlapping([])==0, 'message':'Ожидалось 0'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

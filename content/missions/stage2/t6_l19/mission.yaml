@@ -1,0 +1,48 @@
+id: t6_l19
+number: 119
+tier: 2
+stage: 6
+title: Обнаружение сканирования в логах
+summary: Обнаружение сканирования портов по числу уникальных портов на IP.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Обычный клиент обращается к 1–2 портам сервиса. Если один IP за короткое время
+    задел 10+ разных портов — это явное сканирование.
+  bachelor: 'Обычный клиент обращается к 1–2 портам сервиса. Если один IP за короткое
+    время задел 10+ разных портов — это явное сканирование.
+
+
+    Одно из самых надёжных поведенческих правил в SIEM и NDR.'
+  master: Реализуй задачу «Обнаружение сканирования в логах» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: (src_ip, dst_port) ---> unique ports per IP ---> scanners[]
+goal:
+  zero: 'Реализуй `detect_port_scans(events: list[tuple[str, int]], threshold: int
+    = 5) -> list[str]` — верни отсортированный список IP, обратившихся к `>= threshold`
+    уникальным портам.'
+  bachelor: 'Реализуй `detect_port_scans(events: list[tuple[str, int]], threshold:
+    int = 5) -> list[str]` — верни отсортированный список IP, обратившихся к `>= threshold`
+    уникальным портам.'
+  master: 'Реализуй `detect_port_scans(events: list[tuple[str, int]], threshold: int
+    = 5) -> list[str]` — верни отсортированный список IP, обратившихся к `>= threshold`
+    уникальным портам.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Обнаружение сканирования в логах
+  def: Обнаружение сканирования портов по числу уникальных портов на IP.
+hints:
+- Используй `defaultdict(set)`.
+starter_code: "from collections import defaultdict\n\n\ndef detect_port_scans(events:\
+  \ list[tuple[str, int]], threshold: int = 5) -> list[str]:\n    # TODO: верни отсортированный\
+  \ список сканирующих IP\n    return []\n"
+blocks:
+  simple: Обычный клиент обращается к 1–2 портам сервиса. Если один IP за короткое
+    время задел 10+ разных портов — это явное сканирование.
+  real_life: Одно из самых надёжных поведенческих правил в SIEM и NDR.
+  examples: "Пример:\n  len(ports_by_ip[ip]) >= threshold"

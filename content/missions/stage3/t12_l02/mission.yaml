@@ -3,57 +3,42 @@ number: 223
 tier: 3
 stage: 12
 title: Сохранение улик и цепочка владения
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Проверка целостности улик (Chain of Custody SHA-256).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: При расследовании инцидента хэш каждой улики фиксируют при изъятии. Перед
+    судом или отчётом хэш сверяют повторно, чтобы доказать неизменность.
+  bachelor: 'При расследовании инцидента хэш каждой улики фиксируют при изъятии. Перед
+    судом или отчётом хэш сверяют повторно, чтобы доказать неизменность.
 
 
-    Тема урока: **Сохранение улик и цепочка владения**.'
-  bachelor: Практическое задание по теме «Сохранение улик и цепочка владения». Команда
-    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
-    чёткие рекомендации.
-  master: Выполни задачу «Сохранение улик и цепочка владения» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Цепочка владения (Chain of Custody) — основа юридической значимости доказательств.'
+  master: Реализуй задачу «Сохранение улик и цепочка владения» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: evidence -> SHA-256 == recorded -> INTACT / TAMPERED
 goal:
-  zero: 'В рамках темы «Сохранение улик и цепочка владения»: Реализуй `missing_stride(covered:
-    list[str]) -> list[str]` — верни отсортированный список категорий **STRIDE**,
-    которые ещё не покрыты (`S, T, R, I, D, E`).'
-  bachelor: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`).'
-  master: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`). Все
-    проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `verify_evidence(data: bytes, recorded_sha256: str) -> str` — верни
+    `''INTACT''` или `''TAMPERED''`.'
+  bachelor: 'Реализуй `verify_evidence(data: bytes, recorded_sha256: str) -> str`
+    — верни `''INTACT''` или `''TAMPERED''`.'
+  master: 'Реализуй `verify_evidence(data: bytes, recorded_sha256: str) -> str` —
+    верни `''INTACT''` или `''TAMPERED''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Сохранение улик и цепочка владения
+  def: Проверка целостности улик (Chain of Custody SHA-256).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}\n\n\ndef missing_stride(covered:\
-  \ list[str]) -> list[str]:\n    # TODO: верни отсортированный список непокрытых\
-  \ букв STRIDE\n    return []\n"
+- Используй `hmac.compare_digest` и `.lower()`.
+starter_code: "import hashlib, hmac\n\n\ndef verify_evidence(data: bytes, recorded_sha256:\
+  \ str) -> str:\n    return 'TAMPERED'\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Сохранение улик и цепочка владения».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: При расследовании инцидента хэш каждой улики фиксируют при изъятии. Перед
+    судом или отчётом хэш сверяют повторно, чтобы доказать неизменность.
+  real_life: Цепочка владения (Chain of Custody) — основа юридической значимости доказательств.
+  examples: "Пример:\n  custody_ok = hashlib.sha256(evidence).hexdigest() == recorded_hash"

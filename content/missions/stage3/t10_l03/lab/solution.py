@@ -1,6 +1,7 @@
+import math
 from collections import Counter
 
 
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def shannon_entropy(data: bytes) -> float:
+    # TODO: верни энтропию Шеннона (0..8)
+    return 0.0

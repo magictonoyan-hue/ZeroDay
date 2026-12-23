@@ -3,55 +3,40 @@ number: 213
 tier: 3
 stage: 11
 title: Основы безопасности Kubernetes
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Проверка базовой безопасности Kubernetes Pod (runAsNonRoot).
 xp: 290
 kind: terminal
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: SecurityContext в Kubernetes управляет правами процесса внутри пода.
+  bachelor: 'SecurityContext в Kubernetes управляет правами процесса внутри пода.
 
 
-    Тема урока: **Основы безопасности Kubernetes**.'
-  bachelor: Практическое задание по теме «Основы безопасности Kubernetes». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «Основы безопасности Kubernetes» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Контроллер допусков (Admission Controller) отклоняет поды, запускающиеся от root.'
+  master: Реализуй задачу «Основы безопасности Kubernetes» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: securityContext ---> compliant / rejected
 goal:
-  zero: 'В рамках темы «Основы безопасности Kubernetes»: Реализуй `is_allowed_target(host:
-    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
-    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
-    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
-    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
-    пройти.'
+  zero: 'Реализуй `pod_security_ok(sc: dict) -> bool` — проверь `runAsNonRoot is True`
+    и `allowPrivilegeEscalation is False`.'
+  bachelor: 'Реализуй `pod_security_ok(sc: dict) -> bool` — проверь `runAsNonRoot
+    is True` и `allowPrivilegeEscalation is False`.'
+  master: 'Реализуй `pod_security_ok(sc: dict) -> bool` — проверь `runAsNonRoot is
+    True` и `allowPrivilegeEscalation is False`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Основы безопасности Kubernetes
+  def: Проверка базовой безопасности Kubernetes Pod (runAsNonRoot).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
-  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
-  \ SSRF\n    return False\n"
+- Используй строгое `is True` / `is False`.
+starter_code: "def pod_security_ok(sc: dict) -> bool:\n    return False\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Основы безопасности Kubernetes».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: SecurityContext в Kubernetes управляет правами процесса внутри пода.
+  real_life: Контроллер допусков (Admission Controller) отклоняет поды, запускающиеся
+    от root.
+  examples: "Пример:\n  sc.get('runAsNonRoot') is True and sc.get('allowPrivilegeEscalation')\
+    \ is False"

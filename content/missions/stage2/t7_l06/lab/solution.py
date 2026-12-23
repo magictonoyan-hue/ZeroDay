@@ -1,6 +1,3 @@
-BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}
-
-
-def is_allowed_target(host: str, allowlist: set[str]) -> bool:
-    # TODO: защитная проверка allowlist против SSRF
-    return False
+def safe_order_by(col: str, allowed: set[str]) -> str:
+    # TODO: allowlist проверка имени колонки
+    return ''

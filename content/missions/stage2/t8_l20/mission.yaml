@@ -3,49 +3,48 @@ number: 167
 tier: 2
 stage: 8
 title: Аудит криптографических протоколов
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Аудит параметров криптографического протокола.
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: Даже хороший алгоритм можно испортить плохими настройками (короткий ключ,
+    старый хэш, отсутствие AEAD).
+  bachelor: 'Даже хороший алгоритм можно испортить плохими настройками (короткий ключ,
+    старый хэш, отсутствие AEAD).
 
 
-    Тема урока: **Аудит криптографических протоколов**.'
-  bachelor: Практическое задание по теме «Аудит криптографических протоколов». Инженеры
-    проверяют подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.
-  master: Выполни задачу «Аудит криптографических протоколов» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Чек-лист безопасности при ревью криптографических модулей.'
+  master: Реализуй задачу «Аудит криптографических протоколов» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: crypto config ---> audit ---> list of weaknesses
 goal:
-  zero: 'В рамках темы «Аудит криптографических протоколов»: Реализуй `shannon_entropy(data:
-    bytes) -> float` — вычисли энтропию Шеннона (в битах на байт, от `0.0` до `8.0`).'
-  bachelor: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`).'
-  master: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `audit_crypto(cipher: str, hash_alg: str, key_bits: int) -> list[str]`
+    — добавь `''WEAK_CIPHER''` если `''ECB''` в `cipher.upper()`, `''WEAK_HASH''`
+    если `hash_alg.lower()` в `{''md5'',''sha1''}`, `''SHORT_KEY''` если `key_bits
+    < 128`. Верни отсортированный список.'
+  bachelor: 'Реализуй `audit_crypto(cipher: str, hash_alg: str, key_bits: int) ->
+    list[str]` — добавь `''WEAK_CIPHER''` если `''ECB''` в `cipher.upper()`, `''WEAK_HASH''`
+    если `hash_alg.lower()` в `{''md5'',''sha1''}`, `''SHORT_KEY''` если `key_bits
+    < 128`. Верни отсортированный список.'
+  master: 'Реализуй `audit_crypto(cipher: str, hash_alg: str, key_bits: int) -> list[str]`
+    — добавь `''WEAK_CIPHER''` если `''ECB''` в `cipher.upper()`, `''WEAK_HASH''`
+    если `hash_alg.lower()` в `{''md5'',''sha1''}`, `''SHORT_KEY''` если `key_bits
+    < 128`. Верни отсортированный список.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: Аудит криптографических протоколов
+  def: Аудит параметров криптографического протокола.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "import math\nfrom collections import Counter\n\n\ndef shannon_entropy(data:\
-  \ bytes) -> float:\n    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))\n\
-  \    return -1.0\n"
+- Проверяй все три условия независимо.
+starter_code: "def audit_crypto(cipher: str, hash_alg: str, key_bits: int) -> list[str]:\n\
+  \    # TODO: верни отсортированный список слабостей\n    return []\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «Аудит криптографических
-    протоколов».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: Даже хороший алгоритм можно испортить плохими настройками (короткий ключ,
+    старый хэш, отсутствие AEAD).
+  real_life: Чек-лист безопасности при ревью криптографических модулей.
+  examples: "Пример:\n  check cipher, hash, key_bits >= 256"

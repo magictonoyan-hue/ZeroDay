@@ -3,57 +3,42 @@ number: 227
 tier: 3
 stage: 12
 title: Артефакты браузеров и пользователей
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Извлечение уникальных доменов из истории браузера.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: При анализе рабочей станции домены из истории посещений помогают найти источник
+    фишинга или загрузки.
+  bachelor: 'При анализе рабочей станции домены из истории посещений помогают найти
+    источник фишинга или загрузки.
 
 
-    Тема урока: **Артефакты браузеров и пользователей**.'
-  bachelor: Практическое задание по теме «Артефакты браузеров и пользователей». Команда
-    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
-    чёткие рекомендации.
-  master: Выполни задачу «Артефакты браузеров и пользователей» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Разбор артефактов пользователей во время триажа.'
+  master: Реализуй задачу «Артефакты браузеров и пользователей» чисто, оптимально
+    и с учётом граничных случаев.
+diagram: urls[] ---> urlparse ---> unique sorted domains[]
 goal:
-  zero: 'В рамках темы «Артефакты браузеров и пользователей»: Реализуй `ip_in_cidr(ip:
-    str, cidr: str) -> bool` — проверь принадлежность IPv4-адреса подсети CIDR (при
-    невалидном вводе верни `False`).'
-  bachelor: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`).'
-  master: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`). Все проверки `[MASTER]`
-    должны пройти.'
+  zero: 'Реализуй `extract_domains(urls: list[str]) -> list[str]` — верни отсортированный
+    список уникальных hostname (в нижнем регистре).'
+  bachelor: 'Реализуй `extract_domains(urls: list[str]) -> list[str]` — верни отсортированный
+    список уникальных hostname (в нижнем регистре).'
+  master: 'Реализуй `extract_domains(urls: list[str]) -> list[str]` — верни отсортированный
+    список уникальных hostname (в нижнем регистре).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Артефакты браузеров и пользователей
+  def: Извлечение уникальных доменов из истории браузера.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "import ipaddress\n\n\ndef ip_in_cidr(ip: str, cidr: str) -> bool:\n\
-  \    # TODO: используй ipaddress.ip_address и ip_network(strict=False)\n    return\
-  \ False\n"
+- Используй `urllib.parse.urlparse`.
+starter_code: "from urllib.parse import urlparse\n\n\ndef extract_domains(urls: list[str])\
+  \ -> list[str]:\n    return []\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Артефакты браузеров и пользователей».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: При анализе рабочей станции домены из истории посещений помогают найти источник
+    фишинга или загрузки.
+  real_life: Разбор артефактов пользователей во время триажа.
+  examples: "Пример:\n  urlparse(url).hostname"

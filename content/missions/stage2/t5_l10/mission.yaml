@@ -1,0 +1,47 @@
+id: t5_l10
+number: 89
+tier: 2
+stage: 5
+title: Динамическая память malloc/free
+summary: Учёт выделенной и освобождённой кучи (malloc/free трекер).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Каждому `malloc(size)` должно соответствовать ровно одно `free(ptr)`. Повторное
+    `free` (double free) — опасная ошибка памяти.
+  bachelor: 'Каждому `malloc(size)` должно соответствовать ровно одно `free(ptr)`.
+    Повторное `free` (double free) — опасная ошибка памяти.
+
+
+    Простой трекер аллокаций лежит в основе профилировщиков памяти и санитайзеров.'
+  master: Реализуй задачу «Динамическая память malloc/free» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: ALLOC(1,64) -> ALLOC(2,32) -> FREE(1) ---> leaked=32 bytes
+goal:
+  zero: 'Реализуй `heap_leaks(ops: list[tuple[str, int, int]]) -> int` — верни сумму
+    байт, оставшихся не освобождёнными (ожидаемый формат `(''ALLOC'', id, size)` /
+    `(''FREE'', id, 0)`).'
+  bachelor: 'Реализуй `heap_leaks(ops: list[tuple[str, int, int]]) -> int` — верни
+    сумму байт, оставшихся не освобождёнными (ожидаемый формат `(''ALLOC'', id, size)`
+    / `(''FREE'', id, 0)`).'
+  master: 'Реализуй `heap_leaks(ops: list[tuple[str, int, int]]) -> int` — верни сумму
+    байт, оставшихся не освобождёнными (ожидаемый формат `(''ALLOC'', id, size)` /
+    `(''FREE'', id, 0)`).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Динамическая память malloc/free
+  def: Учёт выделенной и освобождённой кучи (malloc/free трекер).
+hints:
+- 'Храни словарь `{id: size}` и удаляй через `pop(id, None)`.'
+starter_code: "def heap_leaks(ops: list[tuple[str, int, int]]) -> int:\n    # TODO:\
+  \ верни число утёкших байт\n    return -1\n"
+blocks:
+  simple: Каждому `malloc(size)` должно соответствовать ровно одно `free(ptr)`. Повторное
+    `free` (double free) — опасная ошибка памяти.
+  real_life: Простой трекер аллокаций лежит в основе профилировщиков памяти и санитайзеров.
+  examples: "Пример:\n  ('ALLOC', 1, 64), ('FREE', 1, 0) -> leaked = 0"

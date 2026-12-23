@@ -3,54 +3,47 @@ number: 72
 tier: 1
 stage: 4
 title: 'SQL: JOIN и связи таблиц'
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Объединение связанных таблиц через INNER JOIN.
 xp: 190
 kind: code
 language: sql
 target_file: solution.sql
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: '`JOIN` связывает строки из двух таблиц по общему идентификатору (например,
+    `users.id = logins.user_id`).'
+  bachelor: '`JOIN` связывает строки из двух таблиц по общему идентификатору (например,
+    `users.id = logins.user_id`).
 
 
-    Тема урока: **SQL: JOIN и связи таблиц**.'
-  bachelor: 'Практическое задание по теме «SQL: JOIN и связи таблиц». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.'
-  master: 'Выполни задачу «SQL: JOIN и связи таблиц» чисто и с учётом граничных условий
-    (`verify.py`).'
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Чтобы узнать имя пользователя по ID в журнале входов, соединяют таблицы `logins`
+    и `users`.'
+  master: 'Реализуй задачу «SQL: JOIN и связи таблиц» чисто, оптимально и с учётом
+    граничных случаев.'
+diagram: users(id, name)  <--JOIN-->  logins(user_id, ip)
 goal:
-  zero: 'В рамках темы «SQL: JOIN и связи таблиц»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: Соедини `users` (колонки `id, name`) и `logins` (`user_id, ip`) и верни `(name,
+    ip)`, отсортированные по `name`.
+  bachelor: Соедини `users` (колонки `id, name`) и `logins` (`user_id, ip`) и верни
+    `(name, ip)`, отсортированные по `name`.
+  master: Соедини `users` (колонки `id, name`) и `logins` (`user_id, ip`) и верни
+    `(name, ip)`, отсортированные по `name`.
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.sql`
 - Запусти проверку `verify.py`
 glossary:
 - term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+  def: Объединение связанных таблиц через INNER JOIN.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
+- Используй `JOIN logins ON users.id = logins.user_id`.
+starter_code: '-- TODO: JOIN users и logins
 
-  SELECT 1 WHERE 0;
+  SELECT 1, 2 WHERE 0;
 
   '
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «SQL: JOIN и связи таблиц».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: '`JOIN` связывает строки из двух таблиц по общему идентификатору (например,
+    `users.id = logins.user_id`).'
+  real_life: Чтобы узнать имя пользователя по ID в журнале входов, соединяют таблицы
+    `logins` и `users`.
+  examples: "Пример:\n  SELECT u.name, l.ip FROM users u JOIN logins l ON u.id = l.user_id;"

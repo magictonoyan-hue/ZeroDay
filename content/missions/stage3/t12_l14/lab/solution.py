@@ -1,6 +1,2 @@
-STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}
-
-
-def missing_stride(covered: list[str]) -> list[str]:
-    # TODO: верни отсортированный список непокрытых букв STRIDE
+def rank_risks(risks: list[dict]) -> list[str]:
     return []

@@ -1,11 +1,6 @@
-import html
+from pathlib import Path
 
 
-def escape_html(text: str) -> str:
-    # TODO: экранируй HTML-символы
-    return ''
-
-
-def is_safe_url(url: str) -> bool:
-    # TODO: разреши только http:// и https:// (без учёта регистра)
+def is_safe_upload(filename: str) -> bool:
+    # TODO: проверь отсутствие ../ и расширение (.png, .jpg, .pdf)
     return False

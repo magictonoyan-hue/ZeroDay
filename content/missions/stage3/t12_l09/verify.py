@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Внутри подсети', 'passed': mod.ip_in_cidr('10.0.5.42', '10.0.0.0/16') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Вне подсети', 'passed': mod.ip_in_cidr('192.168.1.1', '10.0.0.0/8') is False, 'message': 'Ожидался False'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Невалидный IP -> False', 'passed': mod.ip_in_cidr('bad-ip', '10.0.0.0/8') is False, 'message': 'Ожидался False'})
+    ev = [('1.1.1.1','scan'),('1.1.1.1','login_fail'),('2.2.2.2','scan')]
+    checks.append({'name':'Корреляция','passed': mod.correlate_attack(ev)==['1.1.1.1'], 'message':'Ожидалось [1.1.1.1]'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

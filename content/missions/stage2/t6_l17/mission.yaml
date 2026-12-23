@@ -1,0 +1,48 @@
+id: t6_l17
+number: 117
+tier: 2
+stage: 6
+title: '[TOOL] iptables и nftables'
+summary: Эмулятор оценки правил firewall (iptables first-match).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Межсетевой экран `iptables` проверяет правила сверху вниз и применяет **первое
+    совпавшее** правило (`ACCEPT` или `DROP`).
+  bachelor: 'Межсетевой экран `iptables` проверяет правила сверху вниз и применяет
+    **первое совпавшее** правило (`ACCEPT` или `DROP`).
+
+
+    Неправильный порядок правил (например, `ALLOW ALL` выше `DROP`) полностью отключает
+    блокировку.'
+  master: Реализуй задачу «[TOOL] iptables и nftables» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: packet -> rule1 -> rule2 -> ... -> default DROP
+goal:
+  zero: 'Реализуй `eval_firewall(rules: list[dict], src_ip: str, default: str = ''DROP'')
+    -> str` — верни `action` первого правила, где `rule[''ip''] == src_ip` или `''*''`.'
+  bachelor: 'Реализуй `eval_firewall(rules: list[dict], src_ip: str, default: str
+    = ''DROP'') -> str` — верни `action` первого правила, где `rule[''ip''] == src_ip`
+    или `''*''`.'
+  master: 'Реализуй `eval_firewall(rules: list[dict], src_ip: str, default: str =
+    ''DROP'') -> str` — верни `action` первого правила, где `rule[''ip''] == src_ip`
+    или `''*''`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: '[TOOL] iptables и nftables'
+  def: Эмулятор оценки правил firewall (iptables first-match).
+hints:
+- Иди по `rules` по порядку и возвращай сразу при совпадении.
+starter_code: "def eval_firewall(rules: list[dict], src_ip: str, default: str = 'DROP')\
+  \ -> str:\n    # TODO: first-match оценка правил firewall\n    return default\n"
+blocks:
+  simple: Межсетевой экран `iptables` проверяет правила сверху вниз и применяет **первое
+    совпавшее** правило (`ACCEPT` или `DROP`).
+  real_life: Неправильный порядок правил (например, `ALLOW ALL` выше `DROP`) полностью
+    отключает блокировку.
+  examples: "Пример:\n  rules = [{'ip':'10.0.0.9','action':'DROP'}, {'ip':'*','action':'ACCEPT'}]"

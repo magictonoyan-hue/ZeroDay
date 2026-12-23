@@ -1,12 +1,6 @@
-import hashlib
-import hmac
+import hashlib, hmac
 
 
-def sign_hmac(key: bytes, msg: bytes) -> str:
-    # TODO: верни HMAC-SHA256 hex
-    return ''
-
-
-def verify_hmac(key: bytes, msg: bytes, sig: str) -> bool:
-    # TODO: сравни через hmac.compare_digest
+def accept_signed_packet(key: bytes, msg: bytes, nonce: bytes, sig: str, seen_nonces: set[bytes]) -> bool:
+    # TODO: проверь nonce и HMAC(key, nonce + msg)
     return False

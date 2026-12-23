@@ -9,9 +9,9 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'ELF / PE / SCRIPT', 'passed': mod.detect_binary_format(b'\x7fELF\x02') == 'ELF' and mod.detect_binary_format(b'MZ\x90') == 'PE' and mod.detect_binary_format(b'#!/bin/sh') == 'SCRIPT', 'message': 'Проверь магические байты'})
-    checks.append({'name': 'UNKNOWN', 'passed': mod.detect_binary_format(b'\x00\x01') == 'UNKNOWN', 'message': 'Ожидалось UNKNOWN'})
+    import hashlib
+    r = mod.file_passport(b'sample')
+    checks.append({'name':'Паспорт файла','passed': r=={'size':6,'sha256':hashlib.sha256(b'sample').hexdigest()}, 'message':f'Получено: {r!r}'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

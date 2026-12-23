@@ -1,3 +1,2 @@
-def has_reused_nonce(nonces: list[str]) -> bool:
-    # TODO: верни True при наличии повтора nonce
-    return False
+def unsafe_cron_scripts(scripts: dict[str, int]) -> list[str]:
+    return []

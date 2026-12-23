@@ -1,0 +1,45 @@
+id: t6_l07
+number: 107
+tier: 2
+stage: 6
+title: 'TCP: 3-way handshake и флаги'
+summary: Проверка корректного TCP 3-way handshake.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: 'Перед передачей данных TCP устанавливает соединение за 3 шага: клиент шлёт
+    `SYN`, сервер отвечает `SYN-ACK`, клиент подтверждает `ACK`.'
+  bachelor: 'Перед передачей данных TCP устанавливает соединение за 3 шага: клиент
+    шлёт `SYN`, сервер отвечает `SYN-ACK`, клиент подтверждает `ACK`.
+
+
+    Массовые `SYN` без завершающего `ACK` — признак сканирования портов или SYN-флуда.'
+  master: 'Реализуй задачу «TCP: 3-way handshake и флаги» чисто, оптимально и с учётом
+    граничных случаев.'
+diagram: Client --SYN--> Server --SYN-ACK--> Client --ACK--> ESTABLISHED
+goal:
+  zero: 'Реализуй `is_valid_handshake(flags: list[str]) -> bool` — верни `True`, если
+    первые 3 флага точно `[''SYN'', ''SYN-ACK'', ''ACK'']`.'
+  bachelor: 'Реализуй `is_valid_handshake(flags: list[str]) -> bool` — верни `True`,
+    если первые 3 флага точно `[''SYN'', ''SYN-ACK'', ''ACK'']`.'
+  master: 'Реализуй `is_valid_handshake(flags: list[str]) -> bool` — верни `True`,
+    если первые 3 флага точно `[''SYN'', ''SYN-ACK'', ''ACK'']`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: TCP
+  def: Проверка корректного TCP 3-way handshake.
+hints:
+- Сравни `[f.upper() for f in flags[:3]]`.
+starter_code: "def is_valid_handshake(flags: list[str]) -> bool:\n    # TODO: проверь\
+  \ SYN -> SYN-ACK -> ACK\n    return False\n"
+blocks:
+  simple: 'Перед передачей данных TCP устанавливает соединение за 3 шага: клиент шлёт
+    `SYN`, сервер отвечает `SYN-ACK`, клиент подтверждает `ACK`.'
+  real_life: Массовые `SYN` без завершающего `ACK` — признак сканирования портов или
+    SYN-флуда.
+  examples: "Пример:\n  flags == ['SYN', 'SYN-ACK', 'ACK']"

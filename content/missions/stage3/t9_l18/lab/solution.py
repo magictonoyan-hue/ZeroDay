@@ -1,7 +1,6 @@
-import math
-from collections import Counter
+import re
 
 
-def shannon_entropy(data: bytes) -> float:
-    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))
-    return -1.0
+def extract_strings(data: bytes, min_len: int = 4) -> list[str]:
+    # TODO: верни печатаемые ASCII-строки длиной >= min_len
+    return []

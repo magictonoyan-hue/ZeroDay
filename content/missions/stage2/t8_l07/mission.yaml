@@ -3,49 +3,41 @@ number: 154
 tier: 2
 stage: 8
 title: AES-CBC и padding oracle
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Проверка корректного PKCS#7 padding.
 xp: 240
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: В блочных шифрах вроде CBC данные дополняют до размера блока (PKCS#7). Нельзя
+    возвращать клиенту разные ошибки при неверном padding (защита от padding oracle).
+  bachelor: 'В блочных шифрах вроде CBC данные дополняют до размера блока (PKCS#7).
+    Нельзя возвращать клиенту разные ошибки при неверном padding (защита от padding
+    oracle).
 
 
-    Тема урока: **AES-CBC и padding oracle**.'
-  bachelor: Практическое задание по теме «AES-CBC и padding oracle». Инженеры проверяют
-    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.
-  master: Выполни задачу «AES-CBC и padding oracle» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Защита от утечек через сообщения об ошибках и переход на AEAD (AES-GCM).'
+  master: Реализуй задачу «AES-CBC и padding oracle» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: b'abc\x05\x05\x05\x05\x05' ---> VALID PKCS#7
 goal:
-  zero: 'В рамках темы «AES-CBC и padding oracle»: Реализуй `gcd(a: int, b: int) ->
-    int` (алгоритм Евклида) и `is_prime(n: int) -> bool`.'
-  bachelor: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
-    int) -> bool`.'
-  master: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
-    int) -> bool`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_valid_pkcs7(data: bytes, block_size: int = 16) -> bool`.'
+  bachelor: 'Реализуй `is_valid_pkcs7(data: bytes, block_size: int = 16) -> bool`.'
+  master: 'Реализуй `is_valid_pkcs7(data: bytes, block_size: int = 16) -> bool`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: AES-CBC и padding oracle
+  def: Проверка корректного PKCS#7 padding.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "def gcd(a: int, b: int) -> int:\n    # TODO: алгоритм Евклида\n   \
-  \ return 0\n\n\ndef is_prime(n: int) -> bool:\n    # TODO: проверка простоты числа\n\
-  \    return False\n"
+- Проверь, что `data` непуста, `len(data) % block_size == 0` и `1 <= pad_len <= block_size`.
+starter_code: "def is_valid_pkcs7(data: bytes, block_size: int = 16) -> bool:\n  \
+  \  # TODO: проверь PKCS#7 padding\n    return False\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «AES-CBC и padding
-    oracle».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: В блочных шифрах вроде CBC данные дополняют до размера блока (PKCS#7). Нельзя
+    возвращать клиенту разные ошибки при неверном padding (защита от padding oracle).
+  real_life: Защита от утечек через сообщения об ошибках и переход на AEAD (AES-GCM).
+  examples: "Пример:\n  pad_len = data[-1]; data[-pad_len:] == bytes([pad_len]) *\
+    \ pad_len"

@@ -1,6 +1,5 @@
-import ipaddress
+from urllib.parse import urlparse
 
 
-def ip_in_cidr(ip: str, cidr: str) -> bool:
-    # TODO: используй ipaddress.ip_address и ip_network(strict=False)
-    return False
+def extract_domains(urls: list[str]) -> list[str]:
+    return []

@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Сбалансировано', 'passed': mod.is_balanced('({[]})') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Нарушен порядок', 'passed': mod.is_balanced('([)]') is False, 'message': 'Ожидался False'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Лишняя открывающая', 'passed': mod.is_balanced('((') is False, 'message': 'Ожидался False'})
+    checks.append({'name':'Разворот [1,2,3]','passed': mod.reverse_linked_list([1,2,3])==[3,2,1], 'message':'Ожидалось [3,2,1]'})
+    checks.append({'name':'Пустой список','passed': mod.reverse_linked_list([])==[], 'message':'Ожидалось []'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

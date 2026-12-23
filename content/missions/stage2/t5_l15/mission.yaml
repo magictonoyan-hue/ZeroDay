@@ -1,0 +1,46 @@
+id: t5_l15
+number: 94
+tier: 2
+stage: 5
+title: Потоки POSIX (pthreads)
+summary: Потокобезопасный счётчик с threading.Lock.
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Когда несколько потоков одновременно меняют одну переменную, без блокировки
+    (`Lock`) часть обновлений может потеряться.
+  bachelor: 'Когда несколько потоков одновременно меняют одну переменную, без блокировки
+    (`Lock`) часть обновлений может потеряться.
+
+
+    Счётчики запросов, кэши и очереди в многопоточных серверах всегда защищают мьютексами.'
+  master: Реализуй задачу «Потоки POSIX (pthreads)» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: Thread1, Thread2 ---> Lock ---> SharedCounter
+goal:
+  zero: 'Реализуй класс `SafeCounter` с `threading.Lock`, методом `inc(n: int = 1)`
+    и полем `value: int` (начинается с `0`).'
+  bachelor: 'Реализуй класс `SafeCounter` с `threading.Lock`, методом `inc(n: int
+    = 1)` и полем `value: int` (начинается с `0`).'
+  master: 'Реализуй класс `SafeCounter` с `threading.Lock`, методом `inc(n: int =
+    1)` и полем `value: int` (начинается с `0`).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Потоки POSIX (pthreads)
+  def: Потокобезопасный счётчик с threading.Lock.
+hints:
+- Используй `with self._lock:` внутри `inc`.
+starter_code: "import threading\n\n\nclass SafeCounter:\n    def __init__(self):\n\
+  \        self._lock = threading.Lock()\n        self.value = 0\n\n    def inc(self,\
+  \ n: int = 1) -> None:\n        pass\n"
+blocks:
+  simple: Когда несколько потоков одновременно меняют одну переменную, без блокировки
+    (`Lock`) часть обновлений может потеряться.
+  real_life: Счётчики запросов, кэши и очереди в многопоточных серверах всегда защищают
+    мьютексами.
+  examples: "Пример:\n  with self._lock: self.value += n"

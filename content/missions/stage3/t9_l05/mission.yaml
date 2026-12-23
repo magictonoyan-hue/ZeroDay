@@ -3,50 +3,46 @@ number: 173
 tier: 3
 stage: 9
 title: Стек-фрейм и вызовы функций
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Определение пролога функции в ассемблере (push rbp; mov rbp, rsp).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: Классический пролог функции сохраняет базовый указатель предыдущего фрейма
+    на стеке и создаёт новый стек-фрейм.
+  bachelor: 'Классический пролог функции сохраняет базовый указатель предыдущего фрейма
+    на стеке и создаёт новый стек-фрейм.
 
 
-    Тема урока: **Стек-фрейм и вызовы функций**.'
-  bachelor: Практическое задание по теме «Стек-фрейм и вызовы функций». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «Стек-фрейм и вызовы функций» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Инструменты анализа бинарников используют прологи, чтобы находить границы функций.'
+  master: Реализуй задачу «Стек-фрейм и вызовы функций» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: push rbp -> mov rbp, rsp -> [function body] -> pop rbp; ret
 goal:
-  zero: 'В рамках темы «Стек-фрейм и вызовы функций»: Реализуй `safe_slice(buf: bytes,
-    offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
-    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
-  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
-    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`.'
-  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
-    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `has_frame_prologue(insns: list[str]) -> bool` — проверь, что первые
+    две инструкции (после нормализации пробелов и регистра) это `push rbp` и `mov
+    rbp, rsp`.'
+  bachelor: 'Реализуй `has_frame_prologue(insns: list[str]) -> bool` — проверь, что
+    первые две инструкции (после нормализации пробелов и регистра) это `push rbp`
+    и `mov rbp, rsp`.'
+  master: 'Реализуй `has_frame_prologue(insns: list[str]) -> bool` — проверь, что
+    первые две инструкции (после нормализации пробелов и регистра) это `push rbp`
+    и `mov rbp, rsp`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: Стек-фрейм и вызовы функций
+  def: Определение пролога функции в ассемблере (push rbp; mov rbp, rsp).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
-  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+- Сравни `[s.strip().lower() for s in insns[:2]]`.
+starter_code: "def has_frame_prologue(insns: list[str]) -> bool:\n    # TODO: проверь\
+  \ наличие пролога функции\n    return False\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «Стек-фрейм и вызовы функций».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: Классический пролог функции сохраняет базовый указатель предыдущего фрейма
+    на стеке и создаёт новый стек-фрейм.
+  real_life: Инструменты анализа бинарников используют прологи, чтобы находить границы
+    функций.
+  examples: "Пример:\n  ['push rbp', 'mov rbp, rsp']"

@@ -3,55 +3,43 @@ number: 238
 tier: 3
 stage: 13
 title: '[RED] Server-Side Template Injection (SSTI)'
-summary: Веб/API · [BLUE] отключение eval в шаблонах и строгая песочница.
+summary: '[BLUE защита] Безопасный рендер шаблона без eval/exec.'
 xp: 320
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
+  zero: SSTI возникает, когда пользовательский ввод подставляют прямо в *текст шаблона*,
+    а не передают как переменную данных.
+  bachelor: 'SSTI возникает, когда пользовательский ввод подставляют прямо в *текст
+    шаблона*, а не передают как переменную данных.
 
 
-    Тема урока: **[RED] Server-Side Template Injection (SSTI)**.'
-  bachelor: Практическое задание по теме «[RED] Server-Side Template Injection (SSTI)».
-    Инженер безопасности проверяет пути файлов на выход за корень (`Path Traversal`),
-    контролирует списки разрешённых хостов (против `SSRF`), отслеживает повтор `nonce`
-    и находит секреты в логах.
-  master: Выполни задачу «[RED] Server-Side Template Injection (SSTI)» чисто и с учётом
-    граничных условий (`verify.py`).
-diagram: '[Threat Scenario] ---> [ Защитная валидация / Аудит ] ---> [Угроза нейтрализована]'
+    Используй безопасную подстановку `str.format_map` / Jinja2 autoescape вместо `render_template_string(user_input)`.'
+  master: Реализуй задачу «[RED] Server-Side Template Injection (SSTI)» чисто, оптимально
+    и с учётом граничных случаев.
+diagram: template + safe data ---> экранированный вывод
 goal:
-  zero: 'В рамках темы «[RED] Server-Side Template Injection (SSTI)»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `safe_render(template: str, key: str, value: str) -> str` — замени
+    только `{{key}}` на `html.escape(value)` без выполнения любых выражений.'
+  bachelor: 'Реализуй `safe_render(template: str, key: str, value: str) -> str` —
+    замени только `{{key}}` на `html.escape(value)` без выполнения любых выражений.'
+  master: 'Реализуй `safe_render(template: str, key: str, value: str) -> str` — замени
+    только `{{key}}` на `html.escape(value)` без выполнения любых выражений.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: Allowlist
-  def: 'Белый список: разрешено только то, что явно указано.'
-- term: Defense in Depth
-  def: Эшелонированная защита — несколько независимых слоёв контроля.
+- term: '[RED] Server-Side Template Injection (SSTI)'
+  def: '[BLUE защита] Безопасный рендер шаблона без eval/exec.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного списка."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Используй `.replace('{{' + key + '}}', html.escape(value))`.
+starter_code: "import html\n\n\ndef safe_render(template: str, key: str, value: str)\
+  \ -> str:\n    return ''\n"
 blocks:
-  simple: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
-    Тема урока: «[RED] Server-Side Template Injection (SSTI)».'
-  real_life: Инженер безопасности проверяет пути файлов на выход за корень (`Path
-    Traversal`), контролирует списки разрешённых хостов (против `SSRF`), отслеживает
-    повтор `nonce` и находит секреты в логах.
-  examples: "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного\
-    \ списка."
+  simple: SSTI возникает, когда пользовательский ввод подставляют прямо в *текст шаблона*,
+    а не передают как переменную данных.
+  real_life: Используй безопасную подстановку `str.format_map` / Jinja2 autoescape
+    вместо `render_template_string(user_input)`.
+  examples: "Пример:\n  safe_render('Hello, {{name}}', {'name': html.escape(val)})"

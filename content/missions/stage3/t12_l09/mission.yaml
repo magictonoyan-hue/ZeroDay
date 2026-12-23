@@ -3,56 +3,45 @@ number: 230
 tier: 3
 stage: 12
 title: Правила корреляции и детекты
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Простое правило корреляции (два разных этапа с одного IP).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: Корреляция связывает несколько слабых сигналов в один сильный алерт (например,
+    `scan` + `login_fail` с одного адреса).
+  bachelor: 'Корреляция связывает несколько слабых сигналов в один сильный алерт (например,
+    `scan` + `login_fail` с одного адреса).
 
 
-    Тема урока: **Правила корреляции и детекты**.'
-  bachelor: Практическое задание по теме «Правила корреляции и детекты». Команда реагирования
-    (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует чёткие рекомендации.
-  master: Выполни задачу «Правила корреляции и детекты» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Основа всех современных SIEM-движков.'
+  master: Реализуй задачу «Правила корреляции и детекты» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: (ip, type) ---> {'scan','login_fail'} ---> ALERT
 goal:
-  zero: 'В рамках темы «Правила корреляции и детекты»: Реализуй `ip_in_cidr(ip: str,
-    cidr: str) -> bool` — проверь принадлежность IPv4-адреса подсети CIDR (при невалидном
-    вводе верни `False`).'
-  bachelor: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`).'
-  master: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`). Все проверки `[MASTER]`
-    должны пройти.'
+  zero: 'Реализуй `correlate_attack(events: list[tuple[str, str]]) -> list[str]` —
+    верни отсортированный список IP, для которых встречаются оба события `''scan''`
+    и `''login_fail''`.'
+  bachelor: 'Реализуй `correlate_attack(events: list[tuple[str, str]]) -> list[str]`
+    — верни отсортированный список IP, для которых встречаются оба события `''scan''`
+    и `''login_fail''`.'
+  master: 'Реализуй `correlate_attack(events: list[tuple[str, str]]) -> list[str]`
+    — верни отсортированный список IP, для которых встречаются оба события `''scan''`
+    и `''login_fail''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Правила корреляции и детекты
+  def: Простое правило корреляции (два разных этапа с одного IP).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "import ipaddress\n\n\ndef ip_in_cidr(ip: str, cidr: str) -> bool:\n\
-  \    # TODO: используй ipaddress.ip_address и ip_network(strict=False)\n    return\
-  \ False\n"
+- Используй `defaultdict(set)`.
+starter_code: "from collections import defaultdict\n\n\ndef correlate_attack(events:\
+  \ list[tuple[str, str]]) -> list[str]:\n    return []\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Правила корреляции и детекты».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: Корреляция связывает несколько слабых сигналов в один сильный алерт (например,
+    `scan` + `login_fail` с одного адреса).
+  real_life: Основа всех современных SIEM-движков.
+  examples: "Пример:\n  {'scan', 'login_fail'} <= types_by_ip[ip]"

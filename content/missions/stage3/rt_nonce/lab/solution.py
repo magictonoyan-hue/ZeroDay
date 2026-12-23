@@ -1,6 +1,5 @@
-from pathlib import Path
+from collections import Counter
 
 
-def is_safe_path(base_dir: str, rel_path: str) -> bool:
-    # TODO: проверь, что (Path(base_dir) / rel_path).resolve() внутри Path(base_dir).resolve()
-    return False
+def find_reused_nonces(nonces: list[str]) -> list[str]:
+    return []

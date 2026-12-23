@@ -3,56 +3,44 @@ number: 127
 tier: 2
 stage: 7
 title: ORM и безопасные запросы
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Безопасная сортировка через allowlist имён колонок для ORM/SQL.
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: Параметр `?` работает только для *значений*, но не для имён колонок в `ORDER
+    BY`. Для них используют жёсткий белый список (allowlist).
+  bachelor: 'Параметр `?` работает только для *значений*, но не для имён колонок в
+    `ORDER BY`. Для них используют жёсткий белый список (allowlist).
 
 
-    Тема урока: **ORM и безопасные запросы**.'
-  bachelor: Практическое задание по теме «ORM и безопасные запросы». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.
-  master: Выполни задачу «ORM и безопасные запросы» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Динамическая сортировка таблиц в админках и API — частый источник SQLi при отсутствии
+    allowlist.'
+  master: Реализуй задачу «ORM и безопасные запросы» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: sort_by ---> allowlist ---> safe column / ValueError
 goal:
-  zero: 'В рамках темы «ORM и безопасные запросы»: Реализуй `is_allowed_target(host:
-    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
-    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
-    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
-    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
-    пройти.'
+  zero: 'Реализуй `safe_order_by(col: str, allowed: set[str]) -> str` — если `col`
+    есть в `allowed`, верни `col`, иначе выброси `ValueError`.'
+  bachelor: 'Реализуй `safe_order_by(col: str, allowed: set[str]) -> str` — если `col`
+    есть в `allowed`, верни `col`, иначе выброси `ValueError`.'
+  master: 'Реализуй `safe_order_by(col: str, allowed: set[str]) -> str` — если `col`
+    есть в `allowed`, верни `col`, иначе выброси `ValueError`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: ORM и безопасные запросы
+  def: Безопасная сортировка через allowlist имён колонок для ORM/SQL.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
-  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
-  \ SSRF\n    return False\n"
+- Сравнивай строго по белому списку.
+starter_code: "def safe_order_by(col: str, allowed: set[str]) -> str:\n    # TODO:\
+  \ allowlist проверка имени колонки\n    return ''\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «ORM и безопасные
-    запросы».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: Параметр `?` работает только для *значений*, но не для имён колонок в `ORDER
+    BY`. Для них используют жёсткий белый список (allowlist).
+  real_life: Динамическая сортировка таблиц в админках и API — частый источник SQLi
+    при отсутствии allowlist.
+  examples: "Пример:\n  ALLOWED = {'created_at', 'username'}"

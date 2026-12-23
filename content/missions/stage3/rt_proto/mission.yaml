@@ -3,54 +3,42 @@ number: 242
 tier: 3
 stage: 13
 title: '[RED] Prototype Pollution (основы)'
-summary: Веб/API · [BLUE] валидация ключей и запрет __proto__.
+summary: '[BLUE защита] Блокировка опасных ключей при слиянии словарей.'
 xp: 320
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
+  zero: При обновлении вложенных конфигураций ключи вроде `__proto__`, `constructor`,
+    `prototype` нужно отфильтровывать.
+  bachelor: 'При обновлении вложенных конфигураций ключи вроде `__proto__`, `constructor`,
+    `prototype` нужно отфильтровывать.
 
 
-    Тема урока: **[RED] Prototype Pollution (основы)**.'
-  bachelor: Практическое задание по теме «[RED] Prototype Pollution (основы)». Инженер
-    безопасности проверяет пути файлов на выход за корень (`Path Traversal`), контролирует
-    списки разрешённых хостов (против `SSRF`), отслеживает повтор `nonce` и находит
-    секреты в логах.
-  master: Выполни задачу «[RED] Prototype Pollution (основы)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Threat Scenario] ---> [ Защитная валидация / Аудит ] ---> [Угроза нейтрализована]'
+    Защита от Prototype Pollution в JSON API и конфиг-менеджерах.'
+  master: Реализуй задачу «[RED] Prototype Pollution (основы)» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: payload{} ---> strip forbidden keys
 goal:
-  zero: 'В рамках темы «[RED] Prototype Pollution (основы)»: Реализуй `audit_dockerfile(text:
-    str) -> list[str]` — найди проблемы: верни `''ROOT_USER''` если нет строки `USER
-    `, и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `sanitize_keys(data: dict) -> dict` — верни копию словаря без ключей
+    `''__proto__''`, `''constructor''`, `''prototype''`.'
+  bachelor: 'Реализуй `sanitize_keys(data: dict) -> dict` — верни копию словаря без
+    ключей `''__proto__''`, `''constructor''`, `''prototype''`.'
+  master: 'Реализуй `sanitize_keys(data: dict) -> dict` — верни копию словаря без
+    ключей `''__proto__''`, `''constructor''`, `''prototype''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: Allowlist
-  def: 'Белый список: разрешено только то, что явно указано.'
-- term: Defense in Depth
-  def: Эшелонированная защита — несколько независимых слоёв контроля.
+- term: '[RED] Prototype Pollution (основы)'
+  def: '[BLUE защита] Блокировка опасных ключей при слиянии словарей.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного списка."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Используй dict comprehension.
+starter_code: "BLOCK = {'__proto__', 'constructor', 'prototype'}\n\n\ndef sanitize_keys(data:\
+  \ dict) -> dict:\n    return {}\n"
 blocks:
-  simple: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
-    Тема урока: «[RED] Prototype Pollution (основы)».'
-  real_life: Инженер безопасности проверяет пути файлов на выход за корень (`Path
-    Traversal`), контролирует списки разрешённых хостов (против `SSRF`), отслеживает
-    повтор `nonce` и находит секреты в логах.
-  examples: "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного\
-    \ списка."
+  simple: При обновлении вложенных конфигураций ключи вроде `__proto__`, `constructor`,
+    `prototype` нужно отфильтровывать.
+  real_life: Защита от Prototype Pollution в JSON API и конфиг-менеджерах.
+  examples: "Пример:\n  BLOCK = {'__proto__', 'constructor', 'prototype'}"

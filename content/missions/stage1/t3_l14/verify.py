@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'gcd(48, 18)==6', 'passed': mod.gcd(48, 18) == 6, 'message': 'Ожидалось 6'})
-    checks.append({'name': 'is_prime(17)/is_prime(15)', 'passed': mod.is_prime(17) is True and mod.is_prime(15) is False, 'message': 'Ошибка проверки простоты'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] is_prime(1)==False', 'passed': mod.is_prime(1) is False and mod.is_prime(2) is True, 'message': 'Граничный случай 1 и 2'})
+    checks.append({'name':'Владелец разрешён','passed': mod.allow_access(True, False, True, False) is True, 'message':'Ожидался True'})
+    checks.append({'name':'Забаненный админ запрещён','passed': mod.allow_access(True, True, True, True) is False and mod.allow_access(False, True, False, False) is False, 'message':'Ожидался False'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

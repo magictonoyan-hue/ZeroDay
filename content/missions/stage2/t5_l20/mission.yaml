@@ -1,0 +1,46 @@
+id: t5_l20
+number: 99
+tier: 2
+stage: 5
+title: '[TOOL] Отладка в GDB'
+summary: Разбор строки стека вызовов GDB (backtrace).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Команда `bt` в отладчике GDB показывает цепочку вызванных функций от точки
+    сбоя до `main`.
+  bachelor: 'Команда `bt` в отладчике GDB показывает цепочку вызванных функций от
+    точки сбоя до `main`.
+
+
+    При разборе падений (SIGSEGV) разработчик по backtrace сразу видит проблемную
+    функцию.'
+  master: Реализуй задачу «[TOOL] Отладка в GDB» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: GDB bt ---> regex ' in (\w+)' ---> ['parse_hdr', 'main']
+goal:
+  zero: 'Реализуй `extract_bt_functions(bt_text: str) -> list[str]` — верни имена
+    функций из строк backtrace в порядке сверху вниз.'
+  bachelor: 'Реализуй `extract_bt_functions(bt_text: str) -> list[str]` — верни имена
+    функций из строк backtrace в порядке сверху вниз.'
+  master: 'Реализуй `extract_bt_functions(bt_text: str) -> list[str]` — верни имена
+    функций из строк backtrace в порядке сверху вниз.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: '[TOOL] Отладка в GDB'
+  def: Разбор строки стека вызовов GDB (backtrace).
+hints:
+- Используй `re.findall(r'\bin\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(', bt_text)`.
+starter_code: "import re\n\n\ndef extract_bt_functions(bt_text: str) -> list[str]:\n\
+  \    # TODO: извлеки имена функций из GDB backtrace\n    return []\n"
+blocks:
+  simple: Команда `bt` в отладчике GDB показывает цепочку вызванных функций от точки
+    сбоя до `main`.
+  real_life: При разборе падений (SIGSEGV) разработчик по backtrace сразу видит проблемную
+    функцию.
+  examples: "Пример:\n  '#0  0x00401122 in parse_hdr () at main.c:42' -> 'parse_hdr'"

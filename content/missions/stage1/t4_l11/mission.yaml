@@ -3,55 +3,42 @@ number: 74
 tier: 1
 stage: 4
 title: Индексы и план запроса EXPLAIN
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Ускорение запросов через создание индекса CREATE INDEX.
 xp: 190
 kind: code
 language: sql
 target_file: solution.sql
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: 'Индекс работает как оглавление в книге: база находит нужные строки за O(log
+    n), не перебирая всю таблицу.'
+  bachelor: 'Индекс работает как оглавление в книге: база находит нужные строки за
+    O(log n), не перебирая всю таблицу.
 
 
-    Тема урока: **Индексы и план запроса EXPLAIN**.'
-  bachelor: Практическое задание по теме «Индексы и план запроса EXPLAIN». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.
-  master: Выполни задачу «Индексы и план запроса EXPLAIN» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Отсутствие индекса по `user_id` или `created_at` в логах часто превращает простой
+    отчёт в минутное зависание БД.'
+  master: Реализуй задачу «Индексы и план запроса EXPLAIN» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: FULL TABLE SCAN O(n)  --->  INDEX SEEK O(log n)
 goal:
-  zero: 'В рамках темы «Индексы и план запроса EXPLAIN»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: Создай индекс `idx_events_ip` на колонке `ip` таблицы `events`.
+  bachelor: Создай индекс `idx_events_ip` на колонке `ip` таблицы `events`.
+  master: Создай индекс `idx_events_ip` на колонке `ip` таблицы `events`.
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.sql`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: Индексы и план запроса EXPLAIN
+  def: Ускорение запросов через создание индекса CREATE INDEX.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
+- Используй `CREATE INDEX idx_events_ip ON events(ip);`.
+starter_code: '-- TODO: создай индекс idx_events_ip на events(ip)
 
   '
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «Индексы и план запроса
-    EXPLAIN».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: 'Индекс работает как оглавление в книге: база находит нужные строки за O(log
+    n), не перебирая всю таблицу.'
+  real_life: Отсутствие индекса по `user_id` или `created_at` в логах часто превращает
+    простой отчёт в минутное зависание БД.
+  examples: "Пример:\n  CREATE INDEX idx_events_ip ON events(ip);"

@@ -3,55 +3,42 @@ number: 248
 tier: 3
 stage: 13
 title: '[RED] Секреты в env и истории bash/git'
-summary: Системы · [BLUE] ротация ключей и сканеры секретов в CI.
+summary: '[BLUE защита] Поиск утечки секретов в истории команд.'
 xp: 320
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
+  zero: Передача пароля прямо в командной строке остаётся в истории оболочки (`~/.bash_history`).
+  bachelor: 'Передача пароля прямо в командной строке остаётся в истории оболочки
+    (`~/.bash_history`).
 
 
-    Тема урока: **[RED] Секреты в env и истории bash/git**.'
-  bachelor: Практическое задание по теме «[RED] Секреты в env и истории bash/git».
-    Инженер безопасности проверяет пути файлов на выход за корень (`Path Traversal`),
-    контролирует списки разрешённых хостов (против `SSRF`), отслеживает повтор `nonce`
-    и находит секреты в логах.
-  master: Выполни задачу «[RED] Секреты в env и истории bash/git» чисто и с учётом
-    граничных условий (`verify.py`).
-diagram: '[Threat Scenario] ---> [ Защитная валидация / Аудит ] ---> [Угроза нейтрализована]'
+    Используй переменные окружения или интерактивный ввод.'
+  master: Реализуй задачу «[RED] Секреты в env и истории bash/git» чисто, оптимально
+    и с учётом граничных случаев.
+diagram: history[] ---> detect secret-bearing commands
 goal:
-  zero: 'В рамках темы «[RED] Секреты в env и истории bash/git»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `flag_secret_commands(lines: list[str]) -> list[str]` — верни команды,
+    содержащие `''PASSWORD=''`, `''TOKEN=''` или `''--password''` (без учёта регистра).'
+  bachelor: 'Реализуй `flag_secret_commands(lines: list[str]) -> list[str]` — верни
+    команды, содержащие `''PASSWORD=''`, `''TOKEN=''` или `''--password''` (без учёта
+    регистра).'
+  master: 'Реализуй `flag_secret_commands(lines: list[str]) -> list[str]` — верни
+    команды, содержащие `''PASSWORD=''`, `''TOKEN=''` или `''--password''` (без учёта
+    регистра).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: Allowlist
-  def: 'Белый список: разрешено только то, что явно указано.'
-- term: Defense in Depth
-  def: Эшелонированная защита — несколько независимых слоёв контроля.
+- term: '[RED] Секреты в env и истории bash/git'
+  def: '[BLUE защита] Поиск утечки секретов в истории команд.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного списка."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Проверяй `.upper()` / `.lower()`.
+starter_code: "def flag_secret_commands(lines: list[str]) -> list[str]:\n    return\
+  \ []\n"
 blocks:
-  simple: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
-    Тема урока: «[RED] Секреты в env и истории bash/git».'
-  real_life: Инженер безопасности проверяет пути файлов на выход за корень (`Path
-    Traversal`), контролирует списки разрешённых хостов (против `SSRF`), отслеживает
-    повтор `nonce` и находит секреты в логах.
-  examples: "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного\
-    \ списка."
+  simple: Передача пароля прямо в командной строке остаётся в истории оболочки (`~/.bash_history`).
+  real_life: Используй переменные окружения или интерактивный ввод.
+  examples: "Пример:\n  'PASSWORD=' or 'TOKEN=' or '--password'"

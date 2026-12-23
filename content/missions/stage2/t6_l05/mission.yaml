@@ -1,0 +1,44 @@
+id: t6_l05
+number: 105
+tier: 2
+stage: 6
+title: ICMP и диагностика (ping/trace)
+summary: Вычисление среднего RTT и потерь пакетов ping.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Ping отправляет ICMP Echo Request и измеряет время ответа (RTT) и долю потерянных
+    пакетов.
+  bachelor: 'Ping отправляет ICMP Echo Request и измеряет время ответа (RTT) и долю
+    потерянных пакетов.
+
+
+    Диагностика деградации канала или DDoS-нагрузки.'
+  master: Реализуй задачу «ICMP и диагностика (ping/trace)» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: rtts=[10, 20, None, 30] ---> avg=20.0, loss=25.0%
+goal:
+  zero: 'Реализуй `ping_stats(rtts: list) -> dict` (где `None` — потеря пакета). Верни
+    `{''avg_ms'': float, ''loss_pct'': float}` с округлением до 1 знака.'
+  bachelor: 'Реализуй `ping_stats(rtts: list) -> dict` (где `None` — потеря пакета).
+    Верни `{''avg_ms'': float, ''loss_pct'': float}` с округлением до 1 знака.'
+  master: 'Реализуй `ping_stats(rtts: list) -> dict` (где `None` — потеря пакета).
+    Верни `{''avg_ms'': float, ''loss_pct'': float}` с округлением до 1 знака.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: ICMP и диагностика (ping/trace)
+  def: Вычисление среднего RTT и потерь пакетов ping.
+hints:
+- Если все пакеты потеряны, `avg_ms = 0.0`.
+starter_code: "def ping_stats(rtts: list) -> dict:\n    # TODO: верни {'avg_ms': ...,\
+  \ 'loss_pct': ...}\n    return {'avg_ms': 0.0, 'loss_pct': 0.0}\n"
+blocks:
+  simple: Ping отправляет ICMP Echo Request и измеряет время ответа (RTT) и долю потерянных
+    пакетов.
+  real_life: Диагностика деградации канала или DDoS-нагрузки.
+  examples: "Пример:\n  loss_pct = lost / total * 100"

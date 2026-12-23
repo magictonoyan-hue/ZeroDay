@@ -3,57 +3,44 @@ number: 229
 tier: 3
 stage: 12
 title: Нормализация и обогащение событий
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Нормализация события SIEM к единой схеме (ECS-подход).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: Разные системы называют поля по-разному (`src`, `src_ip`, `client`). Нормализация
+    приводит их к единой схеме.
+  bachelor: 'Разные системы называют поля по-разному (`src`, `src_ip`, `client`).
+    Нормализация приводит их к единой схеме.
 
 
-    Тема урока: **Нормализация и обогащение событий**.'
-  bachelor: Практическое задание по теме «Нормализация и обогащение событий». Команда
-    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
-    чёткие рекомендации.
-  master: Выполни задачу «Нормализация и обогащение событий» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Упрощает написание универсальных правил корреляции.'
+  master: Реализуй задачу «Нормализация и обогащение событий» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: heterogeneous log ---> normalized ECS event
 goal:
-  zero: 'В рамках темы «Нормализация и обогащение событий»: Реализуй `missing_stride(covered:
-    list[str]) -> list[str]` — верни отсортированный список категорий **STRIDE**,
-    которые ещё не покрыты (`S, T, R, I, D, E`).'
-  bachelor: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`).'
-  master: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`). Все
-    проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `normalize_event(raw: dict) -> dict` — верни `{''source_ip'': ...,
+    ''severity'': raw[''lvl''].upper()}` (для `source_ip` проверяй по порядку ключи
+    `''src_ip''`, `''src''`, `''client''`, иначе `''unknown''`).'
+  bachelor: 'Реализуй `normalize_event(raw: dict) -> dict` — верни `{''source_ip'':
+    ..., ''severity'': raw[''lvl''].upper()}` (для `source_ip` проверяй по порядку
+    ключи `''src_ip''`, `''src''`, `''client''`, иначе `''unknown''`).'
+  master: 'Реализуй `normalize_event(raw: dict) -> dict` — верни `{''source_ip'':
+    ..., ''severity'': raw[''lvl''].upper()}` (для `source_ip` проверяй по порядку
+    ключи `''src_ip''`, `''src''`, `''client''`, иначе `''unknown''`).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Нормализация и обогащение событий
+  def: Нормализация события SIEM к единой схеме (ECS-подход).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}\n\n\ndef missing_stride(covered:\
-  \ list[str]) -> list[str]:\n    # TODO: верни отсортированный список непокрытых\
-  \ букв STRIDE\n    return []\n"
+- Используй `raw.get(...)` по цепочке.
+starter_code: "def normalize_event(raw: dict) -> dict:\n    return {}\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Нормализация и обогащение событий».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: Разные системы называют поля по-разному (`src`, `src_ip`, `client`). Нормализация
+    приводит их к единой схеме.
+  real_life: Упрощает написание универсальных правил корреляции.
+  examples: "Пример:\n  {'source_ip': raw.get('src') or raw.get('src_ip') or 'unknown'}"

@@ -1,8 +1,6 @@
-def gcd(a: int, b: int) -> int:
-    # TODO: алгоритм Евклида
-    return 0
+import hashlib
 
 
-def is_prime(n: int) -> bool:
-    # TODO: проверка простоты числа
-    return False
+def derive_password_key(password: str, salt: bytes, iterations: int = 100_000) -> str:
+    # TODO: PBKDF2-HMAC-SHA256 -> hex
+    return ''

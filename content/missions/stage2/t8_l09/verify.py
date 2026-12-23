@@ -9,10 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    s = mod.sign_hmac(b'secret', b'payload')
-    checks.append({'name': 'Валидная подпись', 'passed': len(s) == 64 and mod.verify_hmac(b'secret', b'payload', s) is True, 'message': 'Ошибка проверки подписи'})
-    checks.append({'name': 'Подменённые данные', 'passed': mod.verify_hmac(b'secret', b'tampered', s) is False, 'message': 'Подпись должна отклониться'})
+    s = set(); n = b'1'*12
+    checks.append({'name':'Уникальность nonce','passed': mod.register_nonce(s, n) is True and mod.register_nonce(s, n) is False and mod.register_nonce(s, b'short') is False, 'message':'Проверь условия'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

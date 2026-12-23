@@ -9,14 +9,7 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Корректный срез', 'passed': mod.safe_slice(b'ABCDEF', 1, 3) == b'BCD', 'message': 'Ожидалось b"BCD"'})
-    raised = False
-    try:
-        mod.safe_slice(b'ABC', 2, 5)
-    except ValueError:
-        raised = True
-    checks.append({'name': 'ValueError при выходе за границу', 'passed': raised, 'message': 'Ожидался ValueError'})
+    checks.append({'name':'Пролог найден','passed': mod.has_frame_prologue(['PUSH rbp','mov rbp, rsp','ret']) is True and mod.has_frame_prologue(['nop','ret']) is False, 'message':'Проверь нормализацию'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

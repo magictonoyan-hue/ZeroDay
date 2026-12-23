@@ -1,3 +1,6 @@
-def safe_slice(buf: bytes, offset: int, length: int) -> bytes:
-    # TODO: проверь границы и верни buf[offset:offset+length]
-    return b''
+import re
+
+
+def find_unsafe_c_calls(code: str) -> list[str]:
+    # TODO: найди опасные C-функции в коде
+    return []

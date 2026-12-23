@@ -3,50 +3,42 @@ number: 165
 tier: 2
 stage: 8
 title: PKI и удостоверяющий центр
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Проверка цепочки доверия PKI (leaf -> intermediate -> trusted root).
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: Браузер доверяет сертификату сайта, если цепочка подписей приводит к одному
+    из доверенных корневых CA.
+  bachelor: 'Браузер доверяет сертификату сайта, если цепочка подписей приводит к
+    одному из доверенных корневых CA.
 
 
-    Тема урока: **PKI и удостоверяющий центр**.'
-  bachelor: Практическое задание по теме «PKI и удостоверяющий центр». Инженеры проверяют
-    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.
-  master: Выполни задачу «PKI и удостоверяющий центр» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Проверка целостности сертификатов в HTTPS и mTLS.'
+  master: Реализуй задачу «PKI и удостоверяющий центр» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: leaf -> intermediate -> root (in trusted_roots)
 goal:
-  zero: 'В рамках темы «PKI и удостоверяющий центр»: Реализуй `has_reused_nonce(nonces:
-    list[str]) -> bool` — верни `True`, если хотя бы один `nonce` повторяется (критическая
-    ошибка в AES-GCM!).'
-  bachelor: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
-    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!).'
-  master: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
-    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!). Все проверки
-    `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_trusted_root(chain: list[str], trusted_roots: set[str]) -> bool`
+    — верни `True`, если цепочка непуста и её последний элемент есть в `trusted_roots`.'
+  bachelor: 'Реализуй `is_trusted_root(chain: list[str], trusted_roots: set[str])
+    -> bool` — верни `True`, если цепочка непуста и её последний элемент есть в `trusted_roots`.'
+  master: 'Реализуй `is_trusted_root(chain: list[str], trusted_roots: set[str]) ->
+    bool` — верни `True`, если цепочка непуста и её последний элемент есть в `trusted_roots`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: PKI и удостоверяющий центр
+  def: Проверка цепочки доверия PKI (leaf -> intermediate -> trusted root).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "def has_reused_nonce(nonces: list[str]) -> bool:\n    # TODO: верни\
-  \ True при наличии повтора nonce\n    return False\n"
+- Проверь `bool(chain) and chain[-1] in trusted_roots`.
+starter_code: "def is_trusted_root(chain: list[str], trusted_roots: set[str]) -> bool:\n\
+  \    # TODO: проверь доверенный корень цепочки\n    return False\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «PKI и удостоверяющий
-    центр».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: Браузер доверяет сертификату сайта, если цепочка подписей приводит к одному
+    из доверенных корневых CA.
+  real_life: Проверка целостности сертификатов в HTTPS и mTLS.
+  examples: "Пример:\n  chain[-1] in trusted_roots and chain links valid"

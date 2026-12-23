@@ -3,54 +3,45 @@ number: 68
 tier: 1
 stage: 4
 title: Code Review и Pull Requests
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Автоматический чек-лист Pull Request (PR Gate).
 xp: 190
 kind: code
-language: sql
-target_file: solution.sql
+language: python
+target_file: solution.py
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: Code Review — это когда второй инженер проверяет код перед слиянием. Это ловит
+    и логические баги, и уязвимости безопасности.
+  bachelor: 'Code Review — это когда второй инженер проверяет код перед слиянием.
+    Это ловит и логические баги, и уязвимости безопасности.
 
 
-    Тема урока: **Code Review и Pull Requests**.'
-  bachelor: Практическое задание по теме «Code Review и Pull Requests». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.
-  master: Выполни задачу «Code Review и Pull Requests» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Политика репозитория запрещает merge, пока нет апрува, зелёных тестов и описания
+    PR.'
+  master: Реализуй задачу «Code Review и Pull Requests» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: PR -> [approvals>=1, tests=PASS, conflicts=0] -> MERGE
 goal:
-  zero: 'В рамках темы «Code Review и Pull Requests»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: 'Реализуй `can_merge_pr(approvals: int, tests_passed: bool, has_conflicts:
+    bool, secrets_found: int) -> bool`.'
+  bachelor: 'Реализуй `can_merge_pr(approvals: int, tests_passed: bool, has_conflicts:
+    bool, secrets_found: int) -> bool`.'
+  master: 'Реализуй `can_merge_pr(approvals: int, tests_passed: bool, has_conflicts:
+    bool, secrets_found: int) -> bool`.'
 checklist:
-- Прочитай теорию и разбор реального применения
-- Реализуй решение в `solution.sql`
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: Code Review и Pull Requests
+  def: Автоматический чек-лист Pull Request (PR Gate).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
-
-  '
+- Все 4 условия должны быть безопасны.
+starter_code: "def can_merge_pr(approvals: int, tests_passed: bool, has_conflicts:\
+  \ bool, secrets_found: int) -> bool:\n    # TODO: верни True только если PR безопасен\
+  \ для слияния\n    return False\n"
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «Code Review и Pull Requests».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: Code Review — это когда второй инженер проверяет код перед слиянием. Это
+    ловит и логические баги, и уязвимости безопасности.
+  real_life: Политика репозитория запрещает merge, пока нет апрува, зелёных тестов
+    и описания PR.
+  examples: "Пример:\n  can_merge = approvals >= 1 and tests_passed and not has_conflicts"

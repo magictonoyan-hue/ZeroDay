@@ -1,2 +1,2 @@
--- TODO: выбери username из таблицы users (role='admin', active=1, ORDER BY username)
+-- TODO: SELECT username ...
 SELECT 1 WHERE 0;

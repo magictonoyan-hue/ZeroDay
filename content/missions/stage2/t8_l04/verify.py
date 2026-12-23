@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Однородные байты = 0', 'passed': abs(mod.shannon_entropy(b'aaaa') - 0.0) < 1e-6, 'message': 'Ожидалось 0.0'})
-    checks.append({'name': 'Равномерные 2 символа = 1.0', 'passed': abs(mod.shannon_entropy(b'ab' * 10) - 1.0) < 1e-6, 'message': 'Ожидалось 1.0'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Пустые байты = 0.0', 'passed': mod.shannon_entropy(b'') == 0.0, 'message': 'Ожидалось 0.0'})
+    t = mod.compute_hmac(b'k', b'm')
+    checks.append({'name':'HMAC ок и подмена','passed': mod.verify_hmac(b'k', b'm', t) is True and mod.verify_hmac(b'k', b'x', t) is False, 'message':'Проверь HMAC'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

@@ -1,0 +1,45 @@
+id: t5_l16
+number: 95
+tier: 2
+stage: 5
+title: Мьютексы и deadlock
+summary: Обнаружение взаимной блокировки (deadlock) в графе ожиданий.
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Deadlock возникает, когда поток A ждёт ресурс B, а поток B ждёт ресурс A —
+    оба зависают навсегда.
+  bachelor: 'Deadlock возникает, когда поток A ждёт ресурс B, а поток B ждёт ресурс
+    A — оба зависают навсегда.
+
+
+    Базы данных строят wait-for graph и прерывают транзакцию, если обнаруживают цикл.'
+  master: Реализуй задачу «Мьютексы и deadlock» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: T1 --waits--> T2 --waits--> T1  (DEADLOCK)
+goal:
+  zero: 'Реализуй `has_deadlock(wait_for: dict[str, str]) -> bool` — проверь наличие
+    цикла в графе ожиданий (у каждого потока не более одного ожидаемого).'
+  bachelor: 'Реализуй `has_deadlock(wait_for: dict[str, str]) -> bool` — проверь наличие
+    цикла в графе ожиданий (у каждого потока не более одного ожидаемого).'
+  master: 'Реализуй `has_deadlock(wait_for: dict[str, str]) -> bool` — проверь наличие
+    цикла в графе ожиданий (у каждого потока не более одного ожидаемого).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Мьютексы и deadlock
+  def: Обнаружение взаимной блокировки (deadlock) в графе ожиданий.
+hints:
+- Отслеживай посещённые узлы при обходе цепочки от каждой стартовой вершины.
+starter_code: "def has_deadlock(wait_for: dict[str, str]) -> bool:\n    # TODO: верни\
+  \ True при цикле ожидания\n    return False\n"
+blocks:
+  simple: Deadlock возникает, когда поток A ждёт ресурс B, а поток B ждёт ресурс A
+    — оба зависают навсегда.
+  real_life: Базы данных строят wait-for graph и прерывают транзакцию, если обнаруживают
+    цикл.
+  examples: "Пример:\n  wait_for = {'T1': 'T2', 'T2': 'T1'} -> deadlock!"

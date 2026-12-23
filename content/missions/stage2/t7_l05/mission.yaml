@@ -3,55 +3,44 @@ number: 126
 tier: 2
 stage: 7
 title: '[TOOL] SQLi: причины и параметризация'
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Поиск небезопасной конкатенации в SQL-запросе (SAST-проверка).
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: Если в Python передают f-строку или `+` прямо в `cursor.execute(...)`, возникает
+    риск SQL-инъекции. Безопасно — использовать `?` или `%s` и кортеж параметров.
+  bachelor: 'Если в Python передают f-строку или `+` прямо в `cursor.execute(...)`,
+    возникает риск SQL-инъекции. Безопасно — использовать `?` или `%s` и кортеж параметров.
 
 
-    Тема урока: **[TOOL] SQLi: причины и параметризация**.'
-  bachelor: 'Практическое задание по теме «[TOOL] SQLi: причины и параметризация».
-    AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль
-    доступа и параметризованные запросы.'
-  master: 'Выполни задачу «[TOOL] SQLi: причины и параметризация» чисто и с учётом
-    граничных условий (`verify.py`).'
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    SAST-сканеры вроде Semgrep и Bandit ловят такие строки ещё на этапе Pull Request.'
+  master: 'Реализуй задачу «[TOOL] SQLi: причины и параметризация» чисто, оптимально
+    и с учётом граничных случаев.'
+diagram: sql_call ---> check f-string / + / .format ---> safe/unsafe
 goal:
-  zero: 'В рамках темы «[TOOL] SQLi: причины и параметризация»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_safe_sql_call(code_line: str) -> bool` — верни `False`, если
+    в строке есть `execute(f`, `.format(` или `execute(` с `+`, иначе `True`.'
+  bachelor: 'Реализуй `is_safe_sql_call(code_line: str) -> bool` — верни `False`,
+    если в строке есть `execute(f`, `.format(` или `execute(` с `+`, иначе `True`.'
+  master: 'Реализуй `is_safe_sql_call(code_line: str) -> bool` — верни `False`, если
+    в строке есть `execute(f`, `.format(` или `execute(` с `+`, иначе `True`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: '[TOOL] SQLi'
+  def: Поиск небезопасной конкатенации в SQL-запросе (SAST-проверка).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Упрощённая проверка подстрок.
+starter_code: "def is_safe_sql_call(code_line: str) -> bool:\n    # TODO: верни False\
+  \ для небезопасной сборки SQL\n    return True\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «[TOOL] SQLi: причины
-    и параметризация».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: Если в Python передают f-строку или `+` прямо в `cursor.execute(...)`, возникает
+    риск SQL-инъекции. Безопасно — использовать `?` или `%s` и кортеж параметров.
+  real_life: SAST-сканеры вроде Semgrep и Bandit ловят такие строки ещё на этапе Pull
+    Request.
+  examples: "Пример:\n  unsafe: execute(f'SELECT * FROM u WHERE name={x}')\n  safe:\
+    \   execute('SELECT * FROM u WHERE name=?', (x,))"

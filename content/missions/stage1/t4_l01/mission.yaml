@@ -3,55 +3,48 @@ number: 64
 tier: 1
 stage: 4
 title: 'Git: init, status, add, commit'
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: 'Понимание стадий Git: untracked, staged, committed.'
 xp: 190
 kind: code
-language: sql
-target_file: solution.sql
+language: python
+target_file: solution.py
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: 'В Git у файла три состояния: рабочий каталог (untracked/modified), индекс
+    staging (`git add`) и история коммитов (`git commit`).'
+  bachelor: 'В Git у файла три состояния: рабочий каталог (untracked/modified), индекс
+    staging (`git add`) и история коммитов (`git commit`).
 
 
-    Тема урока: **Git: init, status, add, commit**.'
-  bachelor: 'Практическое задание по теме «Git: init, status, add, commit». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.'
-  master: 'Выполни задачу «Git: init, status, add, commit» чисто и с учётом граничных
-    условий (`verify.py`).'
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Понимание цикла `status -> add -> commit` защищает от случайной публикации временных
+    файлов и `.env`.'
+  master: 'Реализуй задачу «Git: init, status, add, commit» чисто, оптимально и с
+    учётом граничных случаев.'
+diagram: working dir --(git add)--> staging --(git commit)--> HEAD
 goal:
-  zero: 'В рамках темы «Git: init, status, add, commit»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: 'Реализуй `git_stage_summary(status_lines: list[str]) -> dict` — посчитай
+    `''staged''` (строки начинающиеся с `''A ''` или `''M ''`), `''unstaged''` (`''
+    M''`), `''untracked''` (`''??''`).'
+  bachelor: 'Реализуй `git_stage_summary(status_lines: list[str]) -> dict` — посчитай
+    `''staged''` (строки начинающиеся с `''A ''` или `''M ''`), `''unstaged''` (`''
+    M''`), `''untracked''` (`''??''`).'
+  master: 'Реализуй `git_stage_summary(status_lines: list[str]) -> dict` — посчитай
+    `''staged''` (строки начинающиеся с `''A ''` или `''M ''`), `''unstaged''` (`''
+    M''`), `''untracked''` (`''??''`).'
 checklist:
-- Прочитай теорию и разбор реального применения
-- Реализуй решение в `solution.sql`
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: Git
+  def: 'Понимание стадий Git: untracked, staged, committed.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
-
-  '
+- Используй `line.startswith(...)` без `strip()`.
+starter_code: "def git_stage_summary(status_lines: list[str]) -> dict:\n    # TODO:\
+  \ верни {'staged': N, 'unstaged': N, 'untracked': N}\n    return {'staged': 0, 'unstaged':\
+  \ 0, 'untracked': 0}\n"
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «Git: init, status, add,
-    commit».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: 'В Git у файла три состояния: рабочий каталог (untracked/modified), индекс
+    staging (`git add`) и история коммитов (`git commit`).'
+  real_life: Понимание цикла `status -> add -> commit` защищает от случайной публикации
+    временных файлов и `.env`.
+  examples: "Пример:\n  git init && git add app.py && git commit -m 'init'"

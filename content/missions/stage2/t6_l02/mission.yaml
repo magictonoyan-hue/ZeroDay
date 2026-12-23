@@ -1,0 +1,44 @@
+id: t6_l02
+number: 102
+tier: 2
+stage: 6
+title: IPv4, маски и CIDR
+summary: Расчёт числа хостов и проверки принадлежности IP к CIDR.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Маска `/24` оставляет 8 бит под хосты (`256` адресов, из них `254` usable
+    без адреса сети и broadcast).
+  bachelor: 'Маска `/24` оставляет 8 бит под хосты (`256` адресов, из них `254` usable
+    без адреса сети и broadcast).
+
+
+    Настройка правил firewall и сегментация корпоративной сети.'
+  master: Реализуй задачу «IPv4, маски и CIDR» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: 10.0.0.0/24 ---> 254 usable hosts
+goal:
+  zero: 'Реализуй `usable_hosts(cidr: str) -> int` (для `/31` и `/32` верни число
+    адресов сети; для остальных `num_addresses - 2`).'
+  bachelor: 'Реализуй `usable_hosts(cidr: str) -> int` (для `/31` и `/32` верни число
+    адресов сети; для остальных `num_addresses - 2`).'
+  master: 'Реализуй `usable_hosts(cidr: str) -> int` (для `/31` и `/32` верни число
+    адресов сети; для остальных `num_addresses - 2`).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: IPv4, маски и CIDR
+  def: Расчёт числа хостов и проверки принадлежности IP к CIDR.
+hints:
+- '`net = ipaddress.ip_network(cidr, strict=False)`.'
+starter_code: "import ipaddress\n\n\ndef usable_hosts(cidr: str) -> int:\n    # TODO:\
+  \ верни число доступных адресов хостов\n    return 0\n"
+blocks:
+  simple: Маска `/24` оставляет 8 бит под хосты (`256` адресов, из них `254` usable
+    без адреса сети и broadcast).
+  real_life: Настройка правил firewall и сегментация корпоративной сети.
+  examples: "Пример:\n  net = ipaddress.ip_network(cidr, strict=False)"

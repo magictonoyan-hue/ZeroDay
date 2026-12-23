@@ -3,55 +3,42 @@ number: 204
 tier: 3
 stage: 10
 title: Финальный отчёт Malware Analyst
-summary: 'Тема: Анализ вредоносного ПО / Malware Analysis. Навык и инструмент: BASH.'
+summary: Проверка полноты финального отчёта аналитика.
 xp: 290
 kind: terminal
 language: python
 target_file: solution.py
 theory:
-  zero: 'Безопасный триаж подозрительных файлов начинается со статического анализа
-    метаданных, энтропии, хэшей и сетевых индикаторов без запуска файла.
+  zero: Хороший отчёт содержит хэш образца, список IoC, тактики MITRE и конкретные
+    рекомендации по защите.
+  bachelor: 'Хороший отчёт содержит хэш образца, список IoC, тактики MITRE и конкретные
+    рекомендации по защите.
 
 
-    Тема урока: **Финальный отчёт Malware Analyst**.'
-  bachelor: Практическое задание по теме «Финальный отчёт Malware Analyst». Аналитики
-    вредоносного ПО извлекают индикаторы компрометации, оценивают энтропию секций
-    и составляют отчёт для защиты.
-  master: Выполни задачу «Финальный отчёт Malware Analyst» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Artifact / Strings / Telemetry] ---> [ Статический триаж ] ---> [IOC +
-  вердикт]'
+    Без рекомендаций отчёт не помогает закрыть проблему.'
+  master: Реализуй задачу «Финальный отчёт Malware Analyst» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: report{} ---> missing required sections[]
 goal:
-  zero: 'В рамках темы «Финальный отчёт Malware Analyst»: Реализуй `triage_events(events:
-    list[dict]) -> dict` — посчитай количество событий по полю `''severity''` (верхний
-    регистр) и верни словарь `{''high_or_crit'': N, ''counts'': {...}}`.'
-  bachelor: 'Реализуй `triage_events(events: list[dict]) -> dict` — посчитай количество
-    событий по полю `''severity''` (верхний регистр) и верни словарь `{''high_or_crit'':
-    N, ''counts'': {...}}`.'
-  master: 'Реализуй `triage_events(events: list[dict]) -> dict` — посчитай количество
-    событий по полю `''severity''` (верхний регистр) и верни словарь `{''high_or_crit'':
-    N, ''counts'': {...}}`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `missing_report_fields(report: dict) -> list[str]` — верни отсортированный
+    список пустых или отсутствующих полей из `(''sha256'', ''iocs'', ''mitre'', ''recommendations'')`.'
+  bachelor: 'Реализуй `missing_report_fields(report: dict) -> list[str]` — верни отсортированный
+    список пустых или отсутствующих полей из `(''sha256'', ''iocs'', ''mitre'', ''recommendations'')`.'
+  master: 'Реализуй `missing_report_fields(report: dict) -> list[str]` — верни отсортированный
+    список пустых или отсутствующих полей из `(''sha256'', ''iocs'', ''mitre'', ''recommendations'')`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: Энтропия Шеннона
-  def: Мера случайности байтов (0..8); высокая энтропия часто указывает на сжатие
-    или шифрование.
-- term: Триаж
-  def: Быстрая первичная оценка риска и приоритета подозрительного артефакта.
+- term: Финальный отчёт Malware Analyst
+  def: Проверка полноты финального отчёта аналитика.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Вычисли хэш SHA-256 и энтропию Шеннона для быстрой классификации образца."
-starter_code: "from collections import Counter\n\n\ndef triage_events(events: list[dict])\
-  \ -> dict:\n    # TODO: верни {'high_or_crit': N, 'counts': {...}}\n    return {'high_or_crit':\
-  \ 0, 'counts': {}}\n"
+- Проверяй `not report.get(k)`.
+starter_code: "REQ = ('sha256', 'iocs', 'mitre', 'recommendations')\n\n\ndef missing_report_fields(report:\
+  \ dict) -> list[str]:\n    # TODO: верни отсутствующие/пустые поля\n    return list(REQ)\n"
 blocks:
-  simple: 'Безопасный триаж подозрительных файлов начинается со статического анализа
-    метаданных, энтропии, хэшей и сетевых индикаторов без запуска файла. Тема урока:
-    «Финальный отчёт Malware Analyst».'
-  real_life: Аналитики вредоносного ПО извлекают индикаторы компрометации, оценивают
-    энтропию секций и составляют отчёт для защиты.
-  examples: "Пример:\n  Вычисли хэш SHA-256 и энтропию Шеннона для быстрой классификации\
-    \ образца."
+  simple: Хороший отчёт содержит хэш образца, список IoC, тактики MITRE и конкретные
+    рекомендации по защите.
+  real_life: Без рекомендаций отчёт не помогает закрыть проблему.
+  examples: "Пример:\n  required = {'sha256', 'iocs', 'mitre', 'recommendations'}"

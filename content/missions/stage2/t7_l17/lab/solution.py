@@ -1,6 +1,3 @@
-from pathlib import Path
-
-
-def is_safe_path(base_dir: str, rel_path: str) -> bool:
-    # TODO: проверь, что (Path(base_dir) / rel_path).resolve() внутри Path(base_dir).resolve()
+def allow_request(timestamps: list[float], now: float, window: float, limit: int) -> bool:
+    # TODO: проверь лимит запросов в окне window
     return False

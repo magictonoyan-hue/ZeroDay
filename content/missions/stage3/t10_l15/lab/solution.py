@@ -1,6 +1,6 @@
-from collections import Counter
+REQ = ('sha256', 'iocs', 'mitre', 'recommendations')
 
 
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def missing_report_fields(report: dict) -> list[str]:
+    # TODO: верни отсутствующие/пустые поля
+    return list(REQ)

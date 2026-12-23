@@ -1,6 +1,5 @@
-from collections import Counter
+PHASES = ['preparation', 'detection', 'containment', 'eradication', 'recovery', 'lessons_learned']
 
 
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def next_ir_phase(phase: str):
+    return None

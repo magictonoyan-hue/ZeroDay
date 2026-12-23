@@ -1,3 +1,3 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+def parse_elf_header(hdr: bytes):
+    # TODO: верни {'bits': 32|64, 'endian': 'LE'|'BE'} или None
+    return None

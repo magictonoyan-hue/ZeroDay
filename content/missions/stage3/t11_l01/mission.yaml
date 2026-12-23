@@ -3,53 +3,42 @@ number: 206
 tier: 3
 stage: 11
 title: 'Изоляция Docker: namespaces/cgroups'
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Проверка включённой изоляции namespaces/cgroups контейнера.
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: Docker изолирует процессы через namespaces (свой PID/сеть/FS) и ограничивает
+    ресурсы через cgroups (CPU/RAM).
+  bachelor: 'Docker изолирует процессы через namespaces (свой PID/сеть/FS) и ограничивает
+    ресурсы через cgroups (CPU/RAM).
 
 
-    Тема урока: **Изоляция Docker: namespaces/cgroups**.'
-  bachelor: 'Практическое задание по теме «Изоляция Docker: namespaces/cgroups». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.'
-  master: 'Выполни задачу «Изоляция Docker: namespaces/cgroups» чисто и с учётом граничных
-    условий (`verify.py`).'
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Без лимитов памяти один сбойный контейнер может уронить весь хост.'
+  master: 'Реализуй задачу «Изоляция Docker: namespaces/cgroups» чисто, оптимально
+    и с учётом граничных случаев.'
+diagram: container ---> [namespaces + cgroups] ---> isolated
 goal:
-  zero: 'В рамках темы «Изоляция Docker: namespaces/cgroups»: Реализуй `audit_dockerfile(text:
-    str) -> list[str]` — найди проблемы: верни `''ROOT_USER''` если нет строки `USER
-    `, и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_isolated(privileged: bool, host_network: bool, mem_limit_mb:
+    int) -> bool`.'
+  bachelor: 'Реализуй `is_isolated(privileged: bool, host_network: bool, mem_limit_mb:
+    int) -> bool`.'
+  master: 'Реализуй `is_isolated(privileged: bool, host_network: bool, mem_limit_mb:
+    int) -> bool`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Изоляция Docker
+  def: Проверка включённой изоляции namespaces/cgroups контейнера.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Все три параметра должны быть безопасны.
+starter_code: "def is_isolated(privileged: bool, host_network: bool, mem_limit_mb:\
+  \ int) -> bool:\n    return False\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Изоляция Docker: namespaces/cgroups».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: Docker изолирует процессы через namespaces (свой PID/сеть/FS) и ограничивает
+    ресурсы через cgroups (CPU/RAM).
+  real_life: Без лимитов памяти один сбойный контейнер может уронить весь хост.
+  examples: "Пример:\n  mem_limit > 0 and not host_network and not privileged"

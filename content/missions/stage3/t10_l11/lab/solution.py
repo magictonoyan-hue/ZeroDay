@@ -1,3 +1,6 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+KEYS = ('/etc/cron', '/etc/systemd', '.bashrc')
+
+
+def persistence_hits(paths: list[str]) -> list[str]:
+    # TODO: верни пути автозапуска
+    return []

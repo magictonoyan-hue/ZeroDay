@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Элемент найден', 'passed': mod.binary_search([1, 3, 5, 7, 9], 7) == 3, 'message': 'Ожидался индекс 3'})
-    checks.append({'name': 'Элемент отсутствует', 'passed': mod.binary_search([1, 3, 5], 4) == -1, 'message': 'Ожидался -1'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Пустой список', 'passed': mod.binary_search([], 1) == -1, 'message': 'Ожидался -1'})
+    checks.append({'name':'dict/binary/nested','passed': mod.classify_complexity('dict_lookup')=='O(1)' and mod.classify_complexity('binary_search')=='O(log n)' and mod.classify_complexity('nested_loops')=='O(n^2)', 'message':'Проверь таблицу'})
+    checks.append({'name':'unknown','passed': mod.classify_complexity('foo')=='UNKNOWN', 'message':'Ожидалось UNKNOWN'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

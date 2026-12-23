@@ -3,56 +3,42 @@ number: 244
 tier: 3
 stage: 13
 title: '[RED] SSRF к внутренним сервисам'
-summary: Веб/API · [BLUE] allowlist доменов и блокировка private IP.
+summary: '[BLUE защита] Проверка allowlist против SSRF к внутренним сервисам.'
 xp: 320
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
+  zero: Запрет только `127.0.0.1` ненадёжен. Всегда проверяй разрешённый белый список
+    (allowlist) и явно блокируй loopback/metadata адреса.
+  bachelor: 'Запрет только `127.0.0.1` ненадёжен. Всегда проверяй разрешённый белый
+    список (allowlist) и явно блокируй loopback/metadata адреса.
 
 
-    Тема урока: **[RED] SSRF к внутренним сервисам**.'
-  bachelor: Практическое задание по теме «[RED] SSRF к внутренним сервисам». Инженер
-    безопасности проверяет пути файлов на выход за корень (`Path Traversal`), контролирует
-    списки разрешённых хостов (против `SSRF`), отслеживает повтор `nonce` и находит
-    секреты в логах.
-  master: Выполни задачу «[RED] SSRF к внутренним сервисам» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Threat Scenario] ---> [ Защитная валидация / Аудит ] ---> [Угроза нейтрализована]'
+    Защита облачных метаданных (`169.254.169.254`).'
+  master: Реализуй задачу «[RED] SSRF к внутренним сервисам» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: host ---> allowlist & not internal ---> ALLOW/DENY
 goal:
-  zero: 'В рамках темы «[RED] SSRF к внутренним сервисам»: Реализуй `is_allowed_target(host:
-    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
-    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
-    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
-    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
-    пройти.'
+  zero: 'Реализуй `is_allowed_host(host: str, allowlist: set[str]) -> bool` — отклоняй
+    `127.0.0.1`, `localhost`, `169.254.169.254` и всё, чего нет в `allowlist`.'
+  bachelor: 'Реализуй `is_allowed_host(host: str, allowlist: set[str]) -> bool` —
+    отклоняй `127.0.0.1`, `localhost`, `169.254.169.254` и всё, чего нет в `allowlist`.'
+  master: 'Реализуй `is_allowed_host(host: str, allowlist: set[str]) -> bool` — отклоняй
+    `127.0.0.1`, `localhost`, `169.254.169.254` и всё, чего нет в `allowlist`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: Allowlist
-  def: 'Белый список: разрешено только то, что явно указано.'
-- term: Defense in Depth
-  def: Эшелонированная защита — несколько независимых слоёв контроля.
+- term: '[RED] SSRF к внутренним сервисам'
+  def: '[BLUE защита] Проверка allowlist против SSRF к внутренним сервисам.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного списка."
-starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
-  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
-  \ SSRF\n    return False\n"
+- Нормализуй к нижнему регистру.
+starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_host(host:\
+  \ str, allowlist: set[str]) -> bool:\n    return False\n"
 blocks:
-  simple: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
-    Тема урока: «[RED] SSRF к внутренним сервисам».'
-  real_life: Инженер безопасности проверяет пути файлов на выход за корень (`Path
-    Traversal`), контролирует списки разрешённых хостов (против `SSRF`), отслеживает
-    повтор `nonce` и находит секреты в логах.
-  examples: "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного\
-    \ списка."
+  simple: Запрет только `127.0.0.1` ненадёжен. Всегда проверяй разрешённый белый список
+    (allowlist) и явно блокируй loopback/metadata адреса.
+  real_life: Защита облачных метаданных (`169.254.169.254`).
+  examples: "Пример:\n  host not in BLOCKED and host in allowlist"

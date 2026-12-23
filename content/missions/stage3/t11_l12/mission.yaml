@@ -3,54 +3,42 @@ number: 217
 tier: 3
 stage: 11
 title: SBOM и аудит цепочки поставок
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Сравнение двух SBOM-списков (новые и удалённые пакеты).
 xp: 290
 kind: terminal
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: SBOM (Software Bill of Materials) — полный перечень библиотек внутри релиза.
+    Сравнение SBOM между версиями сразу показывает неожиданные зависимости.
+  bachelor: 'SBOM (Software Bill of Materials) — полный перечень библиотек внутри
+    релиза. Сравнение SBOM между версиями сразу показывает неожиданные зависимости.
 
 
-    Тема урока: **SBOM и аудит цепочки поставок**.'
-  bachelor: Практическое задание по теме «SBOM и аудит цепочки поставок». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «SBOM и аудит цепочки поставок» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Отслеживание изменений в цепочке поставок ПО.'
+  master: Реализуй задачу «SBOM и аудит цепочки поставок» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: sbom_old vs sbom_new ---> added / removed
 goal:
-  zero: 'В рамках темы «SBOM и аудит цепочки поставок»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `sbom_diff(old_pkgs: list[str], new_pkgs: list[str]) -> dict` —
+    верни `{''added'': sorted, ''removed'': sorted}`.'
+  bachelor: 'Реализуй `sbom_diff(old_pkgs: list[str], new_pkgs: list[str]) -> dict`
+    — верни `{''added'': sorted, ''removed'': sorted}`.'
+  master: 'Реализуй `sbom_diff(old_pkgs: list[str], new_pkgs: list[str]) -> dict`
+    — верни `{''added'': sorted, ''removed'': sorted}`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: SBOM и аудит цепочки поставок
+  def: Сравнение двух SBOM-списков (новые и удалённые пакеты).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Используй множества `set`.
+starter_code: "def sbom_diff(old_pkgs: list[str], new_pkgs: list[str]) -> dict:\n\
+  \    return {'added': [], 'removed': []}\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «SBOM и аудит цепочки поставок».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: SBOM (Software Bill of Materials) — полный перечень библиотек внутри релиза.
+    Сравнение SBOM между версиями сразу показывает неожиданные зависимости.
+  real_life: Отслеживание изменений в цепочке поставок ПО.
+  examples: "Пример:\n  added = sorted(new - old)"

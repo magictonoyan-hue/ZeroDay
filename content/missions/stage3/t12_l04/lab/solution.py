@@ -1,6 +1,5 @@
-from collections import Counter
+from collections import defaultdict
 
 
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def find_brute_success(events: list[tuple[str, str]], min_fails: int = 3) -> list[str]:
+    return []

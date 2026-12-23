@@ -1,3 +1,2 @@
-def audit_dockerfile(text: str) -> list[str]:
-    # TODO: проверь наличие USER и отсутствие :latest в FROM
-    return []
+def release_gate(non_root: bool, read_only: bool, critical_cves: int, signed: bool) -> dict:
+    return {'deploy': False, 'blockers': []}

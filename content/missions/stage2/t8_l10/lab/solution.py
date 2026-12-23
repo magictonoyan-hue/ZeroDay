@@ -1,3 +1,6 @@
-def has_reused_nonce(nonces: list[str]) -> bool:
-    # TODO: верни True при наличии повтора nonce
-    return False
+import secrets
+
+
+def csprng_key(num_bytes: int = 32) -> bytes:
+    # TODO: верни криптостойкий ключ >= 16 байт
+    return b''

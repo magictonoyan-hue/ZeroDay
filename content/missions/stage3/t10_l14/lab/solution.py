@@ -1,3 +1,3 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+def clean_iocs(raw: list[str]) -> list[str]:
+    # TODO: очисти, убери дубли, отсортируй
+    return []

@@ -1,7 +1,6 @@
-import math
-from collections import Counter
+BRANCHES = {'je', 'jne', 'jg', 'jl', 'ja', 'jb'}
 
 
-def shannon_entropy(data: bytes) -> float:
-    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))
-    return -1.0
+def asm_complexity(insns: list[str]) -> int:
+    # TODO: 1 + количество условных переходов
+    return 1

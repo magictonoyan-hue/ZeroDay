@@ -3,49 +3,42 @@ number: 183
 tier: 3
 stage: 9
 title: '[TOOL] Динамический анализ в GDB'
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Разбор строки значений регистров из вывода отладчика GDB.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: В GDB команда `info registers` выводит текущие значения `rax`, `rbx`, `rsp`,
+    `rip` в шестнадцатеричном формате.
+  bachelor: 'В GDB команда `info registers` выводит текущие значения `rax`, `rbx`,
+    `rsp`, `rip` в шестнадцатеричном формате.
 
 
-    Тема урока: **[TOOL] Динамический анализ в GDB**.'
-  bachelor: Практическое задание по теме «[TOOL] Динамический анализ в GDB». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «[TOOL] Динамический анализ в GDB» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Анализ состояния программы в момент точки останова.'
+  master: Реализуй задачу «[TOOL] Динамический анализ в GDB» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: info registers ---> dict[str, int]
 goal:
-  zero: 'В рамках темы «[TOOL] Динамический анализ в GDB»: Реализуй `shannon_entropy(data:
-    bytes) -> float` — вычисли энтропию Шеннона (в битах на байт, от `0.0` до `8.0`).'
-  bachelor: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`).'
-  master: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `parse_gdb_regs(text: str) -> dict[str, int]` — распарси строки
+    вида `reg 0xHEX`.'
+  bachelor: 'Реализуй `parse_gdb_regs(text: str) -> dict[str, int]` — распарси строки
+    вида `reg 0xHEX`.'
+  master: 'Реализуй `parse_gdb_regs(text: str) -> dict[str, int]` — распарси строки
+    вида `reg 0xHEX`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: '[TOOL] Динамический анализ в GDB'
+  def: Разбор строки значений регистров из вывода отладчика GDB.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "import math\nfrom collections import Counter\n\n\ndef shannon_entropy(data:\
-  \ bytes) -> float:\n    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))\n\
-  \    return -1.0\n"
+- Используй `int(val, 16)`.
+starter_code: "def parse_gdb_regs(text: str) -> dict[str, int]:\n    # TODO: распарси\
+  \ строки вида 'rax 0x10'\n    return {}\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «[TOOL] Динамический анализ
-    в GDB».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: В GDB команда `info registers` выводит текущие значения `rax`, `rbx`, `rsp`,
+    `rip` в шестнадцатеричном формате.
+  real_life: Анализ состояния программы в момент точки останова.
+  examples: "Пример:\n  'rax 0x10\\nrip 0x401000' -> {'rax': 16, 'rip': 4198400}"

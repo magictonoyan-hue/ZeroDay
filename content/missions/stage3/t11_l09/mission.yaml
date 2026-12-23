@@ -3,54 +3,41 @@ number: 214
 tier: 3
 stage: 11
 title: RBAC и ServiceAccounts
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Обнаружение опасного wildcard '*' в Kubernetes RBAC.
 xp: 290
 kind: terminal
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: 'Роль RBAC с `verbs: [''*'']` или `resources: [''*'']` нарушает принцип минимальных
+    привилегий.'
+  bachelor: 'Роль RBAC с `verbs: [''*'']` или `resources: [''*'']` нарушает принцип
+    минимальных привилегий.
 
 
-    Тема урока: **RBAC и ServiceAccounts**.'
-  bachelor: Практическое задание по теме «RBAC и ServiceAccounts». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «RBAC и ServiceAccounts» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Аудит кластеров Kubernetes всегда начинает поиск именно с wildcard-правил.'
+  master: Реализуй задачу «RBAC и ServiceAccounts» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: RBAC rule ---> wildcard check
 goal:
-  zero: 'В рамках темы «RBAC и ServiceAccounts»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `has_wildcard_rbac(rules: list[dict]) -> bool` — верни `True`, если
+    хотя бы в одном правиле `''*''` есть в `verbs` или `resources`.'
+  bachelor: 'Реализуй `has_wildcard_rbac(rules: list[dict]) -> bool` — верни `True`,
+    если хотя бы в одном правиле `''*''` есть в `verbs` или `resources`.'
+  master: 'Реализуй `has_wildcard_rbac(rules: list[dict]) -> bool` — верни `True`,
+    если хотя бы в одном правиле `''*''` есть в `verbs` или `resources`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: RBAC и ServiceAccounts
+  def: Обнаружение опасного wildcard '*' в Kubernetes RBAC.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Используй `any(...)`.
+starter_code: "def has_wildcard_rbac(rules: list[dict]) -> bool:\n    return False\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «RBAC и ServiceAccounts».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: 'Роль RBAC с `verbs: [''*'']` или `resources: [''*'']` нарушает принцип
+    минимальных привилегий.'
+  real_life: Аудит кластеров Kubernetes всегда начинает поиск именно с wildcard-правил.
+  examples: "Пример:\n  '*' in verbs or '*' in resources"

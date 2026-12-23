@@ -1,3 +1,3 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+def coverage_pct(covered: set[int], total_blocks: int) -> float:
+    # TODO: верни процент покрытия
+    return 0.0

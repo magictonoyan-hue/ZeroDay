@@ -1,6 +1,3 @@
-from pathlib import Path
-
-
-def is_safe_path(base_dir: str, rel_path: str) -> bool:
-    # TODO: проверь, что (Path(base_dir) / rel_path).resolve() внутри Path(base_dir).resolve()
+def can_read_doc(user_id: int, role: str, doc_owner_id: int) -> bool:
+    # TODO: проверка владения документом
     return False

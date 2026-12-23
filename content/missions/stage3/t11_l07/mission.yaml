@@ -3,53 +3,43 @@ number: 212
 tier: 3
 stage: 11
 title: Сетевые политики контейнеров
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Проверка политики Kubernetes NetworkPolicy (default-deny).
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: По умолчанию все поды в Kubernetes могут общаться друг с другом. Политика
+    `default-deny` запрещает весь лишний трафик, кроме явно разрешённого.
+  bachelor: 'По умолчанию все поды в Kubernetes могут общаться друг с другом. Политика
+    `default-deny` запрещает весь лишний трафик, кроме явно разрешённого.
 
 
-    Тема урока: **Сетевые политики контейнеров**.'
-  bachelor: Практическое задание по теме «Сетевые политики контейнеров». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «Сетевые политики контейнеров» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Ограничение бокового перемещения (lateral movement) внутри кластера.'
+  master: Реализуй задачу «Сетевые политики контейнеров» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: NetworkPolicy ---> default-deny Ingress?
 goal:
-  zero: 'В рамках темы «Сетевые политики контейнеров»: Реализуй `audit_dockerfile(text:
-    str) -> list[str]` — найди проблемы: верни `''ROOT_USER''` если нет строки `USER
-    `, и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_default_deny_ingress(policy: dict) -> bool` — проверь, что `''Ingress''`
+    есть в `policy.get(''policyTypes'', [])` и `policy.get(''ingress'')` пусто/None.'
+  bachelor: 'Реализуй `is_default_deny_ingress(policy: dict) -> bool` — проверь, что
+    `''Ingress''` есть в `policy.get(''policyTypes'', [])` и `policy.get(''ingress'')`
+    пусто/None.'
+  master: 'Реализуй `is_default_deny_ingress(policy: dict) -> bool` — проверь, что
+    `''Ingress''` есть в `policy.get(''policyTypes'', [])` и `policy.get(''ingress'')`
+    пусто/None.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Сетевые политики контейнеров
+  def: Проверка политики Kubernetes NetworkPolicy (default-deny).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Проверяй оба поля.
+starter_code: "def is_default_deny_ingress(policy: dict) -> bool:\n    return False\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Сетевые политики контейнеров».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: По умолчанию все поды в Kubernetes могут общаться друг с другом. Политика
+    `default-deny` запрещает весь лишний трафик, кроме явно разрешённого.
+  real_life: Ограничение бокового перемещения (lateral movement) внутри кластера.
+  examples: "Пример:\n  'Ingress' in policyTypes and not ingress_rules"

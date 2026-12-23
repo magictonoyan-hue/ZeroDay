@@ -1,3 +1,3 @@
-def has_reused_nonce(nonces: list[str]) -> bool:
-    # TODO: верни True при наличии повтора nonce
+def is_allowed_sig_alg(alg: str) -> bool:
+    # TODO: разрешить только современные алгоритмы подписи
     return False

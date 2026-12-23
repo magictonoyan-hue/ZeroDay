@@ -1,0 +1,46 @@
+id: t5_l07
+number: 86
+tier: 2
+stage: 5
+title: 'Основы языка C: типы и указатели'
+summary: Симуляция указателей и разыменования в таблице памяти.
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Указатель в C — это переменная, которая хранит **адрес** другой переменной
+    в памяти, а не само значение.
+  bachelor: 'Указатель в C — это переменная, которая хранит **адрес** другой переменной
+    в памяти, а не само значение.
+
+
+    Неправильная проверка указателя (`NULL`) приводит к падению `Segmentation fault`
+    (SIGSEGV).'
+  master: 'Реализуй задачу «Основы языка C: типы и указатели» чисто, оптимально и
+    с учётом граничных случаев.'
+diagram: ptr(0x100) ---> mem[0x100] == 42
+goal:
+  zero: 'Реализуй `deref(mem: dict[int, int], ptr: int | None) -> int` — верни `mem[ptr]`,
+    а если `ptr is None` или адреса нет в `mem`, выброси `ValueError`.'
+  bachelor: 'Реализуй `deref(mem: dict[int, int], ptr: int | None) -> int` — верни
+    `mem[ptr]`, а если `ptr is None` или адреса нет в `mem`, выброси `ValueError`.'
+  master: 'Реализуй `deref(mem: dict[int, int], ptr: int | None) -> int` — верни `mem[ptr]`,
+    а если `ptr is None` или адреса нет в `mem`, выброси `ValueError`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Основы языка C
+  def: Симуляция указателей и разыменования в таблице памяти.
+hints:
+- 'Проверь `if ptr is None or ptr not in mem: raise ValueError(...)`.'
+starter_code: "def deref(mem: dict[int, int], ptr):\n    # TODO: безопасное разыменование\
+  \ адреса\n    return 0\n"
+blocks:
+  simple: Указатель в C — это переменная, которая хранит **адрес** другой переменной
+    в памяти, а не само значение.
+  real_life: Неправильная проверка указателя (`NULL`) приводит к падению `Segmentation
+    fault` (SIGSEGV).
+  examples: "Пример:\n  if ptr is None: raise ValueError('NULL dereference')"

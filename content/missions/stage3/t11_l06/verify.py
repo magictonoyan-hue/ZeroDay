@@ -9,9 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Безопасный путь', 'passed': mod.is_safe_path('/tmp/lab', 'notes/a.txt') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Выход за пределы ../', 'passed': mod.is_safe_path('/tmp/lab', '../../etc/passwd') is False, 'message': 'Ожидался False'})
+    r = mod.find_plain_secrets({'API_TOKEN':'plain','DB_PASSWORD':'vault:db','APP_NAME':'x'})
+    checks.append({'name':'Plain secret найден','passed': r==['API_TOKEN'], 'message':f'Получено: {r!r}'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

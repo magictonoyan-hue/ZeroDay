@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Сбалансировано', 'passed': mod.is_balanced('({[]})') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Нарушен порядок', 'passed': mod.is_balanced('([)]') is False, 'message': 'Ожидался False'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Лишняя открывающая', 'passed': mod.is_balanced('((') is False, 'message': 'Ожидался False'})
+    checks.append({'name':'Base rate fallacy','passed': abs(mod.bayes_alert_prob(0.01, 0.95, 0.05) - 0.161) < 0.002, 'message':'Ожидалось ~0.161'})
+    checks.append({'name':'Zero denominator','passed': mod.bayes_alert_prob(0.0, 0.9, 0.0)==0.0, 'message':'Ожидалось 0.0'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

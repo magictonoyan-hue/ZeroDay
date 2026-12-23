@@ -1,6 +1,6 @@
-from collections import deque
+import heapq
 
 
-def can_reach(graph: dict[str, list[str]], start: str, goal: str) -> bool:
-    # TODO: BFS поиск пути из start в goal
-    return False
+def top_k_alerts(alerts: list[tuple[int, str]], k: int) -> list[str]:
+    # TODO: верни названия k алертов с наибольшим score
+    return []

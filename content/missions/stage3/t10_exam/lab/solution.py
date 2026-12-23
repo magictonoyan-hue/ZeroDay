@@ -1,7 +1,6 @@
-import math
-from collections import Counter
+import hashlib
 
 
-def shannon_entropy(data: bytes) -> float:
-    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))
-    return -1.0
+def static_triage(data: bytes, patterns: list[bytes]) -> dict:
+    # TODO: верни {'sha256': ..., 'size': ..., 'hits': ...}
+    return {}

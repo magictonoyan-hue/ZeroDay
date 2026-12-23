@@ -1,0 +1,45 @@
+id: t5_l18
+number: 97
+tier: 2
+stage: 5
+title: Состояние гонки и атомики
+summary: Выявление TOCTOU (Time-of-Check to Time-of-Use) в журнале событий.
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Состояние гонки TOCTOU возникает, когда между проверкой прав (`CHECK`) и использованием
+    файла (`USE`) файл успели подменить (`SWAP`).
+  bachelor: 'Состояние гонки TOCTOU возникает, когда между проверкой прав (`CHECK`)
+    и использованием файла (`USE`) файл успели подменить (`SWAP`).
+
+
+    Одна из классических ошибок безопасности при работе с временными файлами в `/tmp`.'
+  master: Реализуй задачу «Состояние гонки и атомики» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: CHECK ---> SWAP (подмена!) ---> USE  ==> RACE
+goal:
+  zero: 'Реализуй `detect_toctou(events: list[str]) -> bool` — верни `True`, если
+    между `''CHECK''` и следующим `''USE''` встречается `''SWAP''`.'
+  bachelor: 'Реализуй `detect_toctou(events: list[str]) -> bool` — верни `True`, если
+    между `''CHECK''` и следующим `''USE''` встречается `''SWAP''`.'
+  master: 'Реализуй `detect_toctou(events: list[str]) -> bool` — верни `True`, если
+    между `''CHECK''` и следующим `''USE''` встречается `''SWAP''`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Состояние гонки и атомики
+  def: Выявление TOCTOU (Time-of-Check to Time-of-Use) в журнале событий.
+hints:
+- Держи состояние `checked` и `swapped`.
+starter_code: "def detect_toctou(events: list[str]) -> bool:\n    # TODO: True если\
+  \ было CHECK -> ... -> SWAP -> ... -> USE\n    return False\n"
+blocks:
+  simple: Состояние гонки TOCTOU возникает, когда между проверкой прав (`CHECK`) и
+    использованием файла (`USE`) файл успели подменить (`SWAP`).
+  real_life: Одна из классических ошибок безопасности при работе с временными файлами
+    в `/tmp`.
+  examples: "Пример:\n  ['CHECK', 'SWAP', 'USE'] -> уязвимость TOCTOU!"

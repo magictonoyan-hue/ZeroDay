@@ -1,3 +1,6 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+import hashlib
+
+
+def file_passport(data: bytes) -> dict:
+    # TODO: верни {'size': ..., 'sha256': ...}
+    return {}

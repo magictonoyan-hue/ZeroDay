@@ -3,56 +3,47 @@ number: 136
 tier: 2
 stage: 7
 title: 'JWT: подпись, exp, aud, ротация'
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Проверка обязательных claim-полей JWT (alg, exp, aud).
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: 'JWT нужно проверять полностью: алгоритм не должен быть `''none''`, срок `exp`
+    не истёк, а аудитория `aud` совпадает с нашим сервисом.'
+  bachelor: 'JWT нужно проверять полностью: алгоритм не должен быть `''none''`, срок
+    `exp` не истёк, а аудитория `aud` совпадает с нашим сервисом.
 
 
-    Тема урока: **JWT: подпись, exp, aud, ротация**.'
-  bachelor: 'Практическое задание по теме «JWT: подпись, exp, aud, ротация». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.'
-  master: 'Выполни задачу «JWT: подпись, exp, aud, ротация» чисто и с учётом граничных
-    условий (`verify.py`).'
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Пропуск проверки `exp` или `alg == ''none''` — классические критические ошибки
+    аутентификации.'
+  master: 'Реализуй задачу «JWT: подпись, exp, aud, ротация» чисто, оптимально и с
+    учётом граничных случаев.'
+diagram: JWT claims ---> [alg, exp, aud] ---> VALID / REJECT
 goal:
-  zero: 'В рамках темы «JWT: подпись, exp, aud, ротация»: Реализуй `is_allowed_target(host:
-    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
-    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
-    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
-    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
-    пройти.'
+  zero: 'Реализуй `validate_jwt_claims(alg: str, claims: dict, now: int, expected_aud:
+    str) -> bool` — `alg` только `''HS256''` или `''RS256''`, `claims.get(''exp'',
+    0) > now`, `claims.get(''aud'') == expected_aud`.'
+  bachelor: 'Реализуй `validate_jwt_claims(alg: str, claims: dict, now: int, expected_aud:
+    str) -> bool` — `alg` только `''HS256''` или `''RS256''`, `claims.get(''exp'',
+    0) > now`, `claims.get(''aud'') == expected_aud`.'
+  master: 'Реализуй `validate_jwt_claims(alg: str, claims: dict, now: int, expected_aud:
+    str) -> bool` — `alg` только `''HS256''` или `''RS256''`, `claims.get(''exp'',
+    0) > now`, `claims.get(''aud'') == expected_aud`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: JWT
+  def: Проверка обязательных claim-полей JWT (alg, exp, aud).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
-  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
-  \ SSRF\n    return False\n"
+- Все три проверки должны быть `True`.
+starter_code: "def validate_jwt_claims(alg: str, claims: dict, now: int, expected_aud:\
+  \ str) -> bool:\n    # TODO: проверь alg, exp и aud\n    return False\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «JWT: подпись, exp,
-    aud, ротация».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: 'JWT нужно проверять полностью: алгоритм не должен быть `''none''`, срок
+    `exp` не истёк, а аудитория `aud` совпадает с нашим сервисом.'
+  real_life: Пропуск проверки `exp` или `alg == 'none'` — классические критические
+    ошибки аутентификации.
+  examples: "Пример:\n  alg == 'HS256' and exp > now and aud == expected_aud"

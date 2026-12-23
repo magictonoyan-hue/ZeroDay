@@ -3,58 +3,43 @@ number: 222
 tier: 3
 stage: 12
 title: Процесс реагирования на инциденты
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Упорядочивание этапов реагирования на инцидент (NIST IR).
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: 'Реагирование на инцидент идёт по чёткому циклу: `preparation` → `detection`
+    → `containment` → `eradication` → `recovery` → `lessons_learned`.'
+  bachelor: 'Реагирование на инцидент идёт по чёткому циклу: `preparation` → `detection`
+    → `containment` → `eradication` → `recovery` → `lessons_learned`.
 
 
-    Тема урока: **Процесс реагирования на инциденты**.'
-  bachelor: Практическое задание по теме «Процесс реагирования на инциденты». Команда
-    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
-    чёткие рекомендации.
-  master: Выполни задачу «Процесс реагирования на инциденты» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Помогает не паниковать во время аварии и не уничтожить улики.'
+  master: Реализуй задачу «Процесс реагирования на инциденты» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: prep -> detect -> contain -> eradicate -> recover -> lessons
 goal:
-  zero: 'В рамках темы «Процесс реагирования на инциденты»: Реализуй `triage_events(events:
-    list[dict]) -> dict` — посчитай количество событий по полю `''severity''` (верхний
-    регистр) и верни словарь `{''high_or_crit'': N, ''counts'': {...}}`.'
-  bachelor: 'Реализуй `triage_events(events: list[dict]) -> dict` — посчитай количество
-    событий по полю `''severity''` (верхний регистр) и верни словарь `{''high_or_crit'':
-    N, ''counts'': {...}}`.'
-  master: 'Реализуй `triage_events(events: list[dict]) -> dict` — посчитай количество
-    событий по полю `''severity''` (верхний регистр) и верни словарь `{''high_or_crit'':
-    N, ''counts'': {...}}`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `next_ir_phase(phase: str) -> str | None` — верни следующую фазу
+    цикла NIST IR (для `''lessons_learned''` или неизвестной верни `None`).'
+  bachelor: 'Реализуй `next_ir_phase(phase: str) -> str | None` — верни следующую
+    фазу цикла NIST IR (для `''lessons_learned''` или неизвестной верни `None`).'
+  master: 'Реализуй `next_ir_phase(phase: str) -> str | None` — верни следующую фазу
+    цикла NIST IR (для `''lessons_learned''` или неизвестной верни `None`).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Процесс реагирования на инциденты
+  def: Упорядочивание этапов реагирования на инцидент (NIST IR).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "from collections import Counter\n\n\ndef triage_events(events: list[dict])\
-  \ -> dict:\n    # TODO: верни {'high_or_crit': N, 'counts': {...}}\n    return {'high_or_crit':\
-  \ 0, 'counts': {}}\n"
+- Используй список `PHASES` и `.index()`.
+starter_code: "PHASES = ['preparation', 'detection', 'containment', 'eradication',\
+  \ 'recovery', 'lessons_learned']\n\n\ndef next_ir_phase(phase: str):\n    return\
+  \ None\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Процесс реагирования на инциденты».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: 'Реагирование на инцидент идёт по чёткому циклу: `preparation` → `detection`
+    → `containment` → `eradication` → `recovery` → `lessons_learned`.'
+  real_life: Помогает не паниковать во время аварии и не уничтожить улики.
+  examples: "Пример:\n  next_phase('detection') -> 'containment'"

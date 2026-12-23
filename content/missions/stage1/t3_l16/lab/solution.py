@@ -1,3 +1,6 @@
-def binary_search(arr: list[int], target: int) -> int:
-    # TODO: реализуй бинарный поиск за O(log n)
-    return -1
+import math
+
+
+def password_entropy(length: int, alphabet_size: int) -> float:
+    # TODO: верни энтропию пароля в битах
+    return 0.0

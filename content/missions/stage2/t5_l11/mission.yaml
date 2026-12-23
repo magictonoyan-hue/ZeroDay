@@ -1,0 +1,46 @@
+id: t5_l11
+number: 90
+tier: 2
+stage: 5
+title: Утечки памяти и Valgrind
+summary: Детектор double-free (аналог проверки Valgrind/ASan).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Повторное освобождение уже освобождённого указателя (`double free`) повреждает
+    структуры кучи и может привести к критической уязвимости.
+  bachelor: 'Повторное освобождение уже освобождённого указателя (`double free`) повреждает
+    структуры кучи и может привести к критической уязвимости.
+
+
+    Инструменты Valgrind и ASan запускают в CI, чтобы автоматически ловить утечки
+    и double-free до релиза.'
+  master: Реализуй задачу «Утечки памяти и Valgrind» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: ALLOC 1 -> FREE 1 -> FREE 1  ===> DOUBLE FREE!
+goal:
+  zero: 'Реализуй `has_double_free(ops: list[tuple[str, int]]) -> bool` для последовательности
+    `(''ALLOC'', id)` и `(''FREE'', id)`.'
+  bachelor: 'Реализуй `has_double_free(ops: list[tuple[str, int]]) -> bool` для последовательности
+    `(''ALLOC'', id)` и `(''FREE'', id)`.'
+  master: 'Реализуй `has_double_free(ops: list[tuple[str, int]]) -> bool` для последовательности
+    `(''ALLOC'', id)` и `(''FREE'', id)`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Утечки памяти и Valgrind
+  def: Детектор double-free (аналог проверки Valgrind/ASan).
+hints:
+- Повторный `FREE` для `id`, которого нет в `live`, считается ошибкой.
+starter_code: "def has_double_free(ops: list[tuple[str, int]]) -> bool:\n    # TODO:\
+  \ True при повторном FREE одного и того же блока\n    return False\n"
+blocks:
+  simple: Повторное освобождение уже освобождённого указателя (`double free`) повреждает
+    структуры кучи и может привести к критической уязвимости.
+  real_life: Инструменты Valgrind и ASan запускают в CI, чтобы автоматически ловить
+    утечки и double-free до релиза.
+  examples: "Пример:\n  if pid in freed: return True"

@@ -1,3 +1,7 @@
-def has_reused_nonce(nonces: list[str]) -> bool:
-    # TODO: верни True при наличии повтора nonce
+import hashlib
+import hmac
+
+
+def verify_sha256(data: bytes, expected_hex: str) -> bool:
+    # TODO: проверь SHA-256 дайджест
     return False

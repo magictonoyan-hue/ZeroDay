@@ -9,9 +9,7 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Безопасный путь', 'passed': mod.is_safe_path('/tmp/lab', 'notes/a.txt') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Выход за пределы ../', 'passed': mod.is_safe_path('/tmp/lab', '../../etc/passwd') is False, 'message': 'Ожидался False'})
+    checks.append({'name':'cap_drop ALL','passed': mod.has_cap_drop_all({'cap_drop':['all']}) is True and mod.has_cap_drop_all({}) is False, 'message':'Проверь cap_drop'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

@@ -1,3 +1,2 @@
-def audit_dockerfile(text: str) -> list[str]:
-    # TODO: проверь наличие USER и отсутствие :latest в FROM
-    return []
+def is_safe_path_env(path_val: str) -> bool:
+    return False

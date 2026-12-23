@@ -1,7 +1,3 @@
-import math
-from collections import Counter
-
-
-def shannon_entropy(data: bytes) -> float:
-    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))
-    return -1.0
+def check_pie_enabled(checksec: dict) -> bool:
+    # TODO: проверь включён ли PIE
+    return False

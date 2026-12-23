@@ -1,0 +1,47 @@
+id: t6_l15
+number: 115
+tier: 2
+stage: 6
+title: SSH и безопасные туннели
+summary: Аудит конфигурации SSH (отключение root-логина и паролей).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Безопасный SSH-сервер запрещает прямой вход `root` (`PermitRootLogin no`)
+    и вход по паролю (`PasswordAuthentication no`) — только по ключам.
+  bachelor: 'Безопасный SSH-сервер запрещает прямой вход `root` (`PermitRootLogin
+    no`) и вход по паролю (`PasswordAuthentication no`) — только по ключам.
+
+
+    Базовый чек-лист hardening любого Linux-сервера.'
+  master: Реализуй задачу «SSH и безопасные туннели» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: sshd_config ---> audit ---> list of issues
+goal:
+  zero: 'Реализуй `audit_sshd(config: dict[str, str]) -> list[str]` — верни `''ROOT_LOGIN''`
+    если `PermitRootLogin != ''no''`, и `''PASSWORD_AUTH''` если `PasswordAuthentication
+    != ''no''` (отсортированно).'
+  bachelor: 'Реализуй `audit_sshd(config: dict[str, str]) -> list[str]` — верни `''ROOT_LOGIN''`
+    если `PermitRootLogin != ''no''`, и `''PASSWORD_AUTH''` если `PasswordAuthentication
+    != ''no''` (отсортированно).'
+  master: 'Реализуй `audit_sshd(config: dict[str, str]) -> list[str]` — верни `''ROOT_LOGIN''`
+    если `PermitRootLogin != ''no''`, и `''PASSWORD_AUTH''` если `PasswordAuthentication
+    != ''no''` (отсортированно).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: SSH и безопасные туннели
+  def: Аудит конфигурации SSH (отключение root-логина и паролей).
+hints:
+- Сравнивай значения в нижнем регистре.
+starter_code: "def audit_sshd(config: dict[str, str]) -> list[str]:\n    # TODO: проверь\
+  \ PermitRootLogin и PasswordAuthentication\n    return []\n"
+blocks:
+  simple: Безопасный SSH-сервер запрещает прямой вход `root` (`PermitRootLogin no`)
+    и вход по паролю (`PasswordAuthentication no`) — только по ключам.
+  real_life: Базовый чек-лист hardening любого Linux-сервера.
+  examples: "Пример:\n  PermitRootLogin no  +  PasswordAuthentication no"

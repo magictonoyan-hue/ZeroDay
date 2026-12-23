@@ -9,9 +9,7 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Безопасный путь', 'passed': mod.is_safe_path('/tmp/lab', 'notes/a.txt') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Выход за пределы ../', 'passed': mod.is_safe_path('/tmp/lab', '../../etc/passwd') is False, 'message': 'Ожидался False'})
+    checks.append({'name':'Безопасный и опасный SQL','passed': mod.is_safe_sql_call("cur.execute('SELECT * FROM u WHERE id=?', (i,))") is True and mod.is_safe_sql_call("cur.execute(f'SELECT {x}')") is False, 'message':'Проверь фильтр'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

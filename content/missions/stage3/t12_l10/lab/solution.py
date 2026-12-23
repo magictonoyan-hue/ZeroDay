@@ -1,6 +1,2 @@
-from collections import Counter
-
-
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def detection_metrics(y_true: list[bool], y_pred: list[bool]) -> dict:
+    return {'tp': 0, 'fp': 0, 'fn': 0}

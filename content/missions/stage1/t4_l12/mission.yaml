@@ -3,54 +3,47 @@ number: 75
 tier: 1
 stage: 4
 title: Транзакции и уровни изоляции
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Атомарный перевод средств внутри транзакции SQLite.
 xp: 190
 kind: code
-language: sql
-target_file: solution.sql
+language: python
+target_file: solution.py
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: 'Транзакция объединяет несколько операций в одно атомарное действие: либо
+    выполнятся ВСЕ, либо при ошибке откатится (`ROLLBACK`) всё сразу.'
+  bachelor: 'Транзакция объединяет несколько операций в одно атомарное действие: либо
+    выполнятся ВСЕ, либо при ошибке откатится (`ROLLBACK`) всё сразу.
 
 
-    Тема урока: **Транзакции и уровни изоляции**.'
-  bachelor: Практическое задание по теме «Транзакции и уровни изоляции». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.
-  master: Выполни задачу «Транзакции и уровни изоляции» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Без транзакций и проверок баланса возможны race conditions (double-spending) в
+    платежах и биллинге.'
+  master: Реализуй задачу «Транзакции и уровни изоляции» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: BEGIN -> debit A -> credit B -> COMMIT (или ROLLBACK)
 goal:
-  zero: 'В рамках темы «Транзакции и уровни изоляции»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: 'Реализуй `transfer(con, src: str, dst: str, amount: int) -> bool` — переведи
+    `amount` со счёта `src` на `dst` в таблице `accounts(name, balance)`. Если баланса
+    не хватает или `amount <= 0`, не меняй БД и верни `False`.'
+  bachelor: 'Реализуй `transfer(con, src: str, dst: str, amount: int) -> bool` — переведи
+    `amount` со счёта `src` на `dst` в таблице `accounts(name, balance)`. Если баланса
+    не хватает или `amount <= 0`, не меняй БД и верни `False`.'
+  master: 'Реализуй `transfer(con, src: str, dst: str, amount: int) -> bool` — переведи
+    `amount` со счёта `src` на `dst` в таблице `accounts(name, balance)`. Если баланса
+    не хватает или `amount <= 0`, не меняй БД и верни `False`.'
 checklist:
-- Прочитай теорию и разбор реального применения
-- Реализуй решение в `solution.sql`
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: Транзакции и уровни изоляции
+  def: Атомарный перевод средств внутри транзакции SQLite.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
-
-  '
+- Используй параметризованные запросы `?` и `con.rollback()` / проверку `bal < amount`.
+starter_code: "def transfer(con, src: str, dst: str, amount: int) -> bool:\n    #\
+  \ TODO: атомарный безопасный перевод между счетами\n    return False\n"
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «Транзакции и уровни изоляции».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: 'Транзакция объединяет несколько операций в одно атомарное действие: либо
+    выполнятся ВСЕ, либо при ошибке откатится (`ROLLBACK`) всё сразу.'
+  real_life: Без транзакций и проверок баланса возможны race conditions (double-spending)
+    в платежах и биллинге.
+  examples: "Пример:\n  with con:\n      con.execute('UPDATE ...')"

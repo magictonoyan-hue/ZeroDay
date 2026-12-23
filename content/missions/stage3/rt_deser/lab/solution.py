@@ -1,3 +1,5 @@
-def has_reused_nonce(nonces: list[str]) -> bool:
-    # TODO: верни True при наличии повтора nonce
-    return False
+PATTERNS = ('pickle.loads', 'marshal.loads', 'eval(')
+
+
+def find_unsafe_deser(code: str) -> list[str]:
+    return []

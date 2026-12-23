@@ -3,50 +3,44 @@ number: 188
 tier: 3
 stage: 9
 title: Отчёт бинарного аудитора
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Сводный отчёт бинарного hardening-аудита.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: Бинарный аудитор объединяет проверки PIE, NX, Canary и RELRO в одну оценку
+    защищённости.
+  bachelor: 'Бинарный аудитор объединяет проверки PIE, NX, Canary и RELRO в одну оценку
+    защищённости.
 
 
-    Тема урока: **Отчёт бинарного аудитора**.'
-  bachelor: Практическое задание по теме «Отчёт бинарного аудитора». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «Отчёт бинарного аудитора» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Инструмент `checksec` используется перед релизом системного ПО.'
+  master: Реализуй задачу «Отчёт бинарного аудитора» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: flags{} ---> checksec score (0..4) ---> PASS / WARN
 goal:
-  zero: 'В рамках темы «Отчёт бинарного аудитора»: Реализуй `safe_slice(buf: bytes,
-    offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
-    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
-  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
-    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`.'
-  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
-    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `hardening_score(flags: dict[str, bool]) -> dict` — верни `{''score'':
+    N, ''missing'': sorted_missing}` по ключам `(''PIE'', ''NX'', ''CANARY'', ''RELRO'')`.'
+  bachelor: 'Реализуй `hardening_score(flags: dict[str, bool]) -> dict` — верни `{''score'':
+    N, ''missing'': sorted_missing}` по ключам `(''PIE'', ''NX'', ''CANARY'', ''RELRO'')`.'
+  master: 'Реализуй `hardening_score(flags: dict[str, bool]) -> dict` — верни `{''score'':
+    N, ''missing'': sorted_missing}` по ключам `(''PIE'', ''NX'', ''CANARY'', ''RELRO'')`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: Отчёт бинарного аудитора
+  def: Сводный отчёт бинарного hardening-аудита.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
-  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+- Считай `missing` для каждого отсутствующего/ложного ключа.
+starter_code: "KEYS = ('PIE', 'NX', 'CANARY', 'RELRO')\n\n\ndef hardening_score(flags:\
+  \ dict[str, bool]) -> dict:\n    # TODO: верни {'score': int, 'missing': list[str]}\n\
+  \    return {'score': 0, 'missing': list(KEYS)}\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «Отчёт бинарного аудитора».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: Бинарный аудитор объединяет проверки PIE, NX, Canary и RELRO в одну оценку
+    защищённости.
+  real_life: Инструмент `checksec` используется перед релизом системного ПО.
+  examples: "Пример:\n  missing = [k for k in ('PIE','NX','CANARY','RELRO') if not\
+    \ flags.get(k)]"

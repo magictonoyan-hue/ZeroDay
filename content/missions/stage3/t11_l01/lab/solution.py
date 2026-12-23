@@ -1,3 +1,2 @@
-def audit_dockerfile(text: str) -> list[str]:
-    # TODO: проверь наличие USER и отсутствие :latest в FROM
-    return []
+def is_isolated(privileged: bool, host_network: bool, mem_limit_mb: int) -> bool:
+    return False

@@ -1,3 +1,3 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+def violates_wx(perms: str) -> bool:
+    # TODO: проверь нарушение W^X (одновременно w и x)
+    return False

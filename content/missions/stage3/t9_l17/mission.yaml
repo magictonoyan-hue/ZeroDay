@@ -3,50 +3,43 @@ number: 185
 tier: 3
 stage: 9
 title: Анализ сбоев и crash triage
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Дедупликация сбоев (crash triage) по верхней сигнатуре стека.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: Фаззер часто находит сотни одинаковых падений. Их группируют по первым функциям
+    в стек-трейсе.
+  bachelor: 'Фаззер часто находит сотни одинаковых падений. Их группируют по первым
+    функциям в стек-трейсе.
 
 
-    Тема урока: **Анализ сбоев и crash triage**.'
-  bachelor: Практическое задание по теме «Анализ сбоев и crash triage». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «Анализ сбоев и crash triage» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Позволяет команде сосредоточиться на уникальных багах, а не на 500 копиях одного.'
+  master: Реализуй задачу «Анализ сбоев и crash triage» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: crashes[] ---> group by top-2 frames ---> unique signatures
 goal:
-  zero: 'В рамках темы «Анализ сбоев и crash triage»: Реализуй `safe_slice(buf: bytes,
-    offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
-    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
-  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
-    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`.'
-  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
-    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `dedupe_crashes(traces: list[list[str]]) -> list[tuple[str, ...]]`
+    — верни уникальные кортежи из первых 2 фреймов (в порядке появления).'
+  bachelor: 'Реализуй `dedupe_crashes(traces: list[list[str]]) -> list[tuple[str,
+    ...]]` — верни уникальные кортежи из первых 2 фреймов (в порядке появления).'
+  master: 'Реализуй `dedupe_crashes(traces: list[list[str]]) -> list[tuple[str, ...]]`
+    — верни уникальные кортежи из первых 2 фреймов (в порядке появления).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: Анализ сбоев и crash triage
+  def: Дедупликация сбоев (crash triage) по верхней сигнатуре стека.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
-  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+- Пропускай пустые трассы.
+starter_code: "def dedupe_crashes(traces: list[list[str]]) -> list[tuple]:\n    #\
+  \ TODO: дедупликация по первым 2 фреймам\n    return []\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «Анализ сбоев и crash triage».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: Фаззер часто находит сотни одинаковых падений. Их группируют по первым функциям
+    в стек-трейсе.
+  real_life: Позволяет команде сосредоточиться на уникальных багах, а не на 500 копиях
+    одного.
+  examples: "Пример:\n  sig = tuple(frames[:3])"

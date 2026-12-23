@@ -1,12 +1,3 @@
-import hashlib
-import hmac
-
-
-def sign_hmac(key: bytes, msg: bytes) -> str:
-    # TODO: верни HMAC-SHA256 hex
-    return ''
-
-
-def verify_hmac(key: bytes, msg: bytes, sig: str) -> bool:
-    # TODO: сравни через hmac.compare_digest
-    return False
+def dh_shared(g: int, p: int, a_priv: int, b_priv: int) -> int:
+    # TODO: вычисли общий секрет Диффи–Хеллмана
+    return 0

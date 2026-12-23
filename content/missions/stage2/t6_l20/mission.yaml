@@ -1,0 +1,49 @@
+id: t6_l20
+number: 120
+tier: 2
+stage: 6
+title: Триаж сетевого инцидента
+summary: Приоритизация сетевого инцидента по числу аномалий.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Во время сетевого инцидента важно быстро присвоить уровень серьёзности (`LOW`,
+    `MEDIUM`, `HIGH`), чтобы распределить ресурсы команды.
+  bachelor: 'Во время сетевого инцидента важно быстро присвоить уровень серьёзности
+    (`LOW`, `MEDIUM`, `HIGH`), чтобы распределить ресурсы команды.
+
+
+    Триаж позволяет сначала остановить активную эксфильтрацию данных, а потом разбирать
+    фоновый шум.'
+  master: Реализуй задачу «Триаж сетевого инцидента» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: anomalies[] ---> triage_level ---> LOW / MEDIUM / HIGH
+goal:
+  zero: 'Реализуй `triage_network(port_scan: bool, arp_conflict: bool, exfil_mb: float)
+    -> str` — верни `''HIGH''` если `exfil_mb >= 100` или оба флага `True`; `''MEDIUM''`
+    если хотя бы один флаг `True` или `exfil_mb >= 10`; иначе `''LOW''`.'
+  bachelor: 'Реализуй `triage_network(port_scan: bool, arp_conflict: bool, exfil_mb:
+    float) -> str` — верни `''HIGH''` если `exfil_mb >= 100` или оба флага `True`;
+    `''MEDIUM''` если хотя бы один флаг `True` или `exfil_mb >= 10`; иначе `''LOW''`.'
+  master: 'Реализуй `triage_network(port_scan: bool, arp_conflict: bool, exfil_mb:
+    float) -> str` — верни `''HIGH''` если `exfil_mb >= 100` или оба флага `True`;
+    `''MEDIUM''` если хотя бы один флаг `True` или `exfil_mb >= 10`; иначе `''LOW''`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Триаж сетевого инцидента
+  def: Приоритизация сетевого инцидента по числу аномалий.
+hints:
+- Проверяй условия сверху вниз от `'HIGH'` к `'LOW'`.
+starter_code: "def triage_network(port_scan: bool, arp_conflict: bool, exfil_mb: float)\
+  \ -> str:\n    # TODO: верни HIGH, MEDIUM или LOW\n    return 'LOW'\n"
+blocks:
+  simple: Во время сетевого инцидента важно быстро присвоить уровень серьёзности (`LOW`,
+    `MEDIUM`, `HIGH`), чтобы распределить ресурсы команды.
+  real_life: Триаж позволяет сначала остановить активную эксфильтрацию данных, а потом
+    разбирать фоновый шум.
+  examples: "Пример:\n  score >= 5 -> HIGH; >= 2 -> MEDIUM; else LOW"

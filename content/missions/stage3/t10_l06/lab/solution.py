@@ -1,6 +1,3 @@
-from collections import Counter
-
-
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def defang_url(url: str) -> str:
+    # TODO: обезвредь URL для безопасного отчёта
+    return ''

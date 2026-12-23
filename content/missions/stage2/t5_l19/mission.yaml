@@ -1,0 +1,45 @@
+id: t5_l19
+number: 98
+tier: 2
+stage: 5
+title: Права, capabilities и seccomp
+summary: Проверка политики Linux capabilities (принцип минимальных привилегий).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Вместо полного `root` контейнерам и сервисам выдают только конкретные Linux
+    capabilities (например, `CAP_NET_BIND_SERVICE`).
+  bachelor: 'Вместо полного `root` контейнерам и сервисам выдают только конкретные
+    Linux capabilities (например, `CAP_NET_BIND_SERVICE`).
+
+
+    Выдача `CAP_SYS_ADMIN` почти равносильна полному root — её нужно избегать.'
+  master: Реализуй задачу «Права, capabilities и seccomp» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: caps[] ---> policy check ---> forbidden caps
+goal:
+  zero: 'Реализуй `forbidden_caps(caps: list[str]) -> list[str]` — верни отсортированный
+    список опасных capabilities из `{''CAP_SYS_ADMIN'', ''CAP_SYS_PTRACE'', ''CAP_SYS_MODULE''}`.'
+  bachelor: 'Реализуй `forbidden_caps(caps: list[str]) -> list[str]` — верни отсортированный
+    список опасных capabilities из `{''CAP_SYS_ADMIN'', ''CAP_SYS_PTRACE'', ''CAP_SYS_MODULE''}`.'
+  master: 'Реализуй `forbidden_caps(caps: list[str]) -> list[str]` — верни отсортированный
+    список опасных capabilities из `{''CAP_SYS_ADMIN'', ''CAP_SYS_PTRACE'', ''CAP_SYS_MODULE''}`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Права, capabilities и seccomp
+  def: Проверка политики Linux capabilities (принцип минимальных привилегий).
+hints:
+- Сравнивай в верхнем регистре.
+starter_code: "FORBIDDEN = {'CAP_SYS_ADMIN', 'CAP_SYS_PTRACE', 'CAP_SYS_MODULE'}\n\
+  \n\ndef forbidden_caps(caps: list[str]) -> list[str]:\n    # TODO: верни отсортированный\
+  \ список запрещённых capabilities\n    return []\n"
+blocks:
+  simple: Вместо полного `root` контейнерам и сервисам выдают только конкретные Linux
+    capabilities (например, `CAP_NET_BIND_SERVICE`).
+  real_life: Выдача `CAP_SYS_ADMIN` почти равносильна полному root — её нужно избегать.
+  examples: "Пример:\n  dangerous = {'CAP_SYS_ADMIN', 'CAP_SYS_PTRACE'}"

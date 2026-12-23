@@ -3,56 +3,41 @@ number: 224
 tier: 3
 stage: 12
 title: Таймлайн событий Linux
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Сборка хронологического таймлайна событий Linux.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: События из разных журналов нужно объединить и отсортировать по времени (ISO-8601),
+    чтобы увидеть реальный ход инцидента.
+  bachelor: 'События из разных журналов нужно объединить и отсортировать по времени
+    (ISO-8601), чтобы увидеть реальный ход инцидента.
 
 
-    Тема урока: **Таймлайн событий Linux**.'
-  bachelor: Практическое задание по теме «Таймлайн событий Linux». Команда реагирования
-    (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует чёткие рекомендации.
-  master: Выполни задачу «Таймлайн событий Linux» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Стартовая точка любого DFIR-расследования.'
+  master: Реализуй задачу «Таймлайн событий Linux» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: '[log_a, log_b] ---> sort by ts ---> timeline[]'
 goal:
-  zero: 'В рамках темы «Таймлайн событий Linux»: Реализуй `ip_in_cidr(ip: str, cidr:
-    str) -> bool` — проверь принадлежность IPv4-адреса подсети CIDR (при невалидном
-    вводе верни `False`).'
-  bachelor: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`).'
-  master: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
-    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`). Все проверки `[MASTER]`
-    должны пройти.'
+  zero: 'Реализуй `build_timeline(events: list[dict]) -> list[str]` — верни поле `''msg''`
+    событий, отсортированных по возрастанию поля `''ts''`.'
+  bachelor: 'Реализуй `build_timeline(events: list[dict]) -> list[str]` — верни поле
+    `''msg''` событий, отсортированных по возрастанию поля `''ts''`.'
+  master: 'Реализуй `build_timeline(events: list[dict]) -> list[str]` — верни поле
+    `''msg''` событий, отсортированных по возрастанию поля `''ts''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Таймлайн событий Linux
+  def: Сборка хронологического таймлайна событий Linux.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "import ipaddress\n\n\ndef ip_in_cidr(ip: str, cidr: str) -> bool:\n\
-  \    # TODO: используй ipaddress.ip_address и ip_network(strict=False)\n    return\
-  \ False\n"
+- 'Используй `sorted(events, key=lambda e: e[''ts''])`.'
+starter_code: "def build_timeline(events: list[dict]) -> list[str]:\n    return []\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Таймлайн событий Linux».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: События из разных журналов нужно объединить и отсортировать по времени (ISO-8601),
+    чтобы увидеть реальный ход инцидента.
+  real_life: Стартовая точка любого DFIR-расследования.
+  examples: "Пример:\n  sorted(events, key=lambda e: e['ts'])"

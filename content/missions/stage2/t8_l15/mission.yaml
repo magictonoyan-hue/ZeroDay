@@ -3,49 +3,46 @@ number: 162
 tier: 2
 stage: 8
 title: '[TOOL] Argon2id / scrypt для паролей'
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Медленное хэширование пароля через PBKDF2-HMAC-SHA256 с солью.
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: Для паролей обычного SHA-256 недостаточно — он слишком быстрый. Нужны KDF
+    вроде `Argon2id`, `scrypt` или `PBKDF2` с большим числом итераций и случайной
+    солью.
+  bachelor: 'Для паролей обычного SHA-256 недостаточно — он слишком быстрый. Нужны
+    KDF вроде `Argon2id`, `scrypt` или `PBKDF2` с большим числом итераций и случайной
+    солью.
 
 
-    Тема урока: **[TOOL] Argon2id / scrypt для паролей**.'
-  bachelor: Практическое задание по теме «[TOOL] Argon2id / scrypt для паролей». Инженеры
-    проверяют подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.
-  master: Выполни задачу «[TOOL] Argon2id / scrypt для паролей» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Стандартная защита базы пользователей от быстрого перебора при утечке.'
+  master: Реализуй задачу «[TOOL] Argon2id / scrypt для паролей» чисто, оптимально
+    и с учётом граничных случаев.
+diagram: (password, salt, iters) ---> PBKDF2 ---> derived key
 goal:
-  zero: 'В рамках темы «[TOOL] Argon2id / scrypt для паролей»: Реализуй `gcd(a: int,
-    b: int) -> int` (алгоритм Евклида) и `is_prime(n: int) -> bool`.'
-  bachelor: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
-    int) -> bool`.'
-  master: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
-    int) -> bool`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `derive_password_key(password: str, salt: bytes, iterations: int
+    = 100_000) -> str` через `hashlib.pbkdf2_hmac(''sha256'', ...)`.'
+  bachelor: 'Реализуй `derive_password_key(password: str, salt: bytes, iterations:
+    int = 100_000) -> str` через `hashlib.pbkdf2_hmac(''sha256'', ...)`.'
+  master: 'Реализуй `derive_password_key(password: str, salt: bytes, iterations: int
+    = 100_000) -> str` через `hashlib.pbkdf2_hmac(''sha256'', ...)`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: '[TOOL] Argon2id / scrypt для паролей'
+  def: Медленное хэширование пароля через PBKDF2-HMAC-SHA256 с солью.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "def gcd(a: int, b: int) -> int:\n    # TODO: алгоритм Евклида\n   \
-  \ return 0\n\n\ndef is_prime(n: int) -> bool:\n    # TODO: проверка простоты числа\n\
-  \    return False\n"
+- Кодируй `password` в UTF-8 и верни `.hex()`.
+starter_code: "import hashlib\n\n\ndef derive_password_key(password: str, salt: bytes,\
+  \ iterations: int = 100_000) -> str:\n    # TODO: PBKDF2-HMAC-SHA256 -> hex\n  \
+  \  return ''\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «[TOOL] Argon2id
-    / scrypt для паролей».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: Для паролей обычного SHA-256 недостаточно — он слишком быстрый. Нужны KDF
+    вроде `Argon2id`, `scrypt` или `PBKDF2` с большим числом итераций и случайной
+    солью.
+  real_life: Стандартная защита базы пользователей от быстрого перебора при утечке.
+  examples: "Пример:\n  hashlib.pbkdf2_hmac('sha256', pwd, salt, 100_000).hex()"

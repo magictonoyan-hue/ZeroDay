@@ -1,6 +1,3 @@
-from collections import Counter
-
-
-def triage_events(events: list[dict]) -> dict:
-    # TODO: верни {'high_or_crit': N, 'counts': {...}}
-    return {'high_or_crit': 0, 'counts': {}}
+def is_periodic(timestamps: list[float], tol: float = 1.0) -> bool:
+    # TODO: проверь регулярность интервалов
+    return False

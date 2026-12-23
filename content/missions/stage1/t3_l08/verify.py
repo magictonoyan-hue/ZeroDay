@@ -9,10 +9,9 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    g = {'A': ['B', 'C'], 'B': ['D'], 'C': [], 'D': ['A']}
-    checks.append({'name': 'Путь существует', 'passed': mod.can_reach(g, 'A', 'D') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Пути нет (с циклом)', 'passed': mod.can_reach(g, 'C', 'D') is False, 'message': 'Ожидался False'})
+    a = [(2,'low'),(9,'crit'),(5,'med'),(7,'high')]
+    checks.append({'name':'top 2','passed': mod.top_k_alerts(a, 2)==['crit','high'], 'message':'Неверный топ'})
+    checks.append({'name':'k=0','passed': mod.top_k_alerts(a, 0)==[], 'message':'Ожидалось []'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

@@ -1,0 +1,45 @@
+id: t6_l16
+number: 116
+tier: 2
+stage: 6
+title: NAT и проброс портов
+summary: Симуляция таблицы NAT (перевод приватного адреса в публичный).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: NAT позволяет множеству устройств в локальной сети (`192.168.x.x`) выходить
+    в интернет через один публичный IP-адрес.
+  bachelor: 'NAT позволяет множеству устройств в локальной сети (`192.168.x.x`) выходить
+    в интернет через один публичный IP-адрес.
+
+
+    Понимание NAT необходимо для анализа логов веб-серверов и правил проброса портов.'
+  master: Реализуй задачу «NAT и проброс портов» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: 192.168.1.5:5000 --NAT--> 203.0.113.1:40001
+goal:
+  zero: 'Реализуй `nat_lookup(table: dict, internal: tuple[str, int]) -> tuple[str,
+    int] | None` — верни внешний адрес из таблицы трансляции или `None`.'
+  bachelor: 'Реализуй `nat_lookup(table: dict, internal: tuple[str, int]) -> tuple[str,
+    int] | None` — верни внешний адрес из таблицы трансляции или `None`.'
+  master: 'Реализуй `nat_lookup(table: dict, internal: tuple[str, int]) -> tuple[str,
+    int] | None` — верни внешний адрес из таблицы трансляции или `None`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: NAT и проброс портов
+  def: Симуляция таблицы NAT (перевод приватного адреса в публичный).
+hints:
+- Просто `table.get(internal)`.
+starter_code: "def nat_lookup(table: dict, internal: tuple[str, int]):\n    # TODO:\
+  \ верни внешний (ip, port) или None\n    return None\n"
+blocks:
+  simple: NAT позволяет множеству устройств в локальной сети (`192.168.x.x`) выходить
+    в интернет через один публичный IP-адрес.
+  real_life: Понимание NAT необходимо для анализа логов веб-серверов и правил проброса
+    портов.
+  examples: "Пример:\n  nat[(priv_ip, priv_port)] -> (pub_ip, pub_port)"

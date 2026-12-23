@@ -3,54 +3,45 @@ number: 252
 tier: 3
 stage: 13
 title: '[RED] Padding Oracle (принцип)'
-summary: Крипто · [BLUE] переход на AEAD (AES-GCM).
+summary: '[BLUE защита] Унификация ответов об ошибках расшифровки.'
 xp: 320
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
+  zero: Если сервер отвечает разными текстами на ошибку padding и ошибку MAC, по этому
+    отличию можно получить утечку. Ответ всегда должен быть одинаковым.
+  bachelor: 'Если сервер отвечает разными текстами на ошибку padding и ошибку MAC,
+    по этому отличию можно получить утечку. Ответ всегда должен быть одинаковым.
 
 
-    Тема урока: **[RED] Padding Oracle (принцип)**.'
-  bachelor: Практическое задание по теме «[RED] Padding Oracle (принцип)». Инженер
-    безопасности проверяет пути файлов на выход за корень (`Path Traversal`), контролирует
-    списки разрешённых хостов (против `SSRF`), отслеживает повтор `nonce` и находит
-    секреты в логах.
-  master: Выполни задачу «[RED] Padding Oracle (принцип)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Threat Scenario] ---> [ Защитная валидация / Аудит ] ---> [Угроза нейтрализована]'
+    Правильный паттерн: единое сообщение `''decryption failed''` (и переход на AEAD).'
+  master: Реализуй задачу «[RED] Padding Oracle (принцип)» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: bad_padding / bad_mac ---> единое сообщение об ошибке
 goal:
-  zero: 'В рамках темы «[RED] Padding Oracle (принцип)»: Реализуй `audit_dockerfile(text:
-    str) -> list[str]` — найди проблемы: верни `''ROOT_USER''` если нет строки `USER
-    `, и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `safe_decrypt_error(kind: str) -> str` — для любого кода ошибки
+    (`''bad_padding''`, `''bad_mac''`, `''bad_len''` и т.д.) всегда возвращай строго
+    `''decryption failed''`.'
+  bachelor: 'Реализуй `safe_decrypt_error(kind: str) -> str` — для любого кода ошибки
+    (`''bad_padding''`, `''bad_mac''`, `''bad_len''` и т.д.) всегда возвращай строго
+    `''decryption failed''`.'
+  master: 'Реализуй `safe_decrypt_error(kind: str) -> str` — для любого кода ошибки
+    (`''bad_padding''`, `''bad_mac''`, `''bad_len''` и т.д.) всегда возвращай строго
+    `''decryption failed''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: Allowlist
-  def: 'Белый список: разрешено только то, что явно указано.'
-- term: Defense in Depth
-  def: Эшелонированная защита — несколько независимых слоёв контроля.
+- term: '[RED] Padding Oracle (принцип)'
+  def: '[BLUE защита] Унификация ответов об ошибках расшифровки.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного списка."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Не раскрывай внутреннюю причину сбоя!
+starter_code: "def safe_decrypt_error(kind: str) -> str:\n    return kind\n"
 blocks:
-  simple: 'Этот этап разбирает распространённые классы уязвимостей **со стороны защиты**:
-    как распознать опасный паттерн в коде или конфигурации и как его безопасно закрыть.
-    Тема урока: «[RED] Padding Oracle (принцип)».'
-  real_life: Инженер безопасности проверяет пути файлов на выход за корень (`Path
-    Traversal`), контролирует списки разрешённых хостов (против `SSRF`), отслеживает
-    повтор `nonce` и находит секреты в логах.
-  examples: "Пример:\n  Используй allowlist разрешённых значений вместо хрупкого чёрного\
-    \ списка."
+  simple: Если сервер отвечает разными текстами на ошибку padding и ошибку MAC, по
+    этому отличию можно получить утечку. Ответ всегда должен быть одинаковым.
+  real_life: 'Правильный паттерн: единое сообщение `''decryption failed''` (и переход
+    на AEAD).'
+  examples: "Пример:\n  generic_error(err_kind) -> 'decryption failed'"

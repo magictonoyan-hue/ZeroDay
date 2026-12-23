@@ -1,3 +1,5 @@
-def has_reused_nonce(nonces: list[str]) -> bool:
-    # TODO: верни True при наличии повтора nonce
+WEAK = {'secret', 'changeme', 'password'}
+
+
+def is_strong_jwt_secret(secret: str) -> bool:
     return False

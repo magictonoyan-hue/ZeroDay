@@ -1,0 +1,46 @@
+id: t6_l13
+number: 113
+tier: 2
+stage: 6
+title: TLS 1.3 и рукопожатие
+summary: Проверка версии TLS (отклонение устаревших SSLv3 / TLS 1.0 / 1.1).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: TLS 1.3 быстрее и безопаснее старых версий. Протоколы SSLv3, TLS 1.0 и TLS
+    1.1 давно устарели и запрещены стандартами.
+  bachelor: 'TLS 1.3 быстрее и безопаснее старых версий. Протоколы SSLv3, TLS 1.0
+    и TLS 1.1 давно устарели и запрещены стандартами.
+
+
+    Автоматический аудит веб-серверов проверяет, что разрешены только TLS 1.2 и TLS
+    1.3.'
+  master: Реализуй задачу «TLS 1.3 и рукопожатие» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: TLSv1.0 -> FAIL  |  TLSv1.3 -> PASS
+goal:
+  zero: 'Реализуй `is_tls_allowed(version: str) -> bool` — разрешает только `''TLSv1.2''`
+    и `''TLSv1.3''` (без учёта регистра).'
+  bachelor: 'Реализуй `is_tls_allowed(version: str) -> bool` — разрешает только `''TLSv1.2''`
+    и `''TLSv1.3''` (без учёта регистра).'
+  master: 'Реализуй `is_tls_allowed(version: str) -> bool` — разрешает только `''TLSv1.2''`
+    и `''TLSv1.3''` (без учёта регистра).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: TLS 1.3 и рукопожатие
+  def: Проверка версии TLS (отклонение устаревших SSLv3 / TLS 1.0 / 1.1).
+hints:
+- Сравни `version.strip().upper()`.
+starter_code: "def is_tls_allowed(version: str) -> bool:\n    # TODO: разрешить только\
+  \ TLSv1.2 и TLSv1.3\n    return False\n"
+blocks:
+  simple: TLS 1.3 быстрее и безопаснее старых версий. Протоколы SSLv3, TLS 1.0 и TLS
+    1.1 давно устарели и запрещены стандартами.
+  real_life: Автоматический аудит веб-серверов проверяет, что разрешены только TLS
+    1.2 и TLS 1.3.
+  examples: "Пример:\n  allowed = {'TLSv1.2', 'TLSv1.3'}"

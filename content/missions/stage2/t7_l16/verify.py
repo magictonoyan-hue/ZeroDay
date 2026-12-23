@@ -9,9 +9,7 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Экранирование < >', 'passed': '&lt;' in mod.escape_html('<b/>') and '<' not in mod.escape_html('<b/>'), 'message': 'Символы не экранированы'})
-    checks.append({'name': 'Проверка схемы URL', 'passed': mod.is_safe_url('https://example.com') is True and mod.is_safe_url('javascript:alert(1)') is False, 'message': 'Разрешён небезопасный URL'})
+    checks.append({'name':'OAuth state','passed': mod.check_oauth_state('abc','abc') is True and mod.check_oauth_state('abc','xyz') is False, 'message':'Проверь сравнение'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

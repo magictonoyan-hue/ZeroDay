@@ -1,6 +1,3 @@
-from collections import deque
-
-
-def can_reach(graph: dict[str, list[str]], start: str, goal: str) -> bool:
-    # TODO: BFS поиск пути из start в goal
-    return False
+def mod_exp(base: int, exp: int, mod_n: int) -> int:
+    # TODO: бинарное возведение в степень по модулю
+    return 0

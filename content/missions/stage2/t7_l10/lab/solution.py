@@ -1,11 +1,6 @@
-import html
+from urllib.parse import urlparse
 
 
-def escape_html(text: str) -> str:
-    # TODO: экранируй HTML-символы
-    return ''
-
-
-def is_safe_url(url: str) -> bool:
-    # TODO: разреши только http:// и https:// (без учёта регистра)
+def is_safe_fetch_url(url: str, allowed_hosts: set[str]) -> bool:
+    # TODO: проверь scheme == 'https' и hostname в allowlist
     return False

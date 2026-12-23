@@ -1,3 +1,3 @@
-def safe_slice(buf: bytes, offset: int, length: int) -> bytes:
-    # TODO: проверь границы и верни buf[offset:offset+length]
-    return b''
+def dedupe_crashes(traces: list[list[str]]) -> list[tuple]:
+    # TODO: дедупликация по первым 2 фреймам
+    return []

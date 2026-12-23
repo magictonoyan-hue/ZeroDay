@@ -1,0 +1,45 @@
+id: t5_l14
+number: 93
+tier: 2
+stage: 5
+title: Системный ввод-вывод read/write
+summary: Чтение бинарных записей фиксированной длины (chunking).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Системные вызовы `read()`/`write()` работают с сырыми байтами и часто читают
+    данные порциями (чанками).
+  bachelor: 'Системные вызовы `read()`/`write()` работают с сырыми байтами и часто
+    читают данные порциями (чанками).
+
+
+    Сетевые протоколы и бинарные форматы (PNG, PCAP, ELF) читают фиксированными блоками.'
+  master: Реализуй задачу «Системный ввод-вывод read/write» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: b'ABCDEFGH', chunk=3 ---> [b'ABC', b'DEF', b'GH']
+goal:
+  zero: 'Реализуй `chunk_bytes(data: bytes, chunk_size: int) -> list[bytes]` (если
+    `chunk_size <= 0`, выброси `ValueError`).'
+  bachelor: 'Реализуй `chunk_bytes(data: bytes, chunk_size: int) -> list[bytes]` (если
+    `chunk_size <= 0`, выброси `ValueError`).'
+  master: 'Реализуй `chunk_bytes(data: bytes, chunk_size: int) -> list[bytes]` (если
+    `chunk_size <= 0`, выброси `ValueError`).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Системный ввод-вывод read/write
+  def: Чтение бинарных записей фиксированной длины (chunking).
+hints:
+- Используй шаг `range(0, len(data), chunk_size)`.
+starter_code: "def chunk_bytes(data: bytes, chunk_size: int) -> list[bytes]:\n   \
+  \ # TODO: разбей bytes на куски по chunk_size\n    return []\n"
+blocks:
+  simple: Системные вызовы `read()`/`write()` работают с сырыми байтами и часто читают
+    данные порциями (чанками).
+  real_life: Сетевые протоколы и бинарные форматы (PNG, PCAP, ELF) читают фиксированными
+    блоками.
+  examples: "Пример:\n  [data[i:i+chunk] for i in range(0, len(data), chunk)]"

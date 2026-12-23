@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Сбалансировано', 'passed': mod.is_balanced('({[]})') is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Нарушен порядок', 'passed': mod.is_balanced('([)]') is False, 'message': 'Ожидался False'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Лишняя открывающая', 'passed': mod.is_balanced('((') is False, 'message': 'Ожидался False'})
+    checks.append({'name':'11 из [1,5,6] = 2','passed': mod.min_coins([1,5,6], 11)==2, 'message':'Ожидалось 2'})
+    checks.append({'name':'Невозможно = -1','passed': mod.min_coins([2], 3)==-1 and mod.min_coins([1], 0)==0, 'message':'Проверь -1 и 0'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

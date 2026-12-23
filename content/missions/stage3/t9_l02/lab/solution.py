@@ -1,3 +1,6 @@
-def safe_slice(buf: bytes, offset: int, length: int) -> bytes:
-    # TODO: проверь границы и верни buf[offset:offset+length]
-    return b''
+import re
+
+
+def extract_sections(text: str) -> list[str]:
+    # TODO: верни список имён секций из readelf -S
+    return []

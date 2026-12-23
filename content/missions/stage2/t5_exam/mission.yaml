@@ -1,0 +1,48 @@
+id: t5_exam
+number: 100
+tier: 2
+stage: 5
+title: 'Экзамен Этапа 5: Архитектура ОС и системное программирование на C'
+summary: 'Экзамен Этапа 5: комплексный аудит безопасности памяти и привилегий.'
+xp: 500
+kind: exam
+language: python
+target_file: solution.py
+theory:
+  zero: Итоговая задача проверяет границы буфера, отсутствие double-free и запрещённых
+    capabilities одновременно.
+  bachelor: 'Итоговая задача проверяет границы буфера, отсутствие double-free и запрещённых
+    capabilities одновременно.
+
+
+    Сводный чекер запуска перед допуском системного сервиса в продакшен.'
+  master: 'Реализуй задачу «Экзамен Этапа 5: Архитектура ОС и системное программирование
+    на C» чисто, оптимально и с учётом граничных случаев.'
+diagram: '[buf, ops, caps] ---> system_audit() ---> PASS / FAIL'
+goal:
+  zero: 'Реализуй `system_audit(buf_len: int, write_len: int, caps: list[str]) ->
+    dict` — если `write_len > buf_len` добавь `''OVERFLOW''`, если `''CAP_SYS_ADMIN''`
+    в `caps` добавь `''UNSAFE_CAP''`. Верни `{''ok'': not issues, ''issues'': sorted(issues)}`.'
+  bachelor: 'Реализуй `system_audit(buf_len: int, write_len: int, caps: list[str])
+    -> dict` — если `write_len > buf_len` добавь `''OVERFLOW''`, если `''CAP_SYS_ADMIN''`
+    в `caps` добавь `''UNSAFE_CAP''`. Верни `{''ok'': not issues, ''issues'': sorted(issues)}`.'
+  master: 'Реализуй `system_audit(buf_len: int, write_len: int, caps: list[str]) ->
+    dict` — если `write_len > buf_len` добавь `''OVERFLOW''`, если `''CAP_SYS_ADMIN''`
+    в `caps` добавь `''UNSAFE_CAP''`. Верни `{''ok'': not issues, ''issues'': sorted(issues)}`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Экзамен Этапа 5
+  def: 'Экзамен Этапа 5: комплексный аудит безопасности памяти и привилегий.'
+hints:
+- Используй верхний регистр для сравнения `caps`.
+starter_code: "def system_audit(buf_len: int, write_len: int, caps: list[str]) ->\
+  \ dict:\n    # TODO: проверь переполнение и опасную capability\n    return {'ok':\
+  \ False, 'issues': []}\n"
+blocks:
+  simple: Итоговая задача проверяет границы буфера, отсутствие double-free и запрещённых
+    capabilities одновременно.
+  real_life: Сводный чекер запуска перед допуском системного сервиса в продакшен.
+  examples: "Пример:\n  return {'ok': len(issues)==0, 'issues': issues}"

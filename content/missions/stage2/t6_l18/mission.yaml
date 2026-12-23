@@ -1,0 +1,49 @@
+id: t6_l18
+number: 118
+tier: 2
+stage: 6
+title: Сигнатуры IDS (Suricata)
+summary: Проверка срабатывания простой сигнатуры IDS (Suricata-стиль).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: IDS сравнивает полезную нагрузку пакетов со словарём сигнатур (правил) и генерирует
+    алерт при совпадении.
+  bachelor: 'IDS сравнивает полезную нагрузку пакетов со словарём сигнатур (правил)
+    и генерирует алерт при совпадении.
+
+
+    Suricata и Snort защищают корпоративные периметры, отслеживая известные индикаторы
+    атак.'
+  master: Реализуй задачу «Сигнатуры IDS (Suricata)» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: payload ---> rules[pattern -> sid] ---> matched sids
+goal:
+  zero: 'Реализуй `match_ids(payload: str, rules: list[dict]) -> list[int]` — верни
+    отсортированный список `sid` правил, чей `pattern` содержится в `payload` (без
+    учёта регистра).'
+  bachelor: 'Реализуй `match_ids(payload: str, rules: list[dict]) -> list[int]` —
+    верни отсортированный список `sid` правил, чей `pattern` содержится в `payload`
+    (без учёта регистра).'
+  master: 'Реализуй `match_ids(payload: str, rules: list[dict]) -> list[int]` — верни
+    отсортированный список `sid` правил, чей `pattern` содержится в `payload` (без
+    учёта регистра).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Сигнатуры IDS (Suricata)
+  def: Проверка срабатывания простой сигнатуры IDS (Suricata-стиль).
+hints:
+- Используй `.lower()` для обеих строк.
+starter_code: "def match_ids(payload: str, rules: list[dict]) -> list[int]:\n    #\
+  \ TODO: верни отсортированные sid совпавших правил\n    return []\n"
+blocks:
+  simple: IDS сравнивает полезную нагрузку пакетов со словарём сигнатур (правил) и
+    генерирует алерт при совпадении.
+  real_life: Suricata и Snort защищают корпоративные периметры, отслеживая известные
+    индикаторы атак.
+  examples: "Пример:\n  if rule['pattern'] in payload: return rule['sid']"

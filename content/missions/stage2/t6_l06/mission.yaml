@@ -1,0 +1,44 @@
+id: t6_l06
+number: 106
+tier: 2
+stage: 6
+title: 'DNS: записи и кэширование'
+summary: Обнаружение подозрительно длинных DNS-поддоменов (признак DNS-туннелирования).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Обычные домены короткие. Если поддомен состоит из длинных случайных строк,
+    это может быть утечкой данных через DNS.
+  bachelor: 'Обычные домены короткие. Если поддомен состоит из длинных случайных строк,
+    это может быть утечкой данных через DNS.
+
+
+    SOC-аналитики отслеживают длину имён и число NXDOMAIN-запросов.'
+  master: 'Реализуй задачу «DNS: записи и кэширование» чисто, оптимально и с учётом
+    граничных случаев.'
+diagram: a9f83jd...long.example.com ---> ALERT
+goal:
+  zero: 'Реализуй `flag_long_dns(domains: list[str], max_label: int = 30) -> list[str]`
+    — верни домены, у которых хотя бы одна метка (часть между точками) длиннее `max_label`.'
+  bachelor: 'Реализуй `flag_long_dns(domains: list[str], max_label: int = 30) -> list[str]`
+    — верни домены, у которых хотя бы одна метка (часть между точками) длиннее `max_label`.'
+  master: 'Реализуй `flag_long_dns(domains: list[str], max_label: int = 30) -> list[str]`
+    — верни домены, у которых хотя бы одна метка (часть между точками) длиннее `max_label`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: DNS
+  def: Обнаружение подозрительно длинных DNS-поддоменов (признак DNS-туннелирования).
+hints:
+- '`any(len(lbl) > max_label for lbl in d.split(''.''))`.'
+starter_code: "def flag_long_dns(domains: list[str], max_label: int = 30) -> list[str]:\n\
+  \    # TODO: верни домены с меткой длиннее max_label\n    return []\n"
+blocks:
+  simple: Обычные домены короткие. Если поддомен состоит из длинных случайных строк,
+    это может быть утечкой данных через DNS.
+  real_life: SOC-аналитики отслеживают длину имён и число NXDOMAIN-запросов.
+  examples: "Пример:\n  len(domain.split('.')[0]) > max_len"

@@ -1,6 +1,5 @@
-STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}
+import hashlib, hmac
 
 
-def missing_stride(covered: list[str]) -> list[str]:
-    # TODO: верни отсортированный список непокрытых букв STRIDE
-    return []
+def verify_evidence(data: bytes, recorded_sha256: str) -> str:
+    return 'TAMPERED'

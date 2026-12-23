@@ -3,56 +3,42 @@ number: 130
 tier: 2
 stage: 7
 title: 'CSRF: токены и защита форм'
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Безопасная проверка CSRF-токена с константным временем сравнения.
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: CSRF-токен подтверждает, что запрос отправлен именно из формы твоего сайта,
+    а не со сторонней страницы.
+  bachelor: 'CSRF-токен подтверждает, что запрос отправлен именно из формы твоего
+    сайта, а не со сторонней страницы.
 
 
-    Тема урока: **CSRF: токены и защита форм**.'
-  bachelor: 'Практическое задание по теме «CSRF: токены и защита форм». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.'
-  master: 'Выполни задачу «CSRF: токены и защита форм» чисто и с учётом граничных
-    условий (`verify.py`).'
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Сравнивать токены нужно через `hmac.compare_digest`, а не через `==`.'
+  master: 'Реализуй задачу «CSRF: токены и защита форм» чисто, оптимально и с учётом
+    граничных случаев.'
+diagram: form token + session token ---> compare_digest ---> ALLOW/403
 goal:
-  zero: 'В рамках темы «CSRF: токены и защита форм»: Реализуй `is_allowed_target(host:
-    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
-    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
-    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
-    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
-    пройти.'
+  zero: 'Реализуй `verify_csrf(expected: str, provided: str) -> bool` — верни `False`,
+    если одна из строк пуста, иначе `hmac.compare_digest(expected, provided)`.'
+  bachelor: 'Реализуй `verify_csrf(expected: str, provided: str) -> bool` — верни
+    `False`, если одна из строк пуста, иначе `hmac.compare_digest(expected, provided)`.'
+  master: 'Реализуй `verify_csrf(expected: str, provided: str) -> bool` — верни `False`,
+    если одна из строк пуста, иначе `hmac.compare_digest(expected, provided)`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: CSRF
+  def: Безопасная проверка CSRF-токена с константным временем сравнения.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
-  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
-  \ SSRF\n    return False\n"
+- Не забудь проверку непустых строк.
+starter_code: "import hmac\n\n\ndef verify_csrf(expected: str, provided: str) -> bool:\n\
+  \    # TODO: безопасная проверка CSRF-токена\n    return False\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «CSRF: токены и
-    защита форм».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: CSRF-токен подтверждает, что запрос отправлен именно из формы твоего сайта,
+    а не со сторонней страницы.
+  real_life: Сравнивать токены нужно через `hmac.compare_digest`, а не через `==`.
+  examples: "Пример:\n  hmac.compare_digest(expected, provided)"

@@ -3,6 +3,6 @@ def gcd(a: int, b: int) -> int:
     return 0
 
 
-def is_prime(n: int) -> bool:
-    # TODO: проверка простоты числа
+def are_coprime(a: int, b: int) -> bool:
+    # TODO: True если НОД == 1
     return False

@@ -3,53 +3,45 @@ number: 77
 tier: 1
 stage: 4
 title: Миграции схем БД
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Планирование миграций схемы БД по номеру версии.
 xp: 190
 kind: code
-language: sql
-target_file: solution.sql
+language: python
+target_file: solution.py
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: Миграции — это упорядоченные шаги изменения структуры базы данных (`v1`, `v2`,
+    `v3`), чтобы обновлять схему воспроизводимо и без потери данных.
+  bachelor: 'Миграции — это упорядоченные шаги изменения структуры базы данных (`v1`,
+    `v2`, `v3`), чтобы обновлять схему воспроизводимо и без потери данных.
 
 
-    Тема урока: **Миграции схем БД**.'
-  bachelor: Практическое задание по теме «Миграции схем БД». Разработчики и аналитики
-    используют SQL-агрегаты и параметризованные запросы для аудита доступа, отчётов
-    и защиты от инъекций.
-  master: Выполни задачу «Миграции схем БД» чисто и с учётом граничных условий (`verify.py`).
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    При выкатке приложения сервис проверяет `schema_version` и применяет только те
+    миграции, которые ещё не запускались.'
+  master: Реализуй задачу «Миграции схем БД» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: current=2, available=[1,2,3,4] ---> pending=[3,4]
 goal:
-  zero: 'В рамках темы «Миграции схем БД»: Напиши SQL-запрос в `solution.sql`, который
-    выбирает `username` из таблицы `users`, где `role = ''admin''` и `active = 1`,
-    отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: 'Реализуй `pending_migrations(available: list[dict], current_version: int)
+    -> list[int]` — верни отсортированные номера `version > current_version`.'
+  bachelor: 'Реализуй `pending_migrations(available: list[dict], current_version:
+    int) -> list[int]` — верни отсортированные номера `version > current_version`.'
+  master: 'Реализуй `pending_migrations(available: list[dict], current_version: int)
+    -> list[int]` — верни отсортированные номера `version > current_version`.'
 checklist:
-- Прочитай теорию и разбор реального применения
-- Реализуй решение в `solution.sql`
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: Миграции схем БД
+  def: Планирование миграций схемы БД по номеру версии.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
-
-  '
+- Отфильтруй и отсортируй по `m['version']`.
+starter_code: "def pending_migrations(available: list[dict], current_version: int)\
+  \ -> list[int]:\n    # TODO: верни отсортированный список неприменённых версий\n\
+  \    return []\n"
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «Миграции схем БД».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: Миграции — это упорядоченные шаги изменения структуры базы данных (`v1`,
+    `v2`, `v3`), чтобы обновлять схему воспроизводимо и без потери данных.
+  real_life: При выкатке приложения сервис проверяет `schema_version` и применяет
+    только те миграции, которые ещё не запускались.
+  examples: "Пример:\n  pending = sorted(m for m in available if m['version'] > current_version)"

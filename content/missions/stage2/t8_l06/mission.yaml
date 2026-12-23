@@ -3,50 +3,42 @@ number: 153
 tier: 2
 stage: 8
 title: 'AES-ECB: почему это опасно'
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Обнаружение повторяющихся 16-байтных блоков (слабость режима ECB).
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: В режиме AES-ECB одинаковые 16-байтные блоки открытого текста дают **одинаковые**
+    блоки шифротекста — поэтому структура данных видна даже без ключа!
+  bachelor: 'В режиме AES-ECB одинаковые 16-байтные блоки открытого текста дают **одинаковые**
+    блоки шифротекста — поэтому структура данных видна даже без ключа!
 
 
-    Тема урока: **AES-ECB: почему это опасно**.'
-  bachelor: 'Практическое задание по теме «AES-ECB: почему это опасно». Инженеры проверяют
-    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.'
-  master: 'Выполни задачу «AES-ECB: почему это опасно» чисто и с учётом граничных
-    условий (`verify.py`).'
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Режим ECB запрещён в современных протоколах; используй AES-GCM или ChaCha20-Poly1305.'
+  master: 'Реализуй задачу «AES-ECB: почему это опасно» чисто, оптимально и с учётом
+    граничных случаев.'
+diagram: block1 == block2 ---> ECB LEAK!
 goal:
-  zero: 'В рамках темы «AES-ECB: почему это опасно»: Реализуй `has_reused_nonce(nonces:
-    list[str]) -> bool` — верни `True`, если хотя бы один `nonce` повторяется (критическая
-    ошибка в AES-GCM!).'
-  bachelor: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
-    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!).'
-  master: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
-    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!). Все проверки
-    `[MASTER]` должны пройти.'
+  zero: 'Реализуй `has_repeated_ecb_blocks(ciphertext: bytes, block_size: int = 16)
+    -> bool`.'
+  bachelor: 'Реализуй `has_repeated_ecb_blocks(ciphertext: bytes, block_size: int
+    = 16) -> bool`.'
+  master: 'Реализуй `has_repeated_ecb_blocks(ciphertext: bytes, block_size: int =
+    16) -> bool`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: AES-ECB
+  def: Обнаружение повторяющихся 16-байтных блоков (слабость режима ECB).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "def has_reused_nonce(nonces: list[str]) -> bool:\n    # TODO: верни\
-  \ True при наличии повтора nonce\n    return False\n"
+- Сравни `len(blocks) != len(set(blocks))`.
+starter_code: "def has_repeated_ecb_blocks(ciphertext: bytes, block_size: int = 16)\
+  \ -> bool:\n    # TODO: True если есть повторяющиеся блоки\n    return False\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «AES-ECB: почему
-    это опасно».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: В режиме AES-ECB одинаковые 16-байтные блоки открытого текста дают **одинаковые**
+    блоки шифротекста — поэтому структура данных видна даже без ключа!
+  real_life: Режим ECB запрещён в современных протоколах; используй AES-GCM или ChaCha20-Poly1305.
+  examples: "Пример:\n  blocks = [ct[i:i+16] for i in range(0, len(ct), 16)]"

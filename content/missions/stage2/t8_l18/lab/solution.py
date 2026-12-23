@@ -1,3 +1,3 @@
-def has_reused_nonce(nonces: list[str]) -> bool:
-    # TODO: верни True при наличии повтора nonce
+def is_trusted_root(chain: list[str], trusted_roots: set[str]) -> bool:
+    # TODO: проверь доверенный корень цепочки
     return False

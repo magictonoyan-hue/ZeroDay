@@ -1,3 +1,3 @@
-def is_balanced(s: str) -> bool:
-    # TODO: проверь баланс скобок ()[]{}
-    return False
+def min_coins(coins: list[int], amount: int) -> int:
+    # TODO: классическое DP снизу вверх
+    return -1

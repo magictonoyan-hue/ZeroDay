@@ -3,57 +3,41 @@ number: 235
 tier: 3
 stage: 12
 title: Приоритизация рисков и контроль
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Ранжирование рисков по матрице (вероятность × ущерб).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: Приоритизация рисков помогает сначала чинить то, что и вероятно, и дорого
+    обойдётся.
+  bachelor: 'Приоритизация рисков помогает сначала чинить то, что и вероятно, и дорого
+    обойдётся.
 
 
-    Тема урока: **Приоритизация рисков и контроль**.'
-  bachelor: Практическое задание по теме «Приоритизация рисков и контроль». Команда
-    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
-    чёткие рекомендации.
-  master: Выполни задачу «Приоритизация рисков и контроль» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Риск-менеджмент в программах информационной безопасности.'
+  master: Реализуй задачу «Приоритизация рисков и контроль» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: risks[] ---> sort by (likelihood * impact) desc
 goal:
-  zero: 'В рамках темы «Приоритизация рисков и контроль»: Реализуй `missing_stride(covered:
-    list[str]) -> list[str]` — верни отсортированный список категорий **STRIDE**,
-    которые ещё не покрыты (`S, T, R, I, D, E`).'
-  bachelor: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`).'
-  master: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`). Все
-    проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `rank_risks(risks: list[dict]) -> list[str]` — верни `name` рисков
+    по убыванию `likelihood * impact`.'
+  bachelor: 'Реализуй `rank_risks(risks: list[dict]) -> list[str]` — верни `name`
+    рисков по убыванию `likelihood * impact`.'
+  master: 'Реализуй `rank_risks(risks: list[dict]) -> list[str]` — верни `name` рисков
+    по убыванию `likelihood * impact`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Приоритизация рисков и контроль
+  def: Ранжирование рисков по матрице (вероятность × ущерб).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}\n\n\ndef missing_stride(covered:\
-  \ list[str]) -> list[str]:\n    # TODO: верни отсортированный список непокрытых\
-  \ букв STRIDE\n    return []\n"
+- 'Используй `sorted(..., key=lambda r: r[''likelihood'']*r[''impact''], reverse=True)`.'
+starter_code: "def rank_risks(risks: list[dict]) -> list[str]:\n    return []\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Приоритизация рисков и контроль».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: Приоритизация рисков помогает сначала чинить то, что и вероятно, и дорого
+    обойдётся.
+  real_life: Риск-менеджмент в программах информационной безопасности.
+  examples: "Пример:\n  risk = likelihood * impact"

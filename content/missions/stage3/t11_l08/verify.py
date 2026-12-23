@@ -9,9 +9,7 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Разрешённый хост', 'passed': mod.is_allowed_target('api.example.com', {'api.example.com'}) is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Блокировка metadata/localhost', 'passed': mod.is_allowed_target('169.254.169.254', {'169.254.169.254'}) is False and mod.is_allowed_target('localhost', {'localhost'}) is False, 'message': 'Ожидался False'})
+    checks.append({'name':'Pod Security','passed': mod.pod_security_ok({'runAsNonRoot':True,'allowPrivilegeEscalation':False}) is True and mod.pod_security_ok({'runAsNonRoot':False,'allowPrivilegeEscalation':False}) is False, 'message':'Проверь securityContext'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

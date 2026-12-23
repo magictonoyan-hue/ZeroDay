@@ -1,0 +1,48 @@
+id: t6_exam
+number: 121
+tier: 2
+stage: 6
+title: 'Экзамен Этапа 6: Компьютерные сети и анализ трафика'
+summary: 'Экзамен Этапа 6: фильтрация трафика по CIDR и поиск сканера.'
+xp: 500
+kind: exam
+language: python
+target_file: solution.py
+theory:
+  zero: Объедини проверку принадлежности к подсети и обнаружение сканирования портов
+    в одной функции.
+  bachelor: 'Объедини проверку принадлежности к подсети и обнаружение сканирования
+    портов в одной функции.
+
+
+    Итоговая защита корпоративного сегмента от внешнего сканирования.'
+  master: 'Реализуй задачу «Экзамен Этапа 6: Компьютерные сети и анализ трафика» чисто,
+    оптимально и с учётом граничных случаев.'
+diagram: events + internal_cidr ---> external scanners[]
+goal:
+  zero: 'Реализуй `external_scanners(events: list[tuple[str, int]], internal_cidr:
+    str, threshold: int = 3) -> list[str]` — игнорируй IP внутри `internal_cidr` и
+    верни отсортированный список внешних IP с `>= threshold` уникальными портами.'
+  bachelor: 'Реализуй `external_scanners(events: list[tuple[str, int]], internal_cidr:
+    str, threshold: int = 3) -> list[str]` — игнорируй IP внутри `internal_cidr` и
+    верни отсортированный список внешних IP с `>= threshold` уникальными портами.'
+  master: 'Реализуй `external_scanners(events: list[tuple[str, int]], internal_cidr:
+    str, threshold: int = 3) -> list[str]` — игнорируй IP внутри `internal_cidr` и
+    верни отсортированный список внешних IP с `>= threshold` уникальными портами.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Экзамен Этапа 6
+  def: 'Экзамен Этапа 6: фильтрация трафика по CIDR и поиск сканера.'
+hints:
+- Используй `ipaddress.ip_network(internal_cidr, strict=False)` и `defaultdict(set)`.
+starter_code: "import ipaddress\nfrom collections import defaultdict\n\n\ndef external_scanners(events:\
+  \ list[tuple[str, int]], internal_cidr: str, threshold: int = 3) -> list[str]:\n\
+  \    # TODO: найди внешние сканирующие IP\n    return []\n"
+blocks:
+  simple: Объедини проверку принадлежности к подсети и обнаружение сканирования портов
+    в одной функции.
+  real_life: Итоговая защита корпоративного сегмента от внешнего сканирования.
+  examples: "Пример:\n  ignore internal CIDR, count unique ports per external IP"

@@ -1,3 +1,3 @@
-def detect_binary_format(header: bytes) -> str:
-    # TODO: определи формат по магическим байтам
-    return 'UNKNOWN'
+def reg32_alias(reg64: str):
+    # TODO: верни 32-битный алиас или None
+    return None

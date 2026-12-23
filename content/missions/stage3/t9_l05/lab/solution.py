@@ -1,3 +1,3 @@
-def safe_slice(buf: bytes, offset: int, length: int) -> bytes:
-    # TODO: проверь границы и верни buf[offset:offset+length]
-    return b''
+def has_frame_prologue(insns: list[str]) -> bool:
+    # TODO: проверь наличие пролога функции
+    return False

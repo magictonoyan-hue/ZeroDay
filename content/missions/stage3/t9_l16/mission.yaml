@@ -3,49 +3,42 @@ number: 184
 tier: 3
 stage: 9
 title: Фаззинг парсеров (AFL++/libFuzzer)
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Оценка покрытия кода при фаззинге парсера.
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: Фаззер подаёт тысячи мутированных входов, чтобы найти сбои и покрыть максимум
+    базовых блоков программы.
+  bachelor: 'Фаззер подаёт тысячи мутированных входов, чтобы найти сбои и покрыть
+    максимум базовых блоков программы.
 
 
-    Тема урока: **Фаззинг парсеров (AFL++/libFuzzer)**.'
-  bachelor: Практическое задание по теме «Фаззинг парсеров (AFL++/libFuzzer)». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «Фаззинг парсеров (AFL++/libFuzzer)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Google OSS-Fuzz непрерывно фаззит тысячи open-source библиотек.'
+  master: Реализуй задачу «Фаззинг парсеров (AFL++/libFuzzer)» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: covered_blocks / total_blocks ---> coverage %
 goal:
-  zero: 'В рамках темы «Фаззинг парсеров (AFL++/libFuzzer)»: Реализуй `detect_binary_format(header:
-    bytes) -> str` — верни `''ELF''` для `\x7fELF`, `''PE''` для `MZ`, `''SCRIPT''`
-    для `#!`, иначе `''UNKNOWN''`.'
-  bachelor: 'Реализуй `detect_binary_format(header: bytes) -> str` — верни `''ELF''`
-    для `\x7fELF`, `''PE''` для `MZ`, `''SCRIPT''` для `#!`, иначе `''UNKNOWN''`.'
-  master: 'Реализуй `detect_binary_format(header: bytes) -> str` — верни `''ELF''`
-    для `\x7fELF`, `''PE''` для `MZ`, `''SCRIPT''` для `#!`, иначе `''UNKNOWN''`.
-    Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `coverage_pct(covered: set[int], total_blocks: int) -> float` (с
+    округлением до 1 знака, для `total_blocks <= 0` верни `0.0`).'
+  bachelor: 'Реализуй `coverage_pct(covered: set[int], total_blocks: int) -> float`
+    (с округлением до 1 знака, для `total_blocks <= 0` верни `0.0`).'
+  master: 'Реализуй `coverage_pct(covered: set[int], total_blocks: int) -> float`
+    (с округлением до 1 знака, для `total_blocks <= 0` верни `0.0`).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: Фаззинг парсеров (AFL++/libFuzzer)
+  def: Оценка покрытия кода при фаззинге парсера.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def detect_binary_format(header: bytes) -> str:\n    # TODO: определи\
-  \ формат по магическим байтам\n    return 'UNKNOWN'\n"
+- Не забудь защиту от деления на ноль.
+starter_code: "def coverage_pct(covered: set[int], total_blocks: int) -> float:\n\
+  \    # TODO: верни процент покрытия\n    return 0.0\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «Фаззинг парсеров (AFL++/libFuzzer)».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: Фаззер подаёт тысячи мутированных входов, чтобы найти сбои и покрыть максимум
+    базовых блоков программы.
+  real_life: Google OSS-Fuzz непрерывно фаззит тысячи open-source библиотек.
+  examples: "Пример:\n  round(len(covered) / total * 100, 1)"

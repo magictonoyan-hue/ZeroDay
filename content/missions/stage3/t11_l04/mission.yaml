@@ -3,53 +3,42 @@ number: 209
 tier: 3
 stage: 11
 title: Read-only FS и tmpfs
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Проверка read-only корневой ФС контейнера.
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: 'Если корневая файловая система контейнера смонтирована только для чтения
+    (`read_only: true`), злоумышленник не сможет легко записать туда новые файлы.'
+  bachelor: 'Если корневая файловая система контейнера смонтирована только для чтения
+    (`read_only: true`), злоумышленник не сможет легко записать туда новые файлы.
 
 
-    Тема урока: **Read-only FS и tmpfs**.'
-  bachelor: Практическое задание по теме «Read-only FS и tmpfs». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «Read-only FS и tmpfs» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Временные файлы пишут только в ограниченный `tmpfs` `/tmp`.'
+  master: Реализуй задачу «Read-only FS и tmpfs» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: rootfs (ro) + /tmp (tmpfs) ---> hardened
 goal:
-  zero: 'В рамках темы «Read-only FS и tmpfs»: Реализуй `audit_dockerfile(text: str)
-    -> list[str]` — найди проблемы: верни `''ROOT_USER''` если нет строки `USER `,
-    и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_readonly_fs(spec: dict) -> bool` — верни `True`, только если
+    `spec.get(''read_only'') is True` и `''/tmp''` есть в `spec.get(''tmpfs'', [])`.'
+  bachelor: 'Реализуй `is_readonly_fs(spec: dict) -> bool` — верни `True`, только
+    если `spec.get(''read_only'') is True` и `''/tmp''` есть в `spec.get(''tmpfs'',
+    [])`.'
+  master: 'Реализуй `is_readonly_fs(spec: dict) -> bool` — верни `True`, только если
+    `spec.get(''read_only'') is True` и `''/tmp''` есть в `spec.get(''tmpfs'', [])`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Read-only FS и tmpfs
+  def: Проверка read-only корневой ФС контейнера.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Проверь оба поля словаря.
+starter_code: "def is_readonly_fs(spec: dict) -> bool:\n    return False\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Read-only FS и tmpfs».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: 'Если корневая файловая система контейнера смонтирована только для чтения
+    (`read_only: true`), злоумышленник не сможет легко записать туда новые файлы.'
+  real_life: Временные файлы пишут только в ограниченный `tmpfs` `/tmp`.
+  examples: "Пример:\n  spec.get('read_only') is True"

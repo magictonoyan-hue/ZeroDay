@@ -9,11 +9,7 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    bad = 'FROM python:latest\nCOPY . /app\n'
-    good = 'FROM python:3.12-slim\nUSER appuser\n'
-    checks.append({'name': 'Находит проблемы', 'passed': mod.audit_dockerfile(bad) == ['LATEST_TAG', 'ROOT_USER'], 'message': 'Ожидались LATEST_TAG и ROOT_USER'})
-    checks.append({'name': 'Чистый Dockerfile', 'passed': mod.audit_dockerfile(good) == [], 'message': 'Ожидался пустой список'})
+    checks.append({'name':'RO + tmpfs','passed': mod.is_readonly_fs({'read_only':True,'tmpfs':['/tmp']}) is True and mod.is_readonly_fs({'read_only':True}) is False, 'message':'Проверь поля'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

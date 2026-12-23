@@ -1,8 +1,13 @@
-def gcd(a: int, b: int) -> int:
-    # TODO: алгоритм Евклида
-    return 0
+class ChainedHashMap:
+    def __init__(self, size: int = 8):
+        self.size = size
+        self.buckets = [[] for _ in range(size)]
 
+    def _idx(self, key: str) -> int:
+        return sum(ord(c) for c in key) % self.size
 
-def is_prime(n: int) -> bool:
-    # TODO: проверка простоты числа
-    return False
+    def put(self, key: str, value) -> None:
+        pass
+
+    def get(self, key: str, default=None):
+        return default

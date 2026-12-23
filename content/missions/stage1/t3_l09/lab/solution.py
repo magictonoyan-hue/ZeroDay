@@ -1,8 +1,6 @@
-def gcd(a: int, b: int) -> int:
-    # TODO: алгоритм Евклида
-    return 0
+from collections import deque
 
 
-def is_prime(n: int) -> bool:
-    # TODO: проверка простоты числа
-    return False
+def shortest_hops(graph: dict[str, list[str]], start: str, goal: str) -> int:
+    # TODO: BFS кратчайшее расстояние в рёбрах
+    return -1

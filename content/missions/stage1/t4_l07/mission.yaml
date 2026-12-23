@@ -3,54 +3,46 @@ number: 70
 tier: 1
 stage: 4
 title: Реляционные БД и нормализация
-summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+summary: Создание нормализованной таблицы с первичным ключом и UNIQUE.
 xp: 190
 kind: code
 language: sql
 target_file: solution.sql
 theory:
-  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
-    данные из реляционных таблиц.
+  zero: Нормализация устраняет дублирование данных и защищает целостность через `PRIMARY
+    KEY`, `NOT NULL` и `UNIQUE`.
+  bachelor: 'Нормализация устраняет дублирование данных и защищает целостность через
+    `PRIMARY KEY`, `NOT NULL` и `UNIQUE`.
 
 
-    Тема урока: **Реляционные БД и нормализация**.'
-  bachelor: Практическое задание по теме «Реляционные БД и нормализация». Разработчики
-    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
-    отчётов и защиты от инъекций.
-  master: Выполни задачу «Реляционные БД и нормализация» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+    Если `email` не помечен как `UNIQUE`, злоумышленник или баг могут создать две
+    одинаковые учётные записи.'
+  master: Реализуй задачу «Реляционные БД и нормализация» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: users(id PK, email UNIQUE NOT NULL, role NOT NULL)
 goal:
-  zero: 'В рамках темы «Реляционные БД и нормализация»: Напиши SQL-запрос в `solution.sql`,
-    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
-    = 1`, отсортированных по `username`.'
-  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
-  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
-    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
-    проверки `[MASTER]` должны пройти.
+  zero: Напиши `CREATE TABLE users` с колонками `id` (INTEGER PRIMARY KEY), `email`
+    (TEXT UNIQUE NOT NULL), `role` (TEXT NOT NULL).
+  bachelor: Напиши `CREATE TABLE users` с колонками `id` (INTEGER PRIMARY KEY), `email`
+    (TEXT UNIQUE NOT NULL), `role` (TEXT NOT NULL).
+  master: Напиши `CREATE TABLE users` с колонками `id` (INTEGER PRIMARY KEY), `email`
+    (TEXT UNIQUE NOT NULL), `role` (TEXT NOT NULL).
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.sql`
 - Запусти проверку `verify.py`
 glossary:
-- term: SQL
-  def: Декларативный язык запросов к реляционным базам данных.
-- term: Параметризация
-  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+- term: Реляционные БД и нормализация
+  def: Создание нормализованной таблицы с первичным ключом и UNIQUE.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
-- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
-starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
-  ORDER BY username)
-
-  SELECT 1 WHERE 0;
+- Соблюдай ограничения PRIMARY KEY, UNIQUE, NOT NULL.
+starter_code: '-- TODO: создай таблицу users
 
   '
 blocks:
-  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
-    запрашивать данные из реляционных таблиц. Тема урока: «Реляционные БД и нормализация».'
-  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
-    запросы для аудита доступа, отчётов и защиты от инъекций.
-  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
-    \ BY user;"
+  simple: Нормализация устраняет дублирование данных и защищает целостность через
+    `PRIMARY KEY`, `NOT NULL` и `UNIQUE`.
+  real_life: Если `email` не помечен как `UNIQUE`, злоумышленник или баг могут создать
+    две одинаковые учётные записи.
+  examples: "Пример:\n  CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT UNIQUE\
+    \ NOT NULL, role TEXT NOT NULL);"

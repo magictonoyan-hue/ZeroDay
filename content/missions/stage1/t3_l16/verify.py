@@ -9,11 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Элемент найден', 'passed': mod.binary_search([1, 3, 5, 7, 9], 7) == 3, 'message': 'Ожидался индекс 3'})
-    checks.append({'name': 'Элемент отсутствует', 'passed': mod.binary_search([1, 3, 5], 4) == -1, 'message': 'Ожидался -1'})
-    if diff == 'master':
-        checks.append({'name': '[MASTER] Пустой список', 'passed': mod.binary_search([], 1) == -1, 'message': 'Ожидался -1'})
+    checks.append({'name':'12 знаков, 62 символа','passed': abs(mod.password_entropy(12, 62) - 71.45) < 0.02, 'message':'Ожидалось ~71.45'})
+    checks.append({'name':'Граничный случай','passed': mod.password_entropy(0, 62)==0.0 and mod.password_entropy(10, 1)==0.0, 'message':'Ожидалось 0.0'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

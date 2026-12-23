@@ -1,0 +1,44 @@
+id: t5_l02
+number: 81
+tier: 2
+stage: 5
+title: Виртуальная память и страницы
+summary: Перевод виртуального адреса в номер страницы и смещение (page size 4096).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: ОС делит память на страницы (обычно 4096 байт). Любой виртуальный адрес состоит
+    из номера страницы (`addr // 4096`) и смещения внутри неё (`addr % 4096`).
+  bachelor: 'ОС делит память на страницы (обычно 4096 байт). Любой виртуальный адрес
+    состоит из номера страницы (`addr // 4096`) и смещения внутри неё (`addr % 4096`).
+
+
+    Защита памяти NX/W^X и ASLR работают на уровне страниц виртуальной памяти.'
+  master: Реализуй задачу «Виртуальная память и страницы» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: addr 0x1234 ---> page=1, offset=0x234
+goal:
+  zero: 'Реализуй `split_page(addr: int, page_size: int = 4096) -> tuple[int, int]`,
+    возвращая `(page_number, offset)`.'
+  bachelor: 'Реализуй `split_page(addr: int, page_size: int = 4096) -> tuple[int,
+    int]`, возвращая `(page_number, offset)`.'
+  master: 'Реализуй `split_page(addr: int, page_size: int = 4096) -> tuple[int, int]`,
+    возвращая `(page_number, offset)`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Виртуальная память и страницы
+  def: Перевод виртуального адреса в номер страницы и смещение (page size 4096).
+hints:
+- Используй `divmod(addr, page_size)`.
+starter_code: "def split_page(addr: int, page_size: int = 4096) -> tuple[int, int]:\n\
+  \    # TODO: верни (page_number, offset)\n    return (0, 0)\n"
+blocks:
+  simple: ОС делит память на страницы (обычно 4096 байт). Любой виртуальный адрес
+    состоит из номера страницы (`addr // 4096`) и смещения внутри неё (`addr % 4096`).
+  real_life: Защита памяти NX/W^X и ASLR работают на уровне страниц виртуальной памяти.
+  examples: "Пример:\n  page = addr >> 12; offset = addr & 0xFFF"

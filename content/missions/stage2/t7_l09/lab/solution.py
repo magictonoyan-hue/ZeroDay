@@ -1,6 +1,6 @@
-BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}
+import hmac
 
 
-def is_allowed_target(host: str, allowlist: set[str]) -> bool:
-    # TODO: защитная проверка allowlist против SSRF
+def verify_csrf(expected: str, provided: str) -> bool:
+    # TODO: безопасная проверка CSRF-токена
     return False

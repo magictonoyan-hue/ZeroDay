@@ -3,50 +3,42 @@ number: 176
 tier: 3
 stage: 9
 title: Безопасные практики C vs strcpy
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Статический поиск небезопасных C-функций (gets/strcpy/strcat/sprintf).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: Функции `gets`, `strcpy`, `strcat`, `sprintf` не проверяют размер выходного
+    буфера. Вместо них используют безопасные аналоги (`fgets`, `strncpy`, `snprintf`).
+  bachelor: 'Функции `gets`, `strcpy`, `strcat`, `sprintf` не проверяют размер выходного
+    буфера. Вместо них используют безопасные аналоги (`fgets`, `strncpy`, `snprintf`).
 
 
-    Тема урока: **Безопасные практики C vs strcpy**.'
-  bachelor: Практическое задание по теме «Безопасные практики C vs strcpy». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «Безопасные практики C vs strcpy» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Первое правило аудита C-кода и SAST-проверок.'
+  master: Реализуй задачу «Безопасные практики C vs strcpy» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: C source ---> regex call check ---> risky functions[]
 goal:
-  zero: 'В рамках темы «Безопасные практики C vs strcpy»: Реализуй `safe_slice(buf:
-    bytes, offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
-    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
-  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
-    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`.'
-  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
-    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `find_unsafe_c_calls(code: str) -> list[str]` — верни отсортированный
+    список найденных вызовов из `{''gets'',''strcpy'',''strcat'',''sprintf''}`.'
+  bachelor: 'Реализуй `find_unsafe_c_calls(code: str) -> list[str]` — верни отсортированный
+    список найденных вызовов из `{''gets'',''strcpy'',''strcat'',''sprintf''}`.'
+  master: 'Реализуй `find_unsafe_c_calls(code: str) -> list[str]` — верни отсортированный
+    список найденных вызовов из `{''gets'',''strcpy'',''strcat'',''sprintf''}`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: Безопасные практики C vs strcpy
+  def: Статический поиск небезопасных C-функций (gets/strcpy/strcat/sprintf).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
-  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+- Используй `re.findall(r'\b(gets|strcpy|strcat|sprintf)\s*\(', code)`.
+starter_code: "import re\n\n\ndef find_unsafe_c_calls(code: str) -> list[str]:\n \
+  \   # TODO: найди опасные C-функции в коде\n    return []\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «Безопасные практики C vs strcpy».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: Функции `gets`, `strcpy`, `strcat`, `sprintf` не проверяют размер выходного
+    буфера. Вместо них используют безопасные аналоги (`fgets`, `strncpy`, `snprintf`).
+  real_life: Первое правило аудита C-кода и SAST-проверок.
+  examples: "Пример:\n  BAN = {'gets', 'strcpy', 'strcat', 'sprintf'}"

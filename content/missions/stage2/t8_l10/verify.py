@@ -9,9 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Повтор найден', 'passed': mod.has_reused_nonce(['n1', 'n2', 'n1']) is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Все уникальны', 'passed': mod.has_reused_nonce(['n1', 'n2', 'n3']) is False, 'message': 'Ожидался False'})
+    k1, k2 = mod.csprng_key(32), mod.csprng_key(32)
+    checks.append({'name':'Уникальный 32-байтный ключ','passed': len(k1)==32 and k1!=k2, 'message':'Проверь длину и случайность'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

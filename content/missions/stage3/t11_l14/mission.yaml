@@ -3,55 +3,42 @@ number: 219
 tier: 3
 stage: 11
 title: Policy-as-Code (OPA/Gatekeeper)
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: 'Правило Policy-as-Code: запрет деплоя без обязательных меток.'
 xp: 290
 kind: terminal
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: Policy-as-Code (OPA/Gatekeeper) проверяет конфигурации автоматически по единым
+    правилам организации.
+  bachelor: 'Policy-as-Code (OPA/Gatekeeper) проверяет конфигурации автоматически
+    по единым правилам организации.
 
 
-    Тема урока: **Policy-as-Code (OPA/Gatekeeper)**.'
-  bachelor: Практическое задание по теме «Policy-as-Code (OPA/Gatekeeper)». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «Policy-as-Code (OPA/Gatekeeper)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Каждый сервис в кластере обязан иметь метки `owner` и `env`.'
+  master: Реализуй задачу «Policy-as-Code (OPA/Gatekeeper)» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: labels{} ---> OPA check ---> missing[]
 goal:
-  zero: 'В рамках темы «Policy-as-Code (OPA/Gatekeeper)»: Реализуй `is_allowed_target(host:
-    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
-    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
-    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`.'
-  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
-    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
-    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
-    пройти.'
+  zero: 'Реализуй `missing_labels(labels: dict, required: set[str]) -> list[str]`
+    — верни отсортированный список отсутствующих или пустых меток.'
+  bachelor: 'Реализуй `missing_labels(labels: dict, required: set[str]) -> list[str]`
+    — верни отсортированный список отсутствующих или пустых меток.'
+  master: 'Реализуй `missing_labels(labels: dict, required: set[str]) -> list[str]`
+    — верни отсортированный список отсутствующих или пустых меток.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Policy-as-Code (OPA/Gatekeeper)
+  def: 'Правило Policy-as-Code: запрет деплоя без обязательных меток.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
-  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
-  \ SSRF\n    return False\n"
+- Проверяй `not labels.get(k)`.
+starter_code: "def missing_labels(labels: dict, required: set[str]) -> list[str]:\n\
+  \    return []\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Policy-as-Code (OPA/Gatekeeper)».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: Policy-as-Code (OPA/Gatekeeper) проверяет конфигурации автоматически по
+    единым правилам организации.
+  real_life: Каждый сервис в кластере обязан иметь метки `owner` и `env`.
+  examples: "Пример:\n  required = {'owner', 'env'}"

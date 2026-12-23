@@ -3,47 +3,42 @@ number: 177
 tier: 3
 stage: 9
 title: ASLR и PIE в Linux
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Проверка включённого PIE / ASLR в отчёте checksec.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: ASLR и PIE случайно перемешивают адреса кода и библиотек при каждом запуске,
+    резко усложняя атаки на память.
+  bachelor: 'ASLR и PIE случайно перемешивают адреса кода и библиотек при каждом запуске,
+    резко усложняя атаки на память.
 
 
-    Тема урока: **ASLR и PIE в Linux**.'
-  bachelor: Практическое задание по теме «ASLR и PIE в Linux». Исследователи безопасности
-    проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают форматы
-    ELF/PE.
-  master: Выполни задачу «ASLR и PIE в Linux» чисто и с учётом граничных условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Автоматический аудит бинарных сборок в CI проверяет, что PIE включён.'
+  master: Реализуй задачу «ASLR и PIE в Linux» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: checksec report ---> PIE enabled?
 goal:
-  zero: 'В рамках темы «ASLR и PIE в Linux»: Реализуй `shannon_entropy(data: bytes)
-    -> float` — вычисли энтропию Шеннона (в битах на байт, от `0.0` до `8.0`).'
-  bachelor: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`).'
-  master: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `check_pie_enabled(checksec: dict) -> bool` — верни `True`, если
+    `checksec.get(''PIE'')` равно `''enabled''` или `True`.'
+  bachelor: 'Реализуй `check_pie_enabled(checksec: dict) -> bool` — верни `True`,
+    если `checksec.get(''PIE'')` равно `''enabled''` или `True`.'
+  master: 'Реализуй `check_pie_enabled(checksec: dict) -> bool` — верни `True`, если
+    `checksec.get(''PIE'')` равно `''enabled''` или `True`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: ASLR и PIE в Linux
+  def: Проверка включённого PIE / ASLR в отчёте checksec.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "import math\nfrom collections import Counter\n\n\ndef shannon_entropy(data:\
-  \ bytes) -> float:\n    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))\n\
-  \    return -1.0\n"
+- Обработай и `bool`, и строку в нижнем регистре.
+starter_code: "def check_pie_enabled(checksec: dict) -> bool:\n    # TODO: проверь\
+  \ включён ли PIE\n    return False\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «ASLR и PIE в Linux».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: ASLR и PIE случайно перемешивают адреса кода и библиотек при каждом запуске,
+    резко усложняя атаки на память.
+  real_life: Автоматический аудит бинарных сборок в CI проверяет, что PIE включён.
+  examples: "Пример:\n  report.get('PIE') == 'enabled'"

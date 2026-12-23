@@ -1,0 +1,49 @@
+id: t5_l06
+number: 85
+tier: 2
+stage: 5
+title: Файловые дескрипторы и /proc
+summary: Обнаружение утечки файловых дескрипторов (open vs close).
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Каждый открытый файл или сокет занимает номер дескриптора (FD: 0=stdin, 1=stdout,
+    2=stderr, 3+...). Если их не закрывать, процесс упрётся в лимит `ulimit -n`.'
+  bachelor: 'Каждый открытый файл или сокет занимает номер дескриптора (FD: 0=stdin,
+    1=stdout, 2=stderr, 3+...). Если их не закрывать, процесс упрётся в лимит `ulimit
+    -n`.
+
+
+    Мониторинг `/proc/<pid>/fd` выявляет утечки сокетов в долгоживущих серверах.'
+  master: Реализуй задачу «Файловые дескрипторы и /proc» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: OPEN 3 -> OPEN 4 -> CLOSE 3 ---> leaked={4}
+goal:
+  zero: 'Реализуй `leaked_fds(ops: list[tuple[str, int]]) -> list[int]` — верни отсортированный
+    список FD, оставшихся открытыми после последовательности `(''OPEN'', fd)` / `(''CLOSE'',
+    fd)`.'
+  bachelor: 'Реализуй `leaked_fds(ops: list[tuple[str, int]]) -> list[int]` — верни
+    отсортированный список FD, оставшихся открытыми после последовательности `(''OPEN'',
+    fd)` / `(''CLOSE'', fd)`.'
+  master: 'Реализуй `leaked_fds(ops: list[tuple[str, int]]) -> list[int]` — верни
+    отсортированный список FD, оставшихся открытыми после последовательности `(''OPEN'',
+    fd)` / `(''CLOSE'', fd)`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Файловые дескрипторы и /proc
+  def: Обнаружение утечки файловых дескрипторов (open vs close).
+hints:
+- Используй `set` для активных FD.
+starter_code: "def leaked_fds(ops: list[tuple[str, int]]) -> list[int]:\n    # TODO:\
+  \ верни отсортированный список незакрытых дескрипторов\n    return []\n"
+blocks:
+  simple: 'Каждый открытый файл или сокет занимает номер дескриптора (FD: 0=stdin,
+    1=stdout, 2=stderr, 3+...). Если их не закрывать, процесс упрётся в лимит `ulimit
+    -n`.'
+  real_life: Мониторинг `/proc/<pid>/fd` выявляет утечки сокетов в долгоживущих серверах.
+  examples: "Пример:\n  open_fds = set(); add on OPEN, discard on CLOSE"

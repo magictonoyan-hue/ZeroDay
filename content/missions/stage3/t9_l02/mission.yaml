@@ -3,50 +3,42 @@ number: 170
 tier: 3
 stage: 9
 title: '[TOOL] Инструменты readelf/objdump/nm'
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Извлечение имён секций из вывода readelf -S.
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: 'Утилиты `readelf`, `objdump` и `nm` показывают структуру бинарного файла:
+    код (`.text`), константы (`.rodata`), данные (`.data`).'
+  bachelor: 'Утилиты `readelf`, `objdump` и `nm` показывают структуру бинарного файла:
+    код (`.text`), константы (`.rodata`), данные (`.data`).
 
 
-    Тема урока: **[TOOL] Инструменты readelf/objdump/nm**.'
-  bachelor: Практическое задание по теме «[TOOL] Инструменты readelf/objdump/nm».
-    Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO,
-    а также разбирают форматы ELF/PE.
-  master: Выполни задачу «[TOOL] Инструменты readelf/objdump/nm» чисто и с учётом
-    граничных условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Проверка, есть ли в бинарнике отладочные символы или необычные секции.'
+  master: Реализуй задачу «[TOOL] Инструменты readelf/objdump/nm» чисто, оптимально
+    и с учётом граничных случаев.
+diagram: readelf -S ---> regex ---> ['.text', '.rodata', '.data']
 goal:
-  zero: 'В рамках темы «[TOOL] Инструменты readelf/objdump/nm»: Реализуй `safe_slice(buf:
-    bytes, offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
-    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
-  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
-    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`.'
-  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
-    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `extract_sections(text: str) -> list[str]` — извлеки все имена секций,
+    начинающиеся с точки (`.text`, `.rodata`, `.bss`), в порядке появления.'
+  bachelor: 'Реализуй `extract_sections(text: str) -> list[str]` — извлеки все имена
+    секций, начинающиеся с точки (`.text`, `.rodata`, `.bss`), в порядке появления.'
+  master: 'Реализуй `extract_sections(text: str) -> list[str]` — извлеки все имена
+    секций, начинающиеся с точки (`.text`, `.rodata`, `.bss`), в порядке появления.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: '[TOOL] Инструменты readelf/objdump/nm'
+  def: Извлечение имён секций из вывода readelf -S.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
-  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+- Используй `re.findall(r'\]\s+(\.[A-Za-z0-9_.-]+)', text)`.
+starter_code: "import re\n\n\ndef extract_sections(text: str) -> list[str]:\n    #\
+  \ TODO: верни список имён секций из readelf -S\n    return []\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «[TOOL] Инструменты readelf/objdump/nm».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: 'Утилиты `readelf`, `objdump` и `nm` показывают структуру бинарного файла:
+    код (`.text`), константы (`.rodata`), данные (`.data`).'
+  real_life: Проверка, есть ли в бинарнике отладочные символы или необычные секции.
+  examples: "Пример:\n  '  [ 1] .text  PROGBITS' -> '.text'"

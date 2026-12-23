@@ -1,0 +1,47 @@
+id: t5_l05
+number: 84
+tier: 2
+stage: 5
+title: '[TOOL] Системные вызовы и strace'
+summary: Подсчёт системных вызовов из вывода strace.
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: '`strace` показывает, какие системные вызовы (`openat`, `read`, `write`, `connect`)
+    делает программа к ядру Linux.'
+  bachelor: '`strace` показывает, какие системные вызовы (`openat`, `read`, `write`,
+    `connect`) делает программа к ядру Linux.
+
+
+    Анализ поведения незнакомой утилиты: к каким файлам и адресам она обращается под
+    капотом.'
+  master: Реализуй задачу «[TOOL] Системные вызовы и strace» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: strace log ---> regex ^([a-z0-9_]+)\( ---> Counter
+goal:
+  zero: 'Реализуй `count_syscalls(lines: list[str]) -> dict[str, int]` — извлеки имя
+    каждого системного вызова перед `(` и посчитай частоты.'
+  bachelor: 'Реализуй `count_syscalls(lines: list[str]) -> dict[str, int]` — извлеки
+    имя каждого системного вызова перед `(` и посчитай частоты.'
+  master: 'Реализуй `count_syscalls(lines: list[str]) -> dict[str, int]` — извлеки
+    имя каждого системного вызова перед `(` и посчитай частоты.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: '[TOOL] Системные вызовы и strace'
+  def: Подсчёт системных вызовов из вывода strace.
+hints:
+- Используй `re.match(r'^([a-zA-Z0-9_]+)\(', line.strip())`.
+starter_code: "import re\nfrom collections import Counter\n\n\ndef count_syscalls(lines:\
+  \ list[str]) -> dict[str, int]:\n    # TODO: посчитай частоты системных вызовов\n\
+  \    return {}\n"
+blocks:
+  simple: '`strace` показывает, какие системные вызовы (`openat`, `read`, `write`,
+    `connect`) делает программа к ядру Linux.'
+  real_life: 'Анализ поведения незнакомой утилиты: к каким файлам и адресам она обращается
+    под капотом.'
+  examples: "Пример:\n  openat(AT_FDCWD, '/etc/hosts', O_RDONLY) = 3  -> имя 'openat'"

@@ -3,53 +3,42 @@ number: 218
 tier: 3
 stage: 11
 title: Подпись артефактов (Sigstore)
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Проверка подписи артефакта перед развёртыванием (Sigstore-модель).
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: Криптографическая подпись гарантирует, что контейнерный образ действительно
+    собран твоим CI и не был подменён в реестре.
+  bachelor: 'Криптографическая подпись гарантирует, что контейнерный образ действительно
+    собран твоим CI и не был подменён в реестре.
 
 
-    Тема урока: **Подпись артефактов (Sigstore)**.'
-  bachelor: Практическое задание по теме «Подпись артефактов (Sigstore)». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «Подпись артефактов (Sigstore)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Верификация образов через `cosign` перед запуском в Kubernetes.'
+  master: Реализуй задачу «Подпись артефактов (Sigstore)» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: artifact -> verify sig & issuer -> DEPLOY / BLOCK
 goal:
-  zero: 'В рамках темы «Подпись артефактов (Sigstore)»: Реализуй `audit_dockerfile(text:
-    str) -> list[str]` — найди проблемы: верни `''ROOT_USER''` если нет строки `USER
-    `, и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `verify_artifact_sig(signed: bool, issuer: str, trusted: set[str])
+    -> bool`.'
+  bachelor: 'Реализуй `verify_artifact_sig(signed: bool, issuer: str, trusted: set[str])
+    -> bool`.'
+  master: 'Реализуй `verify_artifact_sig(signed: bool, issuer: str, trusted: set[str])
+    -> bool`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Подпись артефактов (Sigstore)
+  def: Проверка подписи артефакта перед развёртыванием (Sigstore-модель).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Проверь оба условия.
+starter_code: "def verify_artifact_sig(signed: bool, issuer: str, trusted: set[str])\
+  \ -> bool:\n    return False\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Подпись артефактов (Sigstore)».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: Криптографическая подпись гарантирует, что контейнерный образ действительно
+    собран твоим CI и не был подменён в реестре.
+  real_life: Верификация образов через `cosign` перед запуском в Kubernetes.
+  examples: "Пример:\n  signed and issuer in trusted_issuers"

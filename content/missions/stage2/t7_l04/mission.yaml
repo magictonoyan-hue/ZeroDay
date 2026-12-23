@@ -3,51 +3,47 @@ number: 125
 tier: 2
 stage: 7
 title: Cookie flags (HttpOnly/SameSite)
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Проверка защитных флагов Set-Cookie (HttpOnly, Secure, SameSite).
 xp: 240
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: 'Флаги cookie защищают сессию: `HttpOnly` скрывает её от JavaScript, `Secure`
+    разрешает передачу только по HTTPS, `SameSite` снижает риск CSRF.'
+  bachelor: 'Флаги cookie защищают сессию: `HttpOnly` скрывает её от JavaScript, `Secure`
+    разрешает передачу только по HTTPS, `SameSite` снижает риск CSRF.
 
 
-    Тема урока: **Cookie flags (HttpOnly/SameSite)**.'
-  bachelor: Практическое задание по теме «Cookie flags (HttpOnly/SameSite)». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.
-  master: Выполни задачу «Cookie flags (HttpOnly/SameSite)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Любой аудит веб-безопасности проверяет заголовок `Set-Cookie` на наличие всех
+    трёх флагов.'
+  master: Реализуй задачу «Cookie flags (HttpOnly/SameSite)» чисто, оптимально и с
+    учётом граничных случаев.
+diagram: Set-Cookie ---> [HttpOnly, Secure, SameSite] ---> PASS/FAIL
 goal:
-  zero: 'В рамках темы «Cookie flags (HttpOnly/SameSite)»: Реализуй `escape_html(text:
-    str) -> str` и `is_safe_url(url: str) -> bool` (разрешает только `http://` и `https://`).'
-  bachelor: 'Реализуй `escape_html(text: str) -> str` и `is_safe_url(url: str) ->
-    bool` (разрешает только `http://` и `https://`).'
-  master: 'Реализуй `escape_html(text: str) -> str` и `is_safe_url(url: str) -> bool`
-    (разрешает только `http://` и `https://`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `missing_cookie_flags(header: str) -> list[str]` — верни отсортированный
+    список отсутствующих флагов из `[''HttpOnly'', ''SameSite'', ''Secure'']` (без
+    учёта регистра).'
+  bachelor: 'Реализуй `missing_cookie_flags(header: str) -> list[str]` — верни отсортированный
+    список отсутствующих флагов из `[''HttpOnly'', ''SameSite'', ''Secure'']` (без
+    учёта регистра).'
+  master: 'Реализуй `missing_cookie_flags(header: str) -> list[str]` — верни отсортированный
+    список отсутствующих флагов из `[''HttpOnly'', ''SameSite'', ''Secure'']` (без
+    учёта регистра).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: Cookie flags (HttpOnly/SameSite)
+  def: Проверка защитных флагов Set-Cookie (HttpOnly, Secure, SameSite).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "import html\n\n\ndef escape_html(text: str) -> str:\n    # TODO: экранируй\
-  \ HTML-символы\n    return ''\n\n\ndef is_safe_url(url: str) -> bool:\n    # TODO:\
-  \ разреши только http:// и https:// (без учёта регистра)\n    return False\n"
+- Проверяй наличие подстроки `flag.lower() in header.lower()`.
+starter_code: "def missing_cookie_flags(header: str) -> list[str]:\n    # TODO: верни\
+  \ отсутствующие из HttpOnly, SameSite, Secure\n    return []\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «Cookie flags (HttpOnly/SameSite)».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: 'Флаги cookie защищают сессию: `HttpOnly` скрывает её от JavaScript, `Secure`
+    разрешает передачу только по HTTPS, `SameSite` снижает риск CSRF.'
+  real_life: Любой аудит веб-безопасности проверяет заголовок `Set-Cookie` на наличие
+    всех трёх флагов.
+  examples: "Пример:\n  'sid=abc; HttpOnly; Secure; SameSite=Lax'"

@@ -1,3 +1,5 @@
-def audit_dockerfile(text: str) -> list[str]:
-    # TODO: проверь наличие USER и отсутствие :latest в FROM
-    return []
+BLOCK = {'__proto__', 'constructor', 'prototype'}
+
+
+def sanitize_keys(data: dict) -> dict:
+    return {}

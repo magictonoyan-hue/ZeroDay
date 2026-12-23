@@ -1,6 +1,2 @@
-STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}
-
-
-def missing_stride(covered: list[str]) -> list[str]:
-    # TODO: верни отсортированный список непокрытых букв STRIDE
-    return []
+def mitre_coverage(covered: set[str], target: set[str]) -> float:
+    return 0.0

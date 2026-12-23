@@ -1,0 +1,49 @@
+id: t6_l04
+number: 104
+tier: 2
+stage: 6
+title: ARP и локальная сеть
+summary: Обнаружение конфликта IP/MAC в ARP-таблице (признак спуфинга).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: ARP сопоставляет IP-адрес с MAC-адресом в локальной сети. Если за одним IP
+    внезапно числятся два разных MAC, это повод для проверки.
+  bachelor: 'ARP сопоставляет IP-адрес с MAC-адресом в локальной сети. Если за одним
+    IP внезапно числятся два разных MAC, это повод для проверки.
+
+
+    IDS отслеживает смену MAC-адреса шлюза по умолчанию как индикатор ARP-спуфинга.'
+  master: Реализуй задачу «ARP и локальная сеть» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: 192.168.1.1 -> {aa:bb, cc:dd}  ===> CONFLICT!
+goal:
+  zero: 'Реализуй `find_arp_conflicts(entries: list[tuple[str, str]]) -> list[str]`
+    — верни отсортированный список IP с более чем одним уникальным MAC (без учёта
+    регистра).'
+  bachelor: 'Реализуй `find_arp_conflicts(entries: list[tuple[str, str]]) -> list[str]`
+    — верни отсортированный список IP с более чем одним уникальным MAC (без учёта
+    регистра).'
+  master: 'Реализуй `find_arp_conflicts(entries: list[tuple[str, str]]) -> list[str]`
+    — верни отсортированный список IP с более чем одним уникальным MAC (без учёта
+    регистра).'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: ARP и локальная сеть
+  def: Обнаружение конфликта IP/MAC в ARP-таблице (признак спуфинга).
+hints:
+- Храни `defaultdict(set)`.
+starter_code: "from collections import defaultdict\n\n\ndef find_arp_conflicts(entries:\
+  \ list[tuple[str, str]]) -> list[str]:\n    # TODO: верни IP с несколькими разными\
+  \ MAC\n    return []\n"
+blocks:
+  simple: ARP сопоставляет IP-адрес с MAC-адресом в локальной сети. Если за одним
+    IP внезапно числятся два разных MAC, это повод для проверки.
+  real_life: IDS отслеживает смену MAC-адреса шлюза по умолчанию как индикатор ARP-спуфинга.
+  examples: "Пример:\n  mapping[ip].add(mac); conflicts = [ip for ip, macs in mapping.items()\
+    \ if len(macs) > 1]"

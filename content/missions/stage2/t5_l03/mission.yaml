@@ -1,0 +1,46 @@
+id: t5_l03
+number: 82
+tier: 2
+stage: 5
+title: Процессы, fork и exec
+summary: Поиск процессов-сирот и построение дерева PID/PPID.
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: В Linux каждый процесс создаётся родителем (`fork`/`exec`). У каждого процесса
+    есть свой `PID` и `PPID` родителя.
+  bachelor: 'В Linux каждый процесс создаётся родителем (`fork`/`exec`). У каждого
+    процесса есть свой `PID` и `PPID` родителя.
+
+
+    Анализ подозрительных дочерних процессов (например, веб-сервер внезапно породил
+    `/bin/sh`) — ключевой приём обнаружения вторжений.'
+  master: Реализуй задачу «Процессы, fork и exec» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: systemd(1) -> nginx(100) -> worker(101)
+goal:
+  zero: 'Реализуй `children_of(procs: list[dict], parent_pid: int) -> list[int]` —
+    верни отсортированный список `pid` процессов с `ppid == parent_pid`.'
+  bachelor: 'Реализуй `children_of(procs: list[dict], parent_pid: int) -> list[int]`
+    — верни отсортированный список `pid` процессов с `ppid == parent_pid`.'
+  master: 'Реализуй `children_of(procs: list[dict], parent_pid: int) -> list[int]`
+    — верни отсортированный список `pid` процессов с `ppid == parent_pid`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Процессы, fork и exec
+  def: Поиск процессов-сирот и построение дерева PID/PPID.
+hints:
+- Фильтруй по `p['ppid'] == parent_pid`.
+starter_code: "def children_of(procs: list[dict], parent_pid: int) -> list[int]:\n\
+  \    # TODO: верни отсортированный список дочерних PID\n    return []\n"
+blocks:
+  simple: В Linux каждый процесс создаётся родителем (`fork`/`exec`). У каждого процесса
+    есть свой `PID` и `PPID` родителя.
+  real_life: Анализ подозрительных дочерних процессов (например, веб-сервер внезапно
+    породил `/bin/sh`) — ключевой приём обнаружения вторжений.
+  examples: "Пример:\n  children = [p['pid'] for p in procs if p['ppid'] == parent_pid]"

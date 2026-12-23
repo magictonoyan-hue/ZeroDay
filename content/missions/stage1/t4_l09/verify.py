@@ -7,17 +7,12 @@ sql = (ws / 'solution.sql').read_text(encoding='utf-8').strip()
 checks = []
 try:
     con = sqlite3.connect(':memory:')
-    con.execute('CREATE TABLE users (username TEXT, role TEXT, active INTEGER)')
-    con.executemany('INSERT INTO users VALUES (?, ?, ?)', [
-        ('alice', 'admin', 1),
-        ('bob', 'admin', 0),
-        ('carol', 'user', 1),
-        ('dave', 'admin', 1),
-    ])
-    rows = [r[0] for r in con.execute(sql).fetchall()]
-    checks.append({'name': 'Результат SQL-запроса', 'passed': rows == ['alice', 'dave'], 'message': f'Получено: {rows!r}'})
+    con.executescript("CREATE TABLE users(id INT, name TEXT); CREATE TABLE logins(user_id INT, ip TEXT); INSERT INTO users VALUES(1,'alice'),(2,'bob'); INSERT INTO logins VALUES(2,'10.0.0.2'),(1,'10.0.0.1');")
+    rows = con.execute(sql).fetchall()
+    exp = [('alice', '10.0.0.1'), ('bob', '10.0.0.2')]
+    checks.append({'name': 'Результат SQL', 'passed': rows == exp, 'message': f'Получено: {rows!r}'})
 except Exception as e:
-    checks.append({'name': 'Выполнение SQL', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
+    checks.append({'name': 'Ошибка SQL', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)
 print(json.dumps({'passed': passed, 'score': sum(c['passed'] for c in checks), 'max_score': len(checks), 'checks': checks}, ensure_ascii=False))
 sys.exit(0 if passed else 1)

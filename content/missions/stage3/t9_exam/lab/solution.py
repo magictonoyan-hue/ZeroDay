@@ -1,7 +1,6 @@
-import math
-from collections import Counter
+import re
 
 
-def shannon_entropy(data: bytes) -> float:
-    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))
-    return -1.0
+def binary_audit(header: bytes, seg_perms: str, src_snippet: str) -> list[str]:
+    # TODO: верни отсортированный список дефектов
+    return []

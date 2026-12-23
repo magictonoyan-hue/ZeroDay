@@ -9,9 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    checks.append({'name': 'Разрешённый хост', 'passed': mod.is_allowed_target('api.example.com', {'api.example.com'}) is True, 'message': 'Ожидался True'})
-    checks.append({'name': 'Блокировка metadata/localhost', 'passed': mod.is_allowed_target('169.254.169.254', {'169.254.169.254'}) is False and mod.is_allowed_target('localhost', {'localhost'}) is False, 'message': 'Ожидался False'})
+    r = mod.find_vulnerable_deps({'a':'1.0','b':'2.0'}, {'a':{'1.0'},'b':{'1.9'}})
+    checks.append({'name':'Найден пакет a','passed': r==['a'], 'message':f'Получено: {r!r}'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)

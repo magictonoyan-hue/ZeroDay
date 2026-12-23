@@ -3,49 +3,43 @@ number: 181
 tier: 3
 stage: 9
 title: 'Format String: причины и аудит'
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Статический аудит вызовов printf на риск format string.
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: 'Передавать пользовательскую строку первым аргументом в `printf(user)` опасно.
+    Правильно: `printf("%s", user)`.'
+  bachelor: 'Передавать пользовательскую строку первым аргументом в `printf(user)`
+    опасно. Правильно: `printf("%s", user)`.
 
 
-    Тема урока: **Format String: причины и аудит**.'
-  bachelor: 'Практическое задание по теме «Format String: причины и аудит». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.'
-  master: 'Выполни задачу «Format String: причины и аудит» чисто и с учётом граничных
-    условий (`verify.py`).'
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Простейшее правило компилятора `-Wformat-security` ловит такие ошибки на сборке.'
+  master: 'Реализуй задачу «Format String: причины и аудит» чисто, оптимально и с
+    учётом граничных случаев.'
+diagram: printf(arg) ---> literal format string? ---> SAFE/UNSAFE
 goal:
-  zero: 'В рамках темы «Format String: причины и аудит»: Реализуй `detect_binary_format(header:
-    bytes) -> str` — верни `''ELF''` для `\x7fELF`, `''PE''` для `MZ`, `''SCRIPT''`
-    для `#!`, иначе `''UNKNOWN''`.'
-  bachelor: 'Реализуй `detect_binary_format(header: bytes) -> str` — верни `''ELF''`
-    для `\x7fELF`, `''PE''` для `MZ`, `''SCRIPT''` для `#!`, иначе `''UNKNOWN''`.'
-  master: 'Реализуй `detect_binary_format(header: bytes) -> str` — верни `''ELF''`
-    для `\x7fELF`, `''PE''` для `MZ`, `''SCRIPT''` для `#!`, иначе `''UNKNOWN''`.
-    Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_safe_printf(call: str) -> bool` — верни `True`, если первый
+    аргумент начинается с кавычки `"` (формат-литерал).'
+  bachelor: 'Реализуй `is_safe_printf(call: str) -> bool` — верни `True`, если первый
+    аргумент начинается с кавычки `"` (формат-литерал).'
+  master: 'Реализуй `is_safe_printf(call: str) -> bool` — верни `True`, если первый
+    аргумент начинается с кавычки `"` (формат-литерал).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: Format String
+  def: Статический аудит вызовов printf на риск format string.
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def detect_binary_format(header: bytes) -> str:\n    # TODO: определи\
-  \ формат по магическим байтам\n    return 'UNKNOWN'\n"
+- Найди текст внутри `printf(` и сделай `.lstrip()`.
+starter_code: "def is_safe_printf(call: str) -> bool:\n    # TODO: проверь, что первый\
+  \ аргумент printf — строковый литерал\n    return False\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «Format String: причины и аудит».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: 'Передавать пользовательскую строку первым аргументом в `printf(user)` опасно.
+    Правильно: `printf("%s", user)`.'
+  real_life: Простейшее правило компилятора `-Wformat-security` ловит такие ошибки
+    на сборке.
+  examples: "Пример:\n  unsafe: printf(msg)  |  safe: printf(\"%s\", msg)"

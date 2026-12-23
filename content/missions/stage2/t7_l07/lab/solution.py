@@ -1,11 +1,6 @@
 import html
 
 
-def escape_html(text: str) -> str:
-    # TODO: экранируй HTML-символы
+def render_comment(author: str, body: str) -> str:
+    # TODO: верни безопасный HTML-параграф
     return ''
-
-
-def is_safe_url(url: str) -> bool:
-    # TODO: разреши только http:// и https:// (без учёта регистра)
-    return False

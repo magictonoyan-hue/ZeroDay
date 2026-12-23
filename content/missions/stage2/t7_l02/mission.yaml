@@ -3,55 +3,42 @@ number: 123
 tier: 2
 stage: 7
 title: 'FastAPI: маршруты и схемы'
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: Валидация входного словаря по схеме (аналог Pydantic).
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: Веб-фреймворки вроде FastAPI проверяют типы и обязательные поля до попадания
+    данных в бизнес-логику.
+  bachelor: 'Веб-фреймворки вроде FastAPI проверяют типы и обязательные поля до попадания
+    данных в бизнес-логику.
 
 
-    Тема урока: **FastAPI: маршруты и схемы**.'
-  bachelor: 'Практическое задание по теме «FastAPI: маршруты и схемы». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.'
-  master: 'Выполни задачу «FastAPI: маршруты и схемы» чисто и с учётом граничных условий
-    (`verify.py`).'
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Строгая валидация отсекает мусор и неожиданные типы на границе API.'
+  master: 'Реализуй задачу «FastAPI: маршруты и схемы» чисто, оптимально и с учётом
+    граничных случаев.'
+diagram: JSON body ---> schema check ---> valid / 422
 goal:
-  zero: 'В рамках темы «FastAPI: маршруты и схемы»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `validate_user_payload(data: dict) -> bool`: есть непустая строка
+    `''username''`, `isinstance(age, int)` (не bool!) и `0 <= age <= 150`.'
+  bachelor: 'Реализуй `validate_user_payload(data: dict) -> bool`: есть непустая строка
+    `''username''`, `isinstance(age, int)` (не bool!) и `0 <= age <= 150`.'
+  master: 'Реализуй `validate_user_payload(data: dict) -> bool`: есть непустая строка
+    `''username''`, `isinstance(age, int)` (не bool!) и `0 <= age <= 150`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: FastAPI
+  def: Валидация входного словаря по схеме (аналог Pydantic).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Проверяй `not isinstance(age, bool)`.
+starter_code: "def validate_user_payload(data: dict) -> bool:\n    # TODO: проверь\
+  \ username и age\n    return False\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «FastAPI: маршруты
-    и схемы».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: Веб-фреймворки вроде FastAPI проверяют типы и обязательные поля до попадания
+    данных в бизнес-логику.
+  real_life: Строгая валидация отсекает мусор и неожиданные типы на границе API.
+  examples: "Пример:\n  isinstance(data.get('age'), int) and data['age'] >= 0"

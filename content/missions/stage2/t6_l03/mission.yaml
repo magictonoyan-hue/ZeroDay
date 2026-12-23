@@ -1,0 +1,46 @@
+id: t6_l03
+number: 103
+tier: 2
+stage: 6
+title: Подсети и маршрутизация
+summary: Выбор маршрута по правилу самого длинного префикса (LPM).
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: Если IP подходит под несколько маршрутов (например, `0.0.0.0/0` и `10.0.0.0/24`),
+    маршрутизатор всегда выбирает **самую узкую маску** (наибольший prefixlen).
+  bachelor: 'Если IP подходит под несколько маршрутов (например, `0.0.0.0/0` и `10.0.0.0/24`),
+    маршрутизатор всегда выбирает **самую узкую маску** (наибольший prefixlen).
+
+
+    Базовый принцип работы всех IP-маршрутизаторов в интернете и облаках.'
+  master: Реализуй задачу «Подсети и маршрутизация» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: 10.0.0.5 matches 0.0.0.0/0 (gw1) & 10.0.0.0/24 (gw2) -> gw2!
+goal:
+  zero: 'Реализуй `lookup_route(ip: str, routes: list[tuple[str, str]]) -> str | None`
+    — `routes` это список `(cidr, gateway)`. Верни шлюз маршрута с максимальным `prefixlen`.'
+  bachelor: 'Реализуй `lookup_route(ip: str, routes: list[tuple[str, str]]) -> str
+    | None` — `routes` это список `(cidr, gateway)`. Верни шлюз маршрута с максимальным
+    `prefixlen`.'
+  master: 'Реализуй `lookup_route(ip: str, routes: list[tuple[str, str]]) -> str |
+    None` — `routes` это список `(cidr, gateway)`. Верни шлюз маршрута с максимальным
+    `prefixlen`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Подсети и маршрутизация
+  def: Выбор маршрута по правилу самого длинного префикса (LPM).
+hints:
+- Отфильтруй подходящие сети через `ip_addr in net`.
+starter_code: "import ipaddress\n\n\ndef lookup_route(ip: str, routes: list[tuple[str,\
+  \ str]]):\n    # TODO: longest prefix match\n    return None\n"
+blocks:
+  simple: Если IP подходит под несколько маршрутов (например, `0.0.0.0/0` и `10.0.0.0/24`),
+    маршрутизатор всегда выбирает **самую узкую маску** (наибольший prefixlen).
+  real_life: Базовый принцип работы всех IP-маршрутизаторов в интернете и облаках.
+  examples: "Пример:\n  max(matching, key=lambda r: net.prefixlen)"

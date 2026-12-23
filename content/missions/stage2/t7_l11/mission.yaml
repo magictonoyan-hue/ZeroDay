@@ -3,55 +3,42 @@ number: 132
 tier: 2
 stage: 7
 title: IDOR и проверка владения
-summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+summary: 'Защита от IDOR: проверка владельца объекта перед выдачей.'
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования.
+  zero: IDOR возникает, когда сервер проверяет «вошёл ли пользователь», но забывает
+    проверить «принадлежит ли ему этот документ».
+  bachelor: 'IDOR возникает, когда сервер проверяет «вошёл ли пользователь», но забывает
+    проверить «принадлежит ли ему этот документ».
 
 
-    Тема урока: **IDOR и проверка владения**.'
-  bachelor: Практическое задание по теме «IDOR и проверка владения». AppSec-инженеры
-    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
-    запросы.
-  master: Выполни задачу «IDOR и проверка владения» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
-  ответ]'
+    Один из самых частых багов на bug bounty программах.'
+  master: Реализуй задачу «IDOR и проверка владения» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: req(user_id, obj) ---> owner check ---> 200 / 403
 goal:
-  zero: 'В рамках темы «IDOR и проверка владения»: Реализуй `is_safe_path(base_dir:
-    str, rel_path: str) -> bool` — проверь через `pathlib.Path.resolve()`, что итоговый
-    путь не выходит за пределы `base_dir` (защита от Path Traversal).'
-  bachelor: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal).'
-  master: 'Реализуй `is_safe_path(base_dir: str, rel_path: str) -> bool` — проверь
-    через `pathlib.Path.resolve()`, что итоговый путь не выходит за пределы `base_dir`
-    (защита от Path Traversal). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `can_read_doc(user_id: int, role: str, doc_owner_id: int) -> bool`
+    — разрешено владельцу или роли `''admin''`.'
+  bachelor: 'Реализуй `can_read_doc(user_id: int, role: str, doc_owner_id: int) ->
+    bool` — разрешено владельцу или роли `''admin''`.'
+  master: 'Реализуй `can_read_doc(user_id: int, role: str, doc_owner_id: int) -> bool`
+    — разрешено владельцу или роли `''admin''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: AppSec
-  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
-- term: Санитизация
-  def: Очистка или экранирование недоверенного ввода перед использованием.
+- term: IDOR и проверка владения
+  def: 'Защита от IDOR: проверка владельца объекта перед выдачей.'
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
-  \ HTML."
-starter_code: "from pathlib import Path\n\n\ndef is_safe_path(base_dir: str, rel_path:\
-  \ str) -> bool:\n    # TODO: проверь, что (Path(base_dir) / rel_path).resolve()\
-  \ внутри Path(base_dir).resolve()\n    return False\n"
+- Верни `user_id == doc_owner_id or role == 'admin'`.
+starter_code: "def can_read_doc(user_id: int, role: str, doc_owner_id: int) -> bool:\n\
+  \    # TODO: проверка владения документом\n    return False\n"
 blocks:
-  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
-    данным пользователя без проверки и экранирования. Тема урока: «IDOR и проверка
-    владения».'
-  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
-    контроль доступа и параметризованные запросы.
-  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
-    \ текста в HTML."
+  simple: IDOR возникает, когда сервер проверяет «вошёл ли пользователь», но забывает
+    проверить «принадлежит ли ему этот документ».
+  real_life: Один из самых частых багов на bug bounty программах.
+  examples: "Пример:\n  return user_id == obj_owner_id or role == 'admin'"

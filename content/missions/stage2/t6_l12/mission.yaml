@@ -1,0 +1,47 @@
+id: t6_l12
+number: 112
+tier: 2
+stage: 6
+title: '[TOOL] Анализ дампов: tshark и PCAP'
+summary: Подсчёт топ-разговорчивых источников (talkers) из CSV-выгрузки tshark.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: При анализе дампа PCAP полезно сразу узнать, какие IP-адреса отправили больше
+    всего пакетов.
+  bachelor: 'При анализе дампа PCAP полезно сразу узнать, какие IP-адреса отправили
+    больше всего пакетов.
+
+
+    Команда `tshark -r cap.pcap -T fields -e ip.src` часто становится первым шагом
+    сетевого расследования.'
+  master: 'Реализуй задачу «[TOOL] Анализ дампов: tshark и PCAP» чисто, оптимально
+    и с учётом граничных случаев.'
+diagram: ip.src stream ---> Counter ---> top N talkers
+goal:
+  zero: 'Реализуй `top_talkers(packets: list[dict], n: int = 2) -> list[tuple[str,
+    int]]` — верни топ-`n` IP по полю `''src''`.'
+  bachelor: 'Реализуй `top_talkers(packets: list[dict], n: int = 2) -> list[tuple[str,
+    int]]` — верни топ-`n` IP по полю `''src''`.'
+  master: 'Реализуй `top_talkers(packets: list[dict], n: int = 2) -> list[tuple[str,
+    int]]` — верни топ-`n` IP по полю `''src''`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: '[TOOL] Анализ дампов'
+  def: Подсчёт топ-разговорчивых источников (talkers) из CSV-выгрузки tshark.
+hints:
+- Используй `Counter(p['src'] for p in packets).most_common(n)`.
+starter_code: "from collections import Counter\n\n\ndef top_talkers(packets: list[dict],\
+  \ n: int = 2) -> list[tuple[str, int]]:\n    # TODO: верни top n (src_ip, count)\n\
+  \    return []\n"
+blocks:
+  simple: При анализе дампа PCAP полезно сразу узнать, какие IP-адреса отправили больше
+    всего пакетов.
+  real_life: Команда `tshark -r cap.pcap -T fields -e ip.src` часто становится первым
+    шагом сетевого расследования.
+  examples: "Пример:\n  Counter(src_ips).most_common(n)"

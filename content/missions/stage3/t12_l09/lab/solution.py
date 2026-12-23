@@ -1,6 +1,5 @@
-import ipaddress
+from collections import defaultdict
 
 
-def ip_in_cidr(ip: str, cidr: str) -> bool:
-    # TODO: используй ipaddress.ip_address и ip_network(strict=False)
-    return False
+def correlate_attack(events: list[tuple[str, str]]) -> list[str]:
+    return []

@@ -1,7 +1,3 @@
-import math
-from collections import Counter
-
-
-def shannon_entropy(data: bytes) -> float:
-    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))
-    return -1.0
+def ecc_to_rsa_bits(ecc_bits: int) -> int:
+    # TODO: верни эквивалентный размер ключа RSA
+    return 0

@@ -3,48 +3,42 @@ number: 155
 tier: 2
 stage: 8
 title: AES-GCM и AEAD-схемы
-summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+summary: Проверка выбора AEAD-режима (разрешить GCM / ChaCha20-Poly1305).
 xp: 240
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей.
+  zero: AEAD-режимы (Authenticated Encryption with Associated Data) одновременно шифруют
+    данные **и** защищают их от подмены.
+  bachelor: 'AEAD-режимы (Authenticated Encryption with Associated Data) одновременно
+    шифруют данные **и** защищают их от подмены.
 
 
-    Тема урока: **AES-GCM и AEAD-схемы**.'
-  bachelor: Практическое задание по теме «AES-GCM и AEAD-схемы». Инженеры проверяют
-    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
-    уникальность nonce.
-  master: Выполни задачу «AES-GCM и AEAD-схемы» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+    Современные стандарты (TLS 1.3, WireGuard) используют только AEAD.'
+  master: Реализуй задачу «AES-GCM и AEAD-схемы» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: AES-ECB -> BAD  |  AES-256-GCM -> GOOD
 goal:
-  zero: 'В рамках темы «AES-GCM и AEAD-схемы»: Реализуй `shannon_entropy(data: bytes)
-    -> float` — вычисли энтропию Шеннона (в битах на байт, от `0.0` до `8.0`).'
-  bachelor: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`).'
-  master: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
-    (в битах на байт, от `0.0` до `8.0`). Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_aead_cipher(name: str) -> bool` — верни `True` для `''AES-128-GCM''`,
+    `''AES-256-GCM''`, `''CHACHA20-POLY1305''` (без учёта регистра).'
+  bachelor: 'Реализуй `is_aead_cipher(name: str) -> bool` — верни `True` для `''AES-128-GCM''`,
+    `''AES-256-GCM''`, `''CHACHA20-POLY1305''` (без учёта регистра).'
+  master: 'Реализуй `is_aead_cipher(name: str) -> bool` — верни `True` для `''AES-128-GCM''`,
+    `''AES-256-GCM''`, `''CHACHA20-POLY1305''` (без учёта регистра).'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: HMAC
-  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
-- term: Nonce
-  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+- term: AES-GCM и AEAD-схемы
+  def: Проверка выбора AEAD-режима (разрешить GCM / ChaCha20-Poly1305).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
-starter_code: "import math\nfrom collections import Counter\n\n\ndef shannon_entropy(data:\
-  \ bytes) -> float:\n    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))\n\
-  \    return -1.0\n"
+- Сравнивай `name.strip().upper()`.
+starter_code: "def is_aead_cipher(name: str) -> bool:\n    # TODO: разрешить только\
+  \ AEAD-режимы\n    return False\n"
 blocks:
-  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
-    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «AES-GCM и AEAD-схемы».'
-  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
-    хэшей и контролируют уникальность nonce.
-  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+  simple: AEAD-режимы (Authenticated Encryption with Associated Data) одновременно
+    шифруют данные **и** защищают их от подмены.
+  real_life: Современные стандарты (TLS 1.3, WireGuard) используют только AEAD.
+  examples: "Пример:\n  {'AES-256-GCM', 'CHACHA20-POLY1305'}"

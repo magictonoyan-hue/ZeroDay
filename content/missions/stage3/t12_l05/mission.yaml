@@ -3,57 +3,48 @@ number: 226
 tier: 3
 stage: 12
 title: Анализ памяти (основы Volatility)
-summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
-  PYTHON.'
+summary: Поиск скрытого процесса (сравнение pslist и psscan).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
-    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+  zero: При анализе дампа памяти (Volatility) сравнивают обычный список процессов
+    (`pslist`) и глубокое сканирование пулов (`psscan`). Разница указывает на скрытые
+    или завершённые процессы.
+  bachelor: 'При анализе дампа памяти (Volatility) сравнивают обычный список процессов
+    (`pslist`) и глубокое сканирование пулов (`psscan`). Разница указывает на скрытые
+    или завершённые процессы.
 
 
-    Тема урока: **Анализ памяти (основы Volatility)**.'
-  bachelor: Практическое задание по теме «Анализ памяти (основы Volatility)». Команда
-    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
-    чёткие рекомендации.
-  master: Выполни задачу «Анализ памяти (основы Volatility)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
-  Report]'
+    Один из базовых приёмов memory forensics.'
+  master: Реализуй задачу «Анализ памяти (основы Volatility)» чисто, оптимально и
+    с учётом граничных случаев.
+diagram: psscan - pslist ---> hidden PIDs[]
 goal:
-  zero: 'В рамках темы «Анализ памяти (основы Volatility)»: Реализуй `missing_stride(covered:
-    list[str]) -> list[str]` — верни отсортированный список категорий **STRIDE**,
-    которые ещё не покрыты (`S, T, R, I, D, E`).'
-  bachelor: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`).'
-  master: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
-    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`). Все
-    проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `hidden_pids(pslist: list[int], psscan: list[int]) -> list[int]`
+    — верни отсортированный список PID, которые есть в `psscan`, но отсутствуют в
+    `pslist`.'
+  bachelor: 'Реализуй `hidden_pids(pslist: list[int], psscan: list[int]) -> list[int]`
+    — верни отсортированный список PID, которые есть в `psscan`, но отсутствуют в
+    `pslist`.'
+  master: 'Реализуй `hidden_pids(pslist: list[int], psscan: list[int]) -> list[int]`
+    — верни отсортированный список PID, которые есть в `psscan`, но отсутствуют в
+    `pslist`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DFIR
-  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
-    на инциденты.
-- term: STRIDE
-  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
-    Elevation of Privilege.'
+- term: Анализ памяти (основы Volatility)
+  def: Поиск скрытого процесса (сравнение pslist и psscan).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
-  \ summary}`."
-starter_code: "STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}\n\n\ndef missing_stride(covered:\
-  \ list[str]) -> list[str]:\n    # TODO: верни отсортированный список непокрытых\
-  \ букв STRIDE\n    return []\n"
+- Используй разность множеств.
+starter_code: "def hidden_pids(pslist: list[int], psscan: list[int]) -> list[int]:\n\
+  \    return []\n"
 blocks:
-  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
-    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
-    «Анализ памяти (основы Volatility)».'
-  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
-    по STRIDE и формирует чёткие рекомендации.
-  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
-    \ severity, summary}`."
+  simple: При анализе дампа памяти (Volatility) сравнивают обычный список процессов
+    (`pslist`) и глубокое сканирование пулов (`psscan`). Разница указывает на скрытые
+    или завершённые процессы.
+  real_life: Один из базовых приёмов memory forensics.
+  examples: "Пример:\n  hidden = sorted(set(psscan) - set(pslist))"

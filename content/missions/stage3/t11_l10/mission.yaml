@@ -3,53 +3,41 @@ number: 215
 tier: 3
 stage: 11
 title: Pod Security Standards
-summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+summary: Валидация профиля Pod Security Standards (baseline / restricted).
 xp: 290
 kind: docker
 language: python
 target_file: solution.py
 theory:
-  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+  zero: 'Kubernetes определяет три уровня: `privileged`, `baseline`, `restricted`.
+    Для продакшена рекомендуются `baseline` или `restricted`.'
+  bachelor: 'Kubernetes определяет три уровня: `privileged`, `baseline`, `restricted`.
+    Для продакшена рекомендуются `baseline` или `restricted`.
 
 
-    Тема урока: **Pod Security Standards**.'
-  bachelor: Практическое задание по теме «Pod Security Standards». DevSecOps-пайплайны
-    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
-  master: Выполни задачу «Pod Security Standards» чисто и с учётом граничных условий
-    (`verify.py`).
-diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
-  / FINDINGS]'
+    Автоматический контроль стандартов безопасности для namespace.'
+  master: Реализуй задачу «Pod Security Standards» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: privileged (NO) | baseline (OK) | restricted (BEST)
 goal:
-  zero: 'В рамках темы «Pod Security Standards»: Реализуй `audit_dockerfile(text:
-    str) -> list[str]` — найди проблемы: верни `''ROOT_USER''` если нет строки `USER
-    `, и `''LATEST_TAG''` если есть `FROM ` с `:latest`.'
-  bachelor: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы:
-    верни `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM
-    ` с `:latest`.'
-  master: 'Реализуй `audit_dockerfile(text: str) -> list[str]` — найди проблемы: верни
-    `''ROOT_USER''` если нет строки `USER `, и `''LATEST_TAG''` если есть `FROM `
-    с `:latest`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `is_allowed_pss(profile: str) -> bool` — разрешает только `''baseline''`
+    и `''restricted''`.'
+  bachelor: 'Реализуй `is_allowed_pss(profile: str) -> bool` — разрешает только `''baseline''`
+    и `''restricted''`.'
+  master: 'Реализуй `is_allowed_pss(profile: str) -> bool` — разрешает только `''baseline''`
+    и `''restricted''`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: DevSecOps
-  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
-- term: Least Privilege
-  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+- term: Pod Security Standards
+  def: Валидация профиля Pod Security Standards (baseline / restricted).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
-  \ тегов."
-starter_code: "def audit_dockerfile(text: str) -> list[str]:\n    # TODO: проверь\
-  \ наличие USER и отсутствие :latest в FROM\n    return []\n"
+- Нормализуй к нижнему регистру.
+starter_code: "def is_allowed_pss(profile: str) -> bool:\n    return False\n"
 blocks:
-  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
-    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
-    Тема урока: «Pod Security Standards».'
-  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
-    до выкатки в продакшен.
-  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
-    \ `:latest` тегов."
+  simple: 'Kubernetes определяет три уровня: `privileged`, `baseline`, `restricted`.
+    Для продакшена рекомендуются `baseline` или `restricted`.'
+  real_life: Автоматический контроль стандартов безопасности для namespace.
+  examples: "Пример:\n  profile in {'baseline', 'restricted'}"

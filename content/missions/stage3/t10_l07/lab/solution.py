@@ -1,7 +1,3 @@
-import math
-from collections import Counter
-
-
-def shannon_entropy(data: bytes) -> float:
-    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))
-    return -1.0
+def yara_like_match(data: bytes, patterns: list[bytes], min_hits: int) -> bool:
+    # TODO: проверь >= min_hits совпадений шаблонов
+    return False

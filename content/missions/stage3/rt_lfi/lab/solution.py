@@ -1,6 +1,5 @@
-BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}
+from pathlib import Path
 
 
-def is_allowed_target(host: str, allowlist: set[str]) -> bool:
-    # TODO: защитная проверка allowlist против SSRF
+def is_safe_path(base_dir: str, rel_path: str) -> bool:
     return False

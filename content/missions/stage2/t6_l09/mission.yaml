@@ -1,0 +1,44 @@
+id: t6_l09
+number: 109
+tier: 2
+stage: 6
+title: HTTP/1.1 и HTTP/2
+summary: Парсинг стартовой строки и заголовков HTTP-запроса.
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: 'HTTP-запрос состоит из стартовой строки (`GET /api HTTP/1.1`), заголовков
+    (`Host: example.com`) и тела.'
+  bachelor: 'HTTP-запрос состоит из стартовой строки (`GET /api HTTP/1.1`), заголовков
+    (`Host: example.com`) и тела.
+
+
+    HTTP Proxy (Burp/mitmproxy) разбирает и проверяет заголовки каждого запроса.'
+  master: Реализуй задачу «HTTP/1.1 и HTTP/2» чисто, оптимально и с учётом граничных
+    случаев.
+diagram: 'GET /login HTTP/1.1\nHost: lab.local ---> {''method'':''GET'',''path'':''/login'',''host'':''lab.local''}'
+goal:
+  zero: 'Реализуй `parse_http_req(raw: str) -> dict`, возвращая `{''method'': ...,
+    ''path'': ..., ''headers'': {lower_key: val}}`.'
+  bachelor: 'Реализуй `parse_http_req(raw: str) -> dict`, возвращая `{''method'':
+    ..., ''path'': ..., ''headers'': {lower_key: val}}`.'
+  master: 'Реализуй `parse_http_req(raw: str) -> dict`, возвращая `{''method'': ...,
+    ''path'': ..., ''headers'': {lower_key: val}}`.'
+checklist:
+- Прочитай объяснение и пример
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: HTTP/1.1 и HTTP/2
+  def: Парсинг стартовой строки и заголовков HTTP-запроса.
+hints:
+- Разделяй заголовки через `line.split(':', 1)`.
+starter_code: "def parse_http_req(raw: str) -> dict:\n    # TODO: распарси стартовую\
+  \ строку и заголовки\n    return {'method': '', 'path': '', 'headers': {}}\n"
+blocks:
+  simple: 'HTTP-запрос состоит из стартовой строки (`GET /api HTTP/1.1`), заголовков
+    (`Host: example.com`) и тела.'
+  real_life: HTTP Proxy (Burp/mitmproxy) разбирает и проверяет заголовки каждого запроса.
+  examples: "Пример:\n  method, path, _ = lines[0].split()"

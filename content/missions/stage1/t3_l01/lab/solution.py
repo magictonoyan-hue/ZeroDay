@@ -1,3 +1,3 @@
-def binary_search(arr: list[int], target: int) -> int:
-    # TODO: реализуй бинарный поиск за O(log n)
-    return -1
+def classify_complexity(op_name: str) -> str:
+    # TODO: верни Big-O оценку для операции
+    return 'UNKNOWN'

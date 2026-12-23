@@ -3,50 +3,40 @@ number: 182
 tier: 3
 stage: 9
 title: Control-Flow Integrity (CFI)
-summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+summary: Проверка цели косвенного перехода (модель CFI).
 xp: 290
 kind: code
 language: python
 target_file: solution.py
 theory:
-  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла.
+  zero: Control-Flow Integrity (CFI) гарантирует, что косвенные вызовы передают управление
+    только на заранее разрешённые точки входа функций.
+  bachelor: 'Control-Flow Integrity (CFI) гарантирует, что косвенные вызовы передают
+    управление только на заранее разрешённые точки входа функций.
 
 
-    Тема урока: **Control-Flow Integrity (CFI)**.'
-  bachelor: Практическое задание по теме «Control-Flow Integrity (CFI)». Исследователи
-    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
-    форматы ELF/PE.
-  master: Выполни задачу «Control-Flow Integrity (CFI)» чисто и с учётом граничных
-    условий (`verify.py`).
-diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+    Современные браузеры и ядра ОС включают CFI для защиты от перехвата потока управления.'
+  master: Реализуй задачу «Control-Flow Integrity (CFI)» чисто, оптимально и с учётом
+    граничных случаев.
+diagram: indirect call -> CFI allowlist -> ALLOW / ABORT
 goal:
-  zero: 'В рамках темы «Control-Flow Integrity (CFI)»: Реализуй `safe_slice(buf: bytes,
-    offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
-    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
-  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
-    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`.'
-  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
-    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
-    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+  zero: 'Реализуй `cfi_allow(target_addr: int, valid_entries: set[int]) -> bool`.'
+  bachelor: 'Реализуй `cfi_allow(target_addr: int, valid_entries: set[int]) -> bool`.'
+  master: 'Реализуй `cfi_allow(target_addr: int, valid_entries: set[int]) -> bool`.'
 checklist:
-- Прочитай теорию и разбор реального применения
+- Прочитай объяснение и пример
 - Реализуй решение в `solution.py`
 - Запусти проверку `verify.py`
 glossary:
-- term: ELF
-  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
-- term: Hardening
-  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+- term: Control-Flow Integrity (CFI)
+  def: Проверка цели косвенного перехода (модель CFI).
 hints:
-- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
-- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
-starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
-  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+- Простое членство в множестве.
+starter_code: "def cfi_allow(target_addr: int, valid_entries: set[int]) -> bool:\n\
+  \    # TODO: разреши переход только на валидную точку входа\n    return False\n"
 blocks:
-  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
-    строк и флагов защиты бинарного файла. Тема урока: «Control-Flow Integrity (CFI)».'
-  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
-    и RELRO, а также разбирают форматы ELF/PE.
-  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+  simple: Control-Flow Integrity (CFI) гарантирует, что косвенные вызовы передают
+    управление только на заранее разрешённые точки входа функций.
+  real_life: Современные браузеры и ядра ОС включают CFI для защиты от перехвата потока
+    управления.
+  examples: "Пример:\n  target in allowed_targets"

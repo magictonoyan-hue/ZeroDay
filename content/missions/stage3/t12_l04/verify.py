@@ -9,10 +9,8 @@ mod = importlib.util.module_from_spec(spec)
 checks = []
 try:
     spec.loader.exec_module(mod)
-
-    ev = [{'severity': 'low'}, {'severity': 'HIGH'}, {'severity': 'critical'}, {'severity': 'LOW'}]
-    r = mod.triage_events(ev)
-    checks.append({'name': 'Триаж событий', 'passed': r == {'high_or_crit': 2, 'counts': {'LOW': 2, 'HIGH': 1, 'CRITICAL': 1}}, 'message': f'Получено: {r!r}'})
+    ev = [('1.1.1.1','FAIL')]*3 + [('1.1.1.1','OK'),('2.2.2.2','FAIL'),('2.2.2.2','OK')]
+    checks.append({'name':'Успешный подбор','passed': mod.find_brute_success(ev, 3)==['1.1.1.1'], 'message':'Ожидалось [1.1.1.1]'})
 except Exception as e:
     checks.append({'name': 'Выполнение кода', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
 passed = all(c['passed'] for c in checks)
