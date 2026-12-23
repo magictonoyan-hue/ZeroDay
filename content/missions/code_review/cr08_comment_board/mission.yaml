@@ -1,0 +1,38 @@
+id: cr08_comment_board
+number: 265
+tier: 3
+stage: 15
+title: 'CR-08: XSS в комментариях, javascript: ссылки и CSRF-проверка'
+summary: Экранируй HTML, разреши только http/https ссылки и переведи CSRF на hmac.compare_digest.
+xp: 400
+kind: code
+language: python
+target_file: render.py
+theory:
+  zero: 'Уровень: **L3 · Web & AppSec**. Перед тобой реальный мини-репозиторий (3
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Экранируй HTML, разреши только http/https ссылки и переведи CSRF на hmac.compare_digest.
+  master: Закрой все баги в ['render.py', 'links.py', 'csrf.py'] минимальным аккуратным
+    патчем.
+diagram: files(render.py, links.py, csrf.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Экранируй HTML, разреши только http/https ссылки и переведи CSRF на hmac.compare_digest.
+  bachelor: Экранируй HTML, разреши только http/https ссылки и переведи CSRF на hmac.compare_digest.
+  master: Экранируй HTML, разреши только http/https ссылки и переведи CSRF на hmac.compare_digest.
+checklist:
+- Осмотри файл `render.py`
+- Осмотри файл `links.py`
+- Осмотри файл `csrf.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def render_text(text: str) -> str:\n    # BUG 1: XSS — текст вставляется\
+  \ напрямую в HTML\n    return f\"<div>{text}</div>\"\n"
+blocks:
+  simple: Экранируй HTML, разреши только http/https ссылки и переведи CSRF на hmac.compare_digest.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: render.py, links.py, csrf.py'

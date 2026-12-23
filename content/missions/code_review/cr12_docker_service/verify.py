@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+import importlib.util, json, sys
+from pathlib import Path
+
+ws = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
+def load(fname):
+    spec = importlib.util.spec_from_file_location(fname.replace('.','_'), ws / fname)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+checks = []
+try:
+
+    df = (ws / 'Dockerfile').read_text(encoding='utf-8').lower()
+    dc = (ws / 'docker-compose.yml').read_text(encoding='utf-8').lower()
+    checks.append({'name': 'Dockerfile pinned + non-root', 'passed': ':latest' not in df and 'user ' in df and 'user root' not in df, 'message':'Dockerfile'})
+    checks.append({'name': 'compose read_only + cap_drop', 'passed': 'read_only: true' in dc and 'cap_drop' in dc and 'all' in dc, 'message':'compose hardening'})
+    checks.append({'name': '127.0.0.1 binding', 'passed': '127.0.0.1:8000:8000' in dc, 'message':'loopback'})
+except Exception as e:
+    checks.append({'name': 'Выполнение тестов', 'passed': False, 'message': f'{type(e).__name__}: {e}'})
+passed = all(c['passed'] for c in checks)
+print(json.dumps({'passed': passed, 'score': sum(c['passed'] for c in checks), 'max_score': len(checks), 'checks': checks}, ensure_ascii=False))
+sys.exit(0 if passed else 1)

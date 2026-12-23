@@ -1,0 +1,44 @@
+id: cr07_profile_api
+number: 264
+tier: 3
+stage: 15
+title: 'CR-07: IDOR, слабые Cookie-флаги и заголовки профиля'
+summary: Закрой доступ к чужому профилю (IDOR), добавь HttpOnly/Secure/SameSite и
+  X-Content-Type-Options.
+xp: 400
+kind: code
+language: python
+target_file: access.py
+theory:
+  zero: 'Уровень: **L3 · Web & AppSec**. Перед тобой реальный мини-репозиторий (3
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Закрой доступ к чужому профилю (IDOR), добавь HttpOnly/Secure/SameSite
+    и X-Content-Type-Options.
+  master: Закрой все баги в ['access.py', 'cookies.py', 'headers.py'] минимальным
+    аккуратным патчем.
+diagram: files(access.py, cookies.py, headers.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Закрой доступ к чужому профилю (IDOR), добавь HttpOnly/Secure/SameSite и X-Content-Type-Options.
+  bachelor: Закрой доступ к чужому профилю (IDOR), добавь HttpOnly/Secure/SameSite
+    и X-Content-Type-Options.
+  master: Закрой доступ к чужому профилю (IDOR), добавь HttpOnly/Secure/SameSite и
+    X-Content-Type-Options.
+checklist:
+- Осмотри файл `access.py`
+- Осмотри файл `cookies.py`
+- Осмотри файл `headers.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def can_view_profile(actor_id: int, actor_role: str, target_id: int)\
+  \ -> bool:\n    # BUG 1: IDOR — любой авторизованный видит чужой профиль!\n    return\
+  \ actor_id > 0\n"
+blocks:
+  simple: Закрой доступ к чужому профилю (IDOR), добавь HttpOnly/Secure/SameSite и
+    X-Content-Type-Options.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: access.py, cookies.py, headers.py'

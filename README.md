@@ -6,7 +6,7 @@
 ### *Zero-to-Master Cybersecurity & Programming Simulator (`ATX-OS`)*
 
 **Нативная 2D-игра и виртуальная операционная система, которая ведёт с полного нуля до практического уровня программирования и кибербезопасности.**  
-Никакой «магической симуляции взлома» — **257 уникальных уроков и живых Capstone-проектов** на реальном коде, терминале, SQLite, бинарном PCAP, HTTP API и Docker-стенде с офлайн-наставником **VEX**.
+Никакой «магической симуляции взлома» — **271 уникальная миссия**: 253 урока, 4 живых Capstone-проекта и 14 многофайловых `Code Review` репозиториев с офлайн-наставником **VEX**.
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
   </a>
   <a href="#-программа-обучения-257-уроков-и-capstone">
-    <img src="https://img.shields.io/badge/Lessons-257%20Unique-ffb800?style=for-the-badge&labelColor=070a0f" alt="257 Lessons" />
+    <img src="https://img.shields.io/badge/Lessons-271%20Unique-ffb800?style=for-the-badge&labelColor=070a0f" alt="271 Lessons" />
   </a>
   <a href="#-примеры-уроков-и-живых-задач">
     <img src="https://img.shields.io/badge/Mentor-Offline%20RAG%20(FTS5)-00f59b?style=for-the-badge&labelColor=070a0f" alt="Offline RAG" />
@@ -161,9 +161,9 @@ print("Packets captured:", packets)
 
 ---
 
-## 🗺️ Программа обучения (257 уроков и Capstone)
+## 🗺️ Программа обучения (271 миссия: 253 урока + Capstone + Code Review)
 
-Полная карта в `content/roadmap.json` охватывает **14 треков** — все **257 уроков уникальны**, с теорией (`zero` / `bachelor` / `master`), диаграммой, словарём, `lab/` и собственным автотестом `verify.py`:
+Полная карта в `content/roadmap.json` охватывает **15 треков** — все **271 миссия уникальна**, с теорией (`zero` / `bachelor` / `master`), диаграммой, словарём, `lab/` и собственным автотестом `verify.py`:
 
 | # | Этап | Готово |
 | :-: | :--- | :-: |
@@ -181,6 +181,7 @@ print("Packets captured:", packets)
 | 12 | 🕵️ DFIR, SIEM, Threat Modeling и магистерская защита | ✅ **16 / 16** |
 | 13 | 🛡️ Red Team / Ethical Hacking (защитные практики) | ✅ **16 / 16** |
 | 14 | 🚀 **Capstone: свой HTTP API, бинарный PCAP, CTF-арена и Docker-стенд** | ✅ **4 / 4** |
+| 15 | 🧩 **Code Review & Debugging (14 многофайловых мини-репозиториев)** | ✅ **14 / 14** |
 
 ---
 

@@ -1,0 +1,38 @@
+id: cr10_auth_jwt
+number: 267
+tier: 3
+stage: 15
+title: 'CR-10: Уязвимости проверки JWT (alg=none, exp/aud, слабый секрет)'
+summary: Запрети alg=none, проверь срок exp/aud и минимальную длину HS256-секрета.
+xp: 400
+kind: code
+language: python
+target_file: jwt_check.py
+theory:
+  zero: 'Уровень: **L3 · Web & AppSec**. Перед тобой реальный мини-репозиторий (3
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Запрети alg=none, проверь срок exp/aud и минимальную длину HS256-секрета.
+  master: Закрой все баги в ['jwt_check.py', 'claims.py', 'keys.py'] минимальным аккуратным
+    патчем.
+diagram: files(jwt_check.py, claims.py, keys.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Запрети alg=none, проверь срок exp/aud и минимальную длину HS256-секрета.
+  bachelor: Запрети alg=none, проверь срок exp/aud и минимальную длину HS256-секрета.
+  master: Запрети alg=none, проверь срок exp/aud и минимальную длину HS256-секрета.
+checklist:
+- Осмотри файл `jwt_check.py`
+- Осмотри файл `claims.py`
+- Осмотри файл `keys.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def verify_alg(alg: str) -> bool:\n    # BUG 1: принимает alg='none'!\n\
+  \    return True\n"
+blocks:
+  simple: Запрети alg=none, проверь срок exp/aud и минимальную длину HS256-секрета.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: jwt_check.py, claims.py, keys.py'

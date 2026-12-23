@@ -1,0 +1,47 @@
+id: cr05_wallet_tx
+number: 262
+tier: 3
+stage: 15
+title: 'CR-05: Ошибка транзакции и отрицательный перевод в кошельке'
+summary: Закрой перевод отрицательной суммы, проверку достаточности баланса и атомарную
+  запись.
+xp: 350
+kind: code
+language: python
+target_file: ledger.py
+theory:
+  zero: 'Уровень: **L2 · Backend & SQL**. Перед тобой реальный мини-репозиторий (3
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Закрой перевод отрицательной суммы, проверку достаточности баланса и атомарную
+    запись.
+  master: Закрой все баги в ['ledger.py', 'limits.py', 'audit.py'] минимальным аккуратным
+    патчем.
+diagram: files(ledger.py, limits.py, audit.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Закрой перевод отрицательной суммы, проверку достаточности баланса и атомарную
+    запись.
+  bachelor: Закрой перевод отрицательной суммы, проверку достаточности баланса и атомарную
+    запись.
+  master: Закрой перевод отрицательной суммы, проверку достаточности баланса и атомарную
+    запись.
+checklist:
+- Осмотри файл `ledger.py`
+- Осмотри файл `limits.py`
+- Осмотри файл `audit.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def transfer(con, src: str, dst: str, amount: int) -> bool:\n    #\
+  \ BUG: нет проверки amount <= 0, нет проверки баланса и транзакции\n    con.execute(\"\
+  UPDATE accounts SET balance = balance - ? WHERE name = ?\", (amount, src))\n   \
+  \ con.execute(\"UPDATE accounts SET balance = balance + ? WHERE name = ?\", (amount,\
+  \ dst))\n    return True\n"
+blocks:
+  simple: Закрой перевод отрицательной суммы, проверку достаточности баланса и атомарную
+    запись.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: ledger.py, limits.py, audit.py'

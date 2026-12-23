@@ -1,0 +1,44 @@
+id: cr09_avatar_fetcher
+number: 266
+tier: 3
+stage: 15
+title: 'CR-09: SSRF, Path Traversal и опасные расширения файлов'
+summary: Добавь allowlist для URL, канонизацию пути через Path.resolve() и белый список
+  расширений.
+xp: 400
+kind: code
+language: python
+target_file: fetcher.py
+theory:
+  zero: 'Уровень: **L3 · Web & AppSec**. Перед тобой реальный мини-репозиторий (3
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Добавь allowlist для URL, канонизацию пути через Path.resolve() и белый
+    список расширений.
+  master: Закрой все баги в ['fetcher.py', 'storage.py', 'uploads.py'] минимальным
+    аккуратным патчем.
+diagram: files(fetcher.py, storage.py, uploads.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Добавь allowlist для URL, канонизацию пути через Path.resolve() и белый список
+    расширений.
+  bachelor: Добавь allowlist для URL, канонизацию пути через Path.resolve() и белый
+    список расширений.
+  master: Добавь allowlist для URL, канонизацию пути через Path.resolve() и белый
+    список расширений.
+checklist:
+- Осмотри файл `fetcher.py`
+- Осмотри файл `storage.py`
+- Осмотри файл `uploads.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def allow_url(url: str, allowed_hosts: set[str]) -> bool:\n    # BUG\
+  \ 1: SSRF — не проверяет схему и allowlist\n    return True\n"
+blocks:
+  simple: Добавь allowlist для URL, канонизацию пути через Path.resolve() и белый
+    список расширений.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: fetcher.py, storage.py, uploads.py'

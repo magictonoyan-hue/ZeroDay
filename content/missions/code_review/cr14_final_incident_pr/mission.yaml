@@ -1,0 +1,47 @@
+id: cr14_final_incident_pr
+number: 271
+tier: 3
+stage: 15
+title: 'CR-14: Финальный аудит PR — 6 багов в одном сервисе'
+summary: 'Комплексная проверка: SQLi, XSS, IDOR, SSRF, compare_digest и Dockerfile
+  в одном мини-репозитории.'
+xp: 600
+kind: code
+language: python
+target_file: db.py
+theory:
+  zero: 'Уровень: **L4 · Финальный PR**. Перед тобой реальный мини-репозиторий (5
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: 'Комплексная проверка: SQLi, XSS, IDOR, SSRF, compare_digest и Dockerfile
+    в одном мини-репозитории.'
+  master: Закрой все баги в ['db.py', 'web.py', 'auth.py', 'net.py', 'Dockerfile']
+    минимальным аккуратным патчем.
+diagram: files(db.py, web.py, auth.py, net.py, Dockerfile) ---> fix bugs ---> verify.py
+  PASS
+goal:
+  zero: 'Комплексная проверка: SQLi, XSS, IDOR, SSRF, compare_digest и Dockerfile
+    в одном мини-репозитории.'
+  bachelor: 'Комплексная проверка: SQLi, XSS, IDOR, SSRF, compare_digest и Dockerfile
+    в одном мини-репозитории.'
+  master: 'Комплексная проверка: SQLi, XSS, IDOR, SSRF, compare_digest и Dockerfile
+    в одном мини-репозитории.'
+checklist:
+- Осмотри файл `db.py`
+- Осмотри файл `web.py`
+- Осмотри файл `auth.py`
+- Осмотри файл `net.py`
+- Осмотри файл `Dockerfile`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def role_of(con, user: str):\n    return con.execute(f\"SELECT role\
+  \ FROM users WHERE name='{user}'\").fetchone()\n"
+blocks:
+  simple: 'Комплексная проверка: SQLi, XSS, IDOR, SSRF, compare_digest и Dockerfile
+    в одном мини-репозитории.'
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: db.py, web.py, auth.py, net.py, Dockerfile'

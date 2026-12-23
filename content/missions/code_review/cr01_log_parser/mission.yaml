@@ -1,0 +1,47 @@
+id: cr01_log_parser
+number: 258
+tier: 3
+stage: 15
+title: 'CR-01: Баги в парсере логов (KeyError, граница, утечка токена)'
+summary: 'Почини чужой 3-файловый парсер: KeyError на кривой строке, off-by-one порог
+  и маскирование токена.'
+xp: 300
+kind: code
+language: python
+target_file: parser.py
+theory:
+  zero: 'Уровень: **L1 · Python**. Перед тобой реальный мини-репозиторий (3 файлов)
+    с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: 'Почини чужой 3-файловый парсер: KeyError на кривой строке, off-by-one
+    порог и маскирование токена.'
+  master: Закрой все баги в ['parser.py', 'alerts.py', 'redactor.py'] минимальным
+    аккуратным патчем.
+diagram: files(parser.py, alerts.py, redactor.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: 'Почини чужой 3-файловый парсер: KeyError на кривой строке, off-by-one порог
+    и маскирование токена.'
+  bachelor: 'Почини чужой 3-файловый парсер: KeyError на кривой строке, off-by-one
+    порог и маскирование токена.'
+  master: 'Почини чужой 3-файловый парсер: KeyError на кривой строке, off-by-one порог
+    и маскирование токена.'
+checklist:
+- Осмотри файл `parser.py`
+- Осмотри файл `alerts.py`
+- Осмотри файл `redactor.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def parse_events(lines: list[str]) -> list[dict]:\n    out = []\n \
+  \   for ln in lines:\n        parts = dict(p.split(\"=\", 1) for p in ln.split()\
+  \ if \"=\" in p)\n        # BUG 1: падает с KeyError, если в строке нет user или\
+  \ status\n        out.append({\"user\": parts[\"user\"], \"status\": parts[\"status\"\
+  ], \"token\": parts.get(\"token\", \"\")})\n    return out\n"
+blocks:
+  simple: 'Почини чужой 3-файловый парсер: KeyError на кривой строке, off-by-one порог
+    и маскирование токена.'
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: parser.py, alerts.py, redactor.py'

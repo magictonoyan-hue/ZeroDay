@@ -1,0 +1,50 @@
+id: cr12_docker_service
+number: 269
+tier: 3
+stage: 15
+title: 'CR-12: Небезопасный Dockerfile и docker-compose.yml'
+summary: 'Убери :latest, добавь non-root USER, cap_drop: ALL, read_only: true и 127.0.0.1
+  binding.'
+xp: 450
+kind: code
+language: python
+target_file: Dockerfile
+theory:
+  zero: 'Уровень: **L4 · Crypto & DevSecOps**. Перед тобой реальный мини-репозиторий
+    (3 файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: 'Убери :latest, добавь non-root USER, cap_drop: ALL, read_only: true и
+    127.0.0.1 binding.'
+  master: Закрой все баги в ['Dockerfile', 'docker-compose.yml', 'check.md'] минимальным
+    аккуратным патчем.
+diagram: files(Dockerfile, docker-compose.yml, check.md) ---> fix bugs ---> verify.py
+  PASS
+goal:
+  zero: 'Убери :latest, добавь non-root USER, cap_drop: ALL, read_only: true и 127.0.0.1
+    binding.'
+  bachelor: 'Убери :latest, добавь non-root USER, cap_drop: ALL, read_only: true и
+    127.0.0.1 binding.'
+  master: 'Убери :latest, добавь non-root USER, cap_drop: ALL, read_only: true и 127.0.0.1
+    binding.'
+checklist:
+- Осмотри файл `Dockerfile`
+- Осмотри файл `docker-compose.yml`
+- Осмотри файл `check.md`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: 'FROM python:latest
+
+  WORKDIR /app
+
+  COPY . /app
+
+  '
+blocks:
+  simple: 'Убери :latest, добавь non-root USER, cap_drop: ALL, read_only: true и 127.0.0.1
+    binding.'
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: Dockerfile, docker-compose.yml, check.md'

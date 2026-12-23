@@ -1,0 +1,43 @@
+id: cr13_k8s_ci
+number: 270
+tier: 3
+stage: 15
+title: 'CR-13: Wildcard в Kubernetes RBAC и незакреплённый CI-экшен'
+summary: Убери '*' из RBAC, включи runAsNonRoot и закрепи GitHub Action по 40-символьному
+  SHA.
+xp: 450
+kind: code
+language: python
+target_file: rbac.yaml
+theory:
+  zero: 'Уровень: **L4 · Crypto & DevSecOps**. Перед тобой реальный мини-репозиторий
+    (3 файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Убери '*' из RBAC, включи runAsNonRoot и закрепи GitHub Action по 40-символьному
+    SHA.
+  master: Закрой все баги в ['rbac.yaml', 'pod.yaml', 'ci.yml'] минимальным аккуратным
+    патчем.
+diagram: files(rbac.yaml, pod.yaml, ci.yml) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Убери '*' из RBAC, включи runAsNonRoot и закрепи GitHub Action по 40-символьному
+    SHA.
+  bachelor: Убери '*' из RBAC, включи runAsNonRoot и закрепи GitHub Action по 40-символьному
+    SHA.
+  master: Убери '*' из RBAC, включи runAsNonRoot и закрепи GitHub Action по 40-символьному
+    SHA.
+checklist:
+- Осмотри файл `rbac.yaml`
+- Осмотри файл `pod.yaml`
+- Осмотри файл `ci.yml`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "rules:\n  - verbs: [\"*\"]\n    resources: [\"secrets\"]\n"
+blocks:
+  simple: Убери '*' из RBAC, включи runAsNonRoot и закрепи GitHub Action по 40-символьному
+    SHA.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: rbac.yaml, pod.yaml, ci.yml'

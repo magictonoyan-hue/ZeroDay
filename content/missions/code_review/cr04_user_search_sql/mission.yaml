@@ -1,0 +1,44 @@
+id: cr04_user_search_sql
+number: 261
+tier: 3
+stage: 15
+title: 'CR-04: SQL-инъекция и сортировка в поиске пользователей'
+summary: Убери f-string из SQL-запроса, добавь allowlist для ORDER BY и безопасно
+  обработай пустой результат.
+xp: 350
+kind: code
+language: python
+target_file: db.py
+theory:
+  zero: 'Уровень: **L2 · Backend & SQL**. Перед тобой реальный мини-репозиторий (3
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Убери f-string из SQL-запроса, добавь allowlist для ORDER BY и безопасно
+    обработай пустой результат.
+  master: Закрой все баги в ['db.py', 'sort_guard.py', 'service.py'] минимальным аккуратным
+    патчем.
+diagram: files(db.py, sort_guard.py, service.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Убери f-string из SQL-запроса, добавь allowlist для ORDER BY и безопасно обработай
+    пустой результат.
+  bachelor: Убери f-string из SQL-запроса, добавь allowlist для ORDER BY и безопасно
+    обработай пустой результат.
+  master: Убери f-string из SQL-запроса, добавь allowlist для ORDER BY и безопасно
+    обработай пустой результат.
+checklist:
+- Осмотри файл `db.py`
+- Осмотри файл `sort_guard.py`
+- Осмотри файл `service.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def find_user(con, name: str):\n    # BUG 1: SQL-инъекция через f-string!\n\
+  \    sql = f\"SELECT name, role FROM users WHERE name = '{name}'\"\n    return con.execute(sql).fetchone()\n"
+blocks:
+  simple: Убери f-string из SQL-запроса, добавь allowlist для ORDER BY и безопасно
+    обработай пустой результат.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: db.py, sort_guard.py, service.py'

@@ -2918,6 +2918,152 @@
               "mission_path": "capstone/cap04_docker_lab"
             }
           ]
+        },
+        {
+          "id": 15,
+          "title": "Code Review & Debugging (14 мини-репозиториев)",
+          "modules": [
+            {
+              "id": "cr01_log_parser",
+              "number": 258,
+              "title": "CR-01: Баги в парсере логов (KeyError, граница, утечка токена)",
+              "summary": "Почини чужой 3-файловый парсер: KeyError на кривой строке, off-by-one порог и маскирование токена.",
+              "xp": 300,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr01_log_parser"
+            },
+            {
+              "id": "cr02_config_loader",
+              "number": 259,
+              "title": "CR-02: Опасный загрузчик конфигурации (eval, fallback secret, порт)",
+              "summary": "Закрой eval(), убери жёстко зашитый секрет и добавь валидацию диапазона порта.",
+              "xp": 300,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr02_config_loader"
+            },
+            {
+              "id": "cr03_cache_service",
+              "number": 260,
+              "title": "CR-03: Кэш и производительность (mutable default, O(n²), TTL)",
+              "summary": "Исправь изменяемый аргумент по умолчанию, ускорь поиск дубликатов до O(n) и почини границу TTL.",
+              "xp": 300,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr03_cache_service"
+            },
+            {
+              "id": "cr04_user_search_sql",
+              "number": 261,
+              "title": "CR-04: SQL-инъекция и сортировка в поиске пользователей",
+              "summary": "Убери f-string из SQL-запроса, добавь allowlist для ORDER BY и безопасно обработай пустой результат.",
+              "xp": 350,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr04_user_search_sql"
+            },
+            {
+              "id": "cr05_wallet_tx",
+              "number": 262,
+              "title": "CR-05: Ошибка транзакции и отрицательный перевод в кошельке",
+              "summary": "Закрой перевод отрицательной суммы, проверку достаточности баланса и атомарную запись.",
+              "xp": 350,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr05_wallet_tx"
+            },
+            {
+              "id": "cr06_audit_queries",
+              "number": 263,
+              "title": "CR-06: Индекс БД, утечка email в логах и фильтрация дублей",
+              "summary": "Добавь индекс в schema.sql, замаскируй email в логгере и оптимизируй подсчёт уникальных IP.",
+              "xp": 350,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr06_audit_queries"
+            },
+            {
+              "id": "cr07_profile_api",
+              "number": 264,
+              "title": "CR-07: IDOR, слабые Cookie-флаги и заголовки профиля",
+              "summary": "Закрой доступ к чужому профилю (IDOR), добавь HttpOnly/Secure/SameSite и X-Content-Type-Options.",
+              "xp": 400,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr07_profile_api"
+            },
+            {
+              "id": "cr08_comment_board",
+              "number": 265,
+              "title": "CR-08: XSS в комментариях, javascript: ссылки и CSRF-проверка",
+              "summary": "Экранируй HTML, разреши только http/https ссылки и переведи CSRF на hmac.compare_digest.",
+              "xp": 400,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr08_comment_board"
+            },
+            {
+              "id": "cr09_avatar_fetcher",
+              "number": 266,
+              "title": "CR-09: SSRF, Path Traversal и опасные расширения файлов",
+              "summary": "Добавь allowlist для URL, канонизацию пути через Path.resolve() и белый список расширений.",
+              "xp": 400,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr09_avatar_fetcher"
+            },
+            {
+              "id": "cr10_auth_jwt",
+              "number": 267,
+              "title": "CR-10: Уязвимости проверки JWT (alg=none, exp/aud, слабый секрет)",
+              "summary": "Запрети alg=none, проверь срок exp/aud и минимальную длину HS256-секрета.",
+              "xp": 400,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr10_auth_jwt"
+            },
+            {
+              "id": "cr11_crypto_box",
+              "number": 268,
+              "title": "CR-11: Ошибки криптографии (слабый хэш, повтор nonce, compare_digest)",
+              "summary": "Запрети MD5/SHA1, поймай повтор nonce и переведи сравнение тега на постоянное время.",
+              "xp": 450,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr11_crypto_box"
+            },
+            {
+              "id": "cr12_docker_service",
+              "number": 269,
+              "title": "CR-12: Небезопасный Dockerfile и docker-compose.yml",
+              "summary": "Убери :latest, добавь non-root USER, cap_drop: ALL, read_only: true и 127.0.0.1 binding.",
+              "xp": 450,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr12_docker_service"
+            },
+            {
+              "id": "cr13_k8s_ci",
+              "number": 270,
+              "title": "CR-13: Wildcard в Kubernetes RBAC и незакреплённый CI-экшен",
+              "summary": "Убери '*' из RBAC, включи runAsNonRoot и закрепи GitHub Action по 40-символьному SHA.",
+              "xp": 450,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr13_k8s_ci"
+            },
+            {
+              "id": "cr14_final_incident_pr",
+              "number": 271,
+              "title": "CR-14: Финальный аудит PR — 6 багов в одном сервисе",
+              "summary": "Комплексная проверка: SQLi, XSS, IDOR, SSRF, compare_digest и Dockerfile в одном мини-репозитории.",
+              "xp": 600,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "code_review/cr14_final_incident_pr"
+            }
+          ]
         }
       ]
     }

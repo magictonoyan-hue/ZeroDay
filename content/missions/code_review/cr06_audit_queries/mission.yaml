@@ -1,0 +1,47 @@
+id: cr06_audit_queries
+number: 263
+tier: 3
+stage: 15
+title: 'CR-06: Индекс БД, утечка email в логах и фильтрация дублей'
+summary: Добавь индекс в schema.sql, замаскируй email в логгере и оптимизируй подсчёт
+  уникальных IP.
+xp: 350
+kind: code
+language: python
+target_file: schema.sql
+theory:
+  zero: 'Уровень: **L2 · Backend & SQL**. Перед тобой реальный мини-репозиторий (3
+    файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Добавь индекс в schema.sql, замаскируй email в логгере и оптимизируй подсчёт
+    уникальных IP.
+  master: Закрой все баги в ['schema.sql', 'privacy.py', 'stats.py'] минимальным аккуратным
+    патчем.
+diagram: files(schema.sql, privacy.py, stats.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Добавь индекс в schema.sql, замаскируй email в логгере и оптимизируй подсчёт
+    уникальных IP.
+  bachelor: Добавь индекс в schema.sql, замаскируй email в логгере и оптимизируй подсчёт
+    уникальных IP.
+  master: Добавь индекс в schema.sql, замаскируй email в логгере и оптимизируй подсчёт
+    уникальных IP.
+checklist:
+- Осмотри файл `schema.sql`
+- Осмотри файл `privacy.py`
+- Осмотри файл `stats.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: 'CREATE TABLE events(id INTEGER PRIMARY KEY, ip TEXT, ts TEXT);
+
+  -- BUG 1: отсутствует индекс idx_events_ip на events(ip)
+
+  '
+blocks:
+  simple: Добавь индекс в schema.sql, замаскируй email в логгере и оптимизируй подсчёт
+    уникальных IP.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: schema.sql, privacy.py, stats.py'

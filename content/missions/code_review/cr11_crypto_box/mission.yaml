@@ -1,0 +1,44 @@
+id: cr11_crypto_box
+number: 268
+tier: 3
+stage: 15
+title: 'CR-11: Ошибки криптографии (слабый хэш, повтор nonce, compare_digest)'
+summary: Запрети MD5/SHA1, поймай повтор nonce и переведи сравнение тега на постоянное
+  время.
+xp: 450
+kind: code
+language: python
+target_file: hashes.py
+theory:
+  zero: 'Уровень: **L4 · Crypto & DevSecOps**. Перед тобой реальный мини-репозиторий
+    (3 файлов) с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Запрети MD5/SHA1, поймай повтор nonce и переведи сравнение тега на постоянное
+    время.
+  master: Закрой все баги в ['hashes.py', 'nonces.py', 'mac.py'] минимальным аккуратным
+    патчем.
+diagram: files(hashes.py, nonces.py, mac.py) ---> fix bugs ---> verify.py PASS
+goal:
+  zero: Запрети MD5/SHA1, поймай повтор nonce и переведи сравнение тега на постоянное
+    время.
+  bachelor: Запрети MD5/SHA1, поймай повтор nonce и переведи сравнение тега на постоянное
+    время.
+  master: Запрети MD5/SHA1, поймай повтор nonce и переведи сравнение тега на постоянное
+    время.
+checklist:
+- Осмотри файл `hashes.py`
+- Осмотри файл `nonces.py`
+- Осмотри файл `mac.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def allow_hash(alg: str) -> bool:\n    # BUG 1: разрешает md5 и sha1\n\
+  \    return alg.lower() in {\"md5\", \"sha1\", \"sha256\"}\n"
+blocks:
+  simple: Запрети MD5/SHA1, поймай повтор nonce и переведи сравнение тега на постоянное
+    время.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: hashes.py, nonces.py, mac.py'

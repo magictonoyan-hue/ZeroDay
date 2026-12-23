@@ -1,0 +1,43 @@
+id: cr02_config_loader
+number: 259
+tier: 3
+stage: 15
+title: 'CR-02: Опасный загрузчик конфигурации (eval, fallback secret, порт)'
+summary: Закрой eval(), убери жёстко зашитый секрет и добавь валидацию диапазона порта.
+xp: 300
+kind: code
+language: python
+target_file: config.py
+theory:
+  zero: 'Уровень: **L1 · Python**. Перед тобой реальный мини-репозиторий (3 файлов)
+    с намеренными ошибками. Найди и исправь их, не ломая рабочее поведение.'
+  bachelor: Закрой eval(), убери жёстко зашитый секрет и добавь валидацию диапазона
+    порта.
+  master: Закрой все баги в ['config.py', 'secrets_cfg.py', 'network_cfg.py'] минимальным
+    аккуратным патчем.
+diagram: files(config.py, secrets_cfg.py, network_cfg.py) ---> fix bugs ---> verify.py
+  PASS
+goal:
+  zero: Закрой eval(), убери жёстко зашитый секрет и добавь валидацию диапазона порта.
+  bachelor: Закрой eval(), убери жёстко зашитый секрет и добавь валидацию диапазона
+    порта.
+  master: Закрой eval(), убери жёстко зашитый секрет и добавь валидацию диапазона
+    порта.
+checklist:
+- Осмотри файл `config.py`
+- Осмотри файл `secrets_cfg.py`
+- Осмотри файл `network_cfg.py`
+- Запусти `verify.py`
+glossary:
+- term: Code Review
+  def: Проверка чужого кода на ошибки логики, безопасности и производительности.
+hints:
+- Ищи комментарии `# BUG` внутри файлов `lab/`.
+starter_code: "def parse_value(raw: str):\n    # BUG 1: eval() на внешнем значении!\n\
+  \    return eval(raw)\n"
+blocks:
+  simple: Закрой eval(), убери жёстко зашитый секрет и добавь валидацию диапазона
+    порта.
+  real_life: В реальной команде 70% времени занимает чтение и безопасная правка существующего
+    многофайлового кода.
+  examples: 'Файлы репозитория: config.py, secrets_cfg.py, network_cfg.py'
