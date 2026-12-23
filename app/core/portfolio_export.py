@@ -24,7 +24,7 @@ def export_github_portfolio(db, dest_root: Path | None = None) -> tuple[Path, in
     exported: list[dict] = []
     for tier in rm.get("tiers", []):
         for st in tier.get("stages", []):
-            if st["id"] not in (14, 15):
+            if st["id"] not in (14, 15, 16):
                 continue
             for m in st.get("modules", []):
                 mid = m["id"]
