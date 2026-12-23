@@ -1,0 +1,56 @@
+id: t6_l07
+number: 107
+tier: 1
+stage: 6
+title: 'TCP: 3-way handshake и флаги'
+summary: 'Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.'
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: 'Сети — это язык, на котором общаются компьютеры: IP-адреса, подсети CIDR,
+    порты TCP/UDP, DNS и HTTP.
+
+
+    Тема урока: **TCP: 3-way handshake и флаги**.'
+  bachelor: 'Практическое задание по теме «TCP: 3-way handshake и флаги». Сетевые
+    инженеры и SOC-аналитики разбирают таблицы маршрутизации, подсети и заголовки
+    трафика, чтобы выявлять аномалии.'
+  master: 'Выполни задачу «TCP: 3-way handshake и флаги» чисто и с учётом граничных
+    условий (`verify.py`).'
+diagram: '[Packet / CIDR / DNS / HTTP] ---> [ Сетевой анализатор ] ---> [структурированный
+  вывод]'
+goal:
+  zero: 'В рамках темы «TCP: 3-way handshake и флаги»: Реализуй `ip_in_cidr(ip: str,
+    cidr: str) -> bool` — проверь принадлежность IPv4-адреса подсети CIDR (при невалидном
+    вводе верни `False`).'
+  bachelor: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
+    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`).'
+  master: 'Реализуй `ip_in_cidr(ip: str, cidr: str) -> bool` — проверь принадлежность
+    IPv4-адреса подсети CIDR (при невалидном вводе верни `False`). Все проверки `[MASTER]`
+    должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: CIDR
+  def: Бесклассовая адресация подсетей вида `10.0.0.0/24`.
+- term: TCP/UDP
+  def: 'Основные транспортные протоколы: с установлением соединения (TCP) и без него
+    (UDP).'
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  import ipaddress; ipaddress.ip_address(ip) in ipaddress.ip_network(cidr,\
+  \ strict=False)"
+starter_code: "import ipaddress\n\n\ndef ip_in_cidr(ip: str, cidr: str) -> bool:\n\
+  \    # TODO: используй ipaddress.ip_address и ip_network(strict=False)\n    return\
+  \ False\n"
+blocks:
+  simple: 'Сети — это язык, на котором общаются компьютеры: IP-адреса, подсети CIDR,
+    порты TCP/UDP, DNS и HTTP. Тема урока: «TCP: 3-way handshake и флаги».'
+  real_life: Сетевые инженеры и SOC-аналитики разбирают таблицы маршрутизации, подсети
+    и заголовки трафика, чтобы выявлять аномалии.
+  examples: "Пример:\n  import ipaddress; ipaddress.ip_address(ip) in ipaddress.ip_network(cidr,\
+    \ strict=False)"

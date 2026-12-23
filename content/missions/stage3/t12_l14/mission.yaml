@@ -1,0 +1,59 @@
+id: t12_l14
+number: 235
+tier: 3
+stage: 12
+title: Приоритизация рисков и контроль
+summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
+  PYTHON.'
+xp: 290
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
+    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+
+
+    Тема урока: **Приоритизация рисков и контроль**.'
+  bachelor: Практическое задание по теме «Приоритизация рисков и контроль». Команда
+    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
+    чёткие рекомендации.
+  master: Выполни задачу «Приоритизация рисков и контроль» чисто и с учётом граничных
+    условий (`verify.py`).
+diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
+  Report]'
+goal:
+  zero: 'В рамках темы «Приоритизация рисков и контроль»: Реализуй `missing_stride(covered:
+    list[str]) -> list[str]` — верни отсортированный список категорий **STRIDE**,
+    которые ещё не покрыты (`S, T, R, I, D, E`).'
+  bachelor: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
+    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`).'
+  master: 'Реализуй `missing_stride(covered: list[str]) -> list[str]` — верни отсортированный
+    список категорий **STRIDE**, которые ещё не покрыты (`S, T, R, I, D, E`). Все
+    проверки `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: DFIR
+  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
+    на инциденты.
+- term: STRIDE
+  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
+    Elevation of Privilege.'
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
+  \ summary}`."
+starter_code: "STRIDE = {'S', 'T', 'R', 'I', 'D', 'E'}\n\n\ndef missing_stride(covered:\
+  \ list[str]) -> list[str]:\n    # TODO: верни отсортированный список непокрытых\
+  \ букв STRIDE\n    return []\n"
+blocks:
+  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
+    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
+    «Приоритизация рисков и контроль».'
+  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
+    по STRIDE и формирует чёткие рекомендации.
+  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
+    \ severity, summary}`."

@@ -1,0 +1,56 @@
+id: t4_l03
+number: 66
+tier: 1
+stage: 4
+title: Разрешение merge-конфликтов
+summary: 'Тема: Git, инженерия и базы данных / SQL. Навык и инструмент: SQL.'
+xp: 190
+kind: code
+language: sql
+target_file: solution.sql
+theory:
+  zero: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно запрашивать
+    данные из реляционных таблиц.
+
+
+    Тема урока: **Разрешение merge-конфликтов**.'
+  bachelor: Практическое задание по теме «Разрешение merge-конфликтов». Разработчики
+    и аналитики используют SQL-агрегаты и параметризованные запросы для аудита доступа,
+    отчётов и защиты от инъекций.
+  master: Выполни задачу «Разрешение merge-конфликтов» чисто и с учётом граничных
+    условий (`verify.py`).
+diagram: '[tables] ---> [ SELECT / JOIN / GROUP BY ] ---> [проверенный набор строк]'
+goal:
+  zero: 'В рамках темы «Разрешение merge-конфликтов»: Напиши SQL-запрос в `solution.sql`,
+    который выбирает `username` из таблицы `users`, где `role = ''admin''` и `active
+    = 1`, отсортированных по `username`.'
+  bachelor: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
+    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`.
+  master: Напиши SQL-запрос в `solution.sql`, который выбирает `username` из таблицы
+    `users`, где `role = 'admin'` и `active = 1`, отсортированных по `username`. Все
+    проверки `[MASTER]` должны пройти.
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.sql`
+- Запусти проверку `verify.py`
+glossary:
+- term: SQL
+  def: Декларативный язык запросов к реляционным базам данных.
+- term: Параметризация
+  def: Передача данных отдельно от текста SQL-запроса для защиты от SQL-инъекций.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.sql`.
+- "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP BY user;"
+starter_code: '-- TODO: выбери username из таблицы users (role=''admin'', active=1,
+  ORDER BY username)
+
+  SELECT 1 WHERE 0;
+
+  '
+blocks:
+  simple: 'Git сохраняет историю изменений кода, а SQL позволяет точно и безопасно
+    запрашивать данные из реляционных таблиц. Тема урока: «Разрешение merge-конфликтов».'
+  real_life: Разработчики и аналитики используют SQL-агрегаты и параметризованные
+    запросы для аудита доступа, отчётов и защиты от инъекций.
+  examples: "Пример:\n  SELECT user, COUNT(*) FROM events WHERE status = 'FAIL' GROUP\
+    \ BY user;"

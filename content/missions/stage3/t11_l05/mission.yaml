@@ -1,0 +1,57 @@
+id: t11_l05
+number: 210
+tier: 3
+stage: 11
+title: Сканирование образов контейнеров
+summary: 'Тема: Cloud, Docker/Kubernetes и DevSecOps. Навык и инструмент: BASH.'
+xp: 290
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
+    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+
+
+    Тема урока: **Сканирование образов контейнеров**.'
+  bachelor: Практическое задание по теме «Сканирование образов контейнеров». DevSecOps-пайплайны
+    автоматически проверяют Dockerfile и Kubernetes-манифесты до выкатки в продакшен.
+  master: Выполни задачу «Сканирование образов контейнеров» чисто и с учётом граничных
+    условий (`verify.py`).
+diagram: '[Dockerfile / K8s Manifest / Policy] ---> [ DevSecOps Audit ] ---> [PASS
+  / FINDINGS]'
+goal:
+  zero: 'В рамках темы «Сканирование образов контейнеров»: Реализуй `is_allowed_target(host:
+    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
+    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
+  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
+    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
+    `127.0.0.1` / `localhost` / `169.254.169.254`.'
+  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
+    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
+    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
+    пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: DevSecOps
+  def: Встраивание автоматических проверок безопасности прямо в цикл CI/CD.
+- term: Least Privilege
+  def: 'Принцип минимальных привилегий: только те права, которые реально нужны.'
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать `:latest`\
+  \ тегов."
+starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
+  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
+  \ SSRF\n    return False\n"
+blocks:
+  simple: 'Облачная безопасность строится на минимальных привилегиях: non-root контейнеры,
+    read-only файловая система, отсутствие захардкоженных секретов и строгий RBAC.
+    Тема урока: «Сканирование образов контейнеров».'
+  real_life: DevSecOps-пайплайны автоматически проверяют Dockerfile и Kubernetes-манифесты
+    до выкатки в продакшен.
+  examples: "Пример:\n  Контейнер должен задавать директиву `USER` (не root) и избегать\
+    \ `:latest` тегов."

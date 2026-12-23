@@ -1,0 +1,51 @@
+id: t8_l19
+number: 166
+tier: 2
+stage: 8
+title: '[TOOL] Взаимная аутентификация mTLS'
+summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+xp: 240
+kind: docker
+language: python
+target_file: solution.py
+theory:
+  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей.
+
+
+    Тема урока: **[TOOL] Взаимная аутентификация mTLS**.'
+  bachelor: Практическое задание по теме «[TOOL] Взаимная аутентификация mTLS». Инженеры
+    проверяют подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
+    уникальность nonce.
+  master: Выполни задачу «[TOOL] Взаимная аутентификация mTLS» чисто и с учётом граничных
+    условий (`verify.py`).
+diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+goal:
+  zero: 'В рамках темы «[TOOL] Взаимная аутентификация mTLS»: Реализуй `gcd(a: int,
+    b: int) -> int` (алгоритм Евклида) и `is_prime(n: int) -> bool`.'
+  bachelor: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
+    int) -> bool`.'
+  master: 'Реализуй `gcd(a: int, b: int) -> int` (алгоритм Евклида) и `is_prime(n:
+    int) -> bool`. Все проверки `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: HMAC
+  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
+- term: Nonce
+  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+starter_code: "def gcd(a: int, b: int) -> int:\n    # TODO: алгоритм Евклида\n   \
+  \ return 0\n\n\ndef is_prime(n: int) -> bool:\n    # TODO: проверка простоты числа\n\
+  \    return False\n"
+blocks:
+  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «[TOOL] Взаимная
+    аутентификация mTLS».'
+  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
+    хэшей и контролируют уникальность nonce.
+  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"

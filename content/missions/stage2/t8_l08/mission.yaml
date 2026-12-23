@@ -1,0 +1,50 @@
+id: t8_l08
+number: 155
+tier: 2
+stage: 8
+title: AES-GCM и AEAD-схемы
+summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+xp: 240
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей.
+
+
+    Тема урока: **AES-GCM и AEAD-схемы**.'
+  bachelor: Практическое задание по теме «AES-GCM и AEAD-схемы». Инженеры проверяют
+    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
+    уникальность nonce.
+  master: Выполни задачу «AES-GCM и AEAD-схемы» чисто и с учётом граничных условий
+    (`verify.py`).
+diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+goal:
+  zero: 'В рамках темы «AES-GCM и AEAD-схемы»: Реализуй `shannon_entropy(data: bytes)
+    -> float` — вычисли энтропию Шеннона (в битах на байт, от `0.0` до `8.0`).'
+  bachelor: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
+    (в битах на байт, от `0.0` до `8.0`).'
+  master: 'Реализуй `shannon_entropy(data: bytes) -> float` — вычисли энтропию Шеннона
+    (в битах на байт, от `0.0` до `8.0`). Все проверки `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: HMAC
+  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
+- term: Nonce
+  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+starter_code: "import math\nfrom collections import Counter\n\n\ndef shannon_entropy(data:\
+  \ bytes) -> float:\n    # TODO: верни 0.0 для пустых данных, иначе -sum(p * log2(p))\n\
+  \    return -1.0\n"
+blocks:
+  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «AES-GCM и AEAD-схемы».'
+  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
+    хэшей и контролируют уникальность nonce.
+  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"

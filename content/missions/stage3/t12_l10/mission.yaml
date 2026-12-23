@@ -1,0 +1,60 @@
+id: t12_l10
+number: 231
+tier: 3
+stage: 12
+title: Триаж алертов и ложные срабатывания
+summary: 'Тема: DFIR, SIEM, Threat Modeling и магистерская защита. Навык и инструмент:
+  PYTHON.'
+xp: 290
+kind: docker
+language: python
+target_file: solution.py
+theory:
+  zero: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента, а
+    Threat Modeling (STRIDE) помогает находить слабые места до аварии.
+
+
+    Тема урока: **Триаж алертов и ложные срабатывания**.'
+  bachelor: Практическое задание по теме «Триаж алертов и ложные срабатывания». Команда
+    реагирования (IR) собирает хронологию, классифицирует угрозы по STRIDE и формирует
+    чёткие рекомендации.
+  master: Выполни задачу «Триаж алертов и ложные срабатывания» чисто и с учётом граничных
+    условий (`verify.py`).
+diagram: '[Logs / Alerts / DFD] ---> [ Корреляция / STRIDE / Отчёт ] ---> [Incident
+  Report]'
+goal:
+  zero: 'В рамках темы «Триаж алертов и ложные срабатывания»: Реализуй `triage_events(events:
+    list[dict]) -> dict` — посчитай количество событий по полю `''severity''` (верхний
+    регистр) и верни словарь `{''high_or_crit'': N, ''counts'': {...}}`.'
+  bachelor: 'Реализуй `triage_events(events: list[dict]) -> dict` — посчитай количество
+    событий по полю `''severity''` (верхний регистр) и верни словарь `{''high_or_crit'':
+    N, ''counts'': {...}}`.'
+  master: 'Реализуй `triage_events(events: list[dict]) -> dict` — посчитай количество
+    событий по полю `''severity''` (верхний регистр) и верни словарь `{''high_or_crit'':
+    N, ''counts'': {...}}`. Все проверки `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: DFIR
+  def: Digital Forensics and Incident Response — цифровая криминалистика и реагирование
+    на инциденты.
+- term: STRIDE
+  def: 'Модель угроз: Spoofing, Tampering, Repudiation, Information Disclosure, DoS,
+    Elevation of Privilege.'
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  Нормализуй события к единому формату `{timestamp, source, severity,\
+  \ summary}`."
+starter_code: "from collections import Counter\n\n\ndef triage_events(events: list[dict])\
+  \ -> dict:\n    # TODO: верни {'high_or_crit': N, 'counts': {...}}\n    return {'high_or_crit':\
+  \ 0, 'counts': {}}\n"
+blocks:
+  simple: 'DFIR и SIEM превращают разрозненные логи в понятный таймлайн инцидента,
+    а Threat Modeling (STRIDE) помогает находить слабые места до аварии. Тема урока:
+    «Триаж алертов и ложные срабатывания».'
+  real_life: Команда реагирования (IR) собирает хронологию, классифицирует угрозы
+    по STRIDE и формирует чёткие рекомендации.
+  examples: "Пример:\n  Нормализуй события к единому формату `{timestamp, source,\
+    \ severity, summary}`."

@@ -1,0 +1,55 @@
+id: t5_l12
+number: 91
+tier: 1
+stage: 5
+title: AddressSanitizer (ASan) и UBSan
+summary: 'Тема: Архитектура ОС и системное программирование на C. Навык и инструмент:
+  C.'
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Понимание того, как ОС управляет памятью, процессами, правами и системными
+    вызовами, помогает находить и исправлять низкоуровневые ошибки.
+
+
+    Тема урока: **AddressSanitizer (ASan) и UBSan**.'
+  bachelor: Практическое задание по теме «AddressSanitizer (ASan) и UBSan». Системные
+    инженеры проверяют границы буферов, утечки памяти и права процессов через strace,
+    ASan и /proc.
+  master: Выполни задачу «AddressSanitizer (ASan) и UBSan» чисто и с учётом граничных
+    условий (`verify.py`).
+diagram: '[OS / Memory / Syscalls] ---> [ Анализ и безопасная проверка ] ---> [вердикт]'
+goal:
+  zero: 'В рамках темы «AddressSanitizer (ASan) и UBSan»: Реализуй `binary_search(arr:
+    list[int], target: int) -> int` — верни индекс `target` в отсортированном списке
+    `arr` или `-1`, если его нет.'
+  bachelor: 'Реализуй `binary_search(arr: list[int], target: int) -> int` — верни
+    индекс `target` в отсортированном списке `arr` или `-1`, если его нет.'
+  master: 'Реализуй `binary_search(arr: list[int], target: int) -> int` — верни индекс
+    `target` в отсортированном списке `arr` или `-1`, если его нет. Все проверки `[MASTER]`
+    должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Виртуальная память
+  def: Абстракция ОС, изолирующая адресное пространство каждого процесса.
+- term: Bounds check
+  def: Проверка, что обращение к массиву или буферу не выходит за его границы.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  Всегда проверяй offset >= 0 and offset + size <= capacity перед чтением\
+  \ буфера."
+starter_code: "def binary_search(arr: list[int], target: int) -> int:\n    # TODO:\
+  \ реализуй бинарный поиск за O(log n)\n    return -1\n"
+blocks:
+  simple: 'Понимание того, как ОС управляет памятью, процессами, правами и системными
+    вызовами, помогает находить и исправлять низкоуровневые ошибки. Тема урока: «AddressSanitizer
+    (ASan) и UBSan».'
+  real_life: Системные инженеры проверяют границы буферов, утечки памяти и права процессов
+    через strace, ASan и /proc.
+  examples: "Пример:\n  Всегда проверяй offset >= 0 and offset + size <= capacity\
+    \ перед чтением буфера."

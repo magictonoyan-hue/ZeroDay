@@ -1,0 +1,58 @@
+id: t7_l18
+number: 139
+tier: 2
+stage: 7
+title: Race Conditions в API
+summary: 'Тема: Веб-разработка и AppSec: Red & Blue. Навык и инструмент: PYTHON.'
+xp: 240
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
+    данным пользователя без проверки и экранирования.
+
+
+    Тема урока: **Race Conditions в API**.'
+  bachelor: Практическое задание по теме «Race Conditions в API». AppSec-инженеры
+    внедряют CSP, экранирование HTML, CSRF-токены, строгий контроль доступа и параметризованные
+    запросы.
+  master: Выполни задачу «Race Conditions в API» чисто и с учётом граничных условий
+    (`verify.py`).
+diagram: '[Untrusted Input] ---> [ Валидация / Экранирование / Контроль ] ---> [Безопасный
+  ответ]'
+goal:
+  zero: 'В рамках темы «Race Conditions в API»: Реализуй `is_allowed_target(host:
+    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
+    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
+  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
+    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
+    `127.0.0.1` / `localhost` / `169.254.169.254`.'
+  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
+    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
+    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
+    пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: AppSec
+  def: Обеспечение безопасности веб-приложений и API на всех этапах разработки.
+- term: Санитизация
+  def: Очистка или экранирование недоверенного ввода перед использованием.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  Используй `html.escape(text)` для вывода пользовательского текста в\
+  \ HTML."
+starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
+  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
+  \ SSRF\n    return False\n"
+blocks:
+  simple: 'Защита веб-приложений строится на одном принципе: никогда не доверяй входным
+    данным пользователя без проверки и экранирования. Тема урока: «Race Conditions
+    в API».'
+  real_life: AppSec-инженеры внедряют CSP, экранирование HTML, CSRF-токены, строгий
+    контроль доступа и параметризованные запросы.
+  examples: "Пример:\n  Используй `html.escape(text)` для вывода пользовательского\
+    \ текста в HTML."

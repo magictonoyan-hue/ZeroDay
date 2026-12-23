@@ -1,0 +1,52 @@
+id: t8_l02
+number: 149
+tier: 2
+stage: 8
+title: Хэш-функции SHA-256/SHA-3
+summary: 'Тема: Прикладная и математическая криптография. Навык и инструмент: PYTHON.'
+xp: 240
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей.
+
+
+    Тема урока: **Хэш-функции SHA-256/SHA-3**.'
+  bachelor: Практическое задание по теме «Хэш-функции SHA-256/SHA-3». Инженеры проверяют
+    подписи через `hmac.compare_digest`, избегают устаревших хэшей и контролируют
+    уникальность nonce.
+  master: Выполни задачу «Хэш-функции SHA-256/SHA-3» чисто и с учётом граничных условий
+    (`verify.py`).
+diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+goal:
+  zero: 'В рамках темы «Хэш-функции SHA-256/SHA-3»: Реализуй `has_reused_nonce(nonces:
+    list[str]) -> bool` — верни `True`, если хотя бы один `nonce` повторяется (критическая
+    ошибка в AES-GCM!).'
+  bachelor: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
+    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!).'
+  master: 'Реализуй `has_reused_nonce(nonces: list[str]) -> bool` — верни `True`,
+    если хотя бы один `nonce` повторяется (критическая ошибка в AES-GCM!). Все проверки
+    `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: HMAC
+  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
+- term: Nonce
+  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+starter_code: "def has_reused_nonce(nonces: list[str]) -> bool:\n    # TODO: верни\
+  \ True при наличии повтора nonce\n    return False\n"
+blocks:
+  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «Хэш-функции
+    SHA-256/SHA-3».'
+  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
+    хэшей и контролируют уникальность nonce.
+  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"

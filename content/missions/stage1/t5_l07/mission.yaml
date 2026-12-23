@@ -1,0 +1,56 @@
+id: t5_l07
+number: 86
+tier: 1
+stage: 5
+title: 'Основы языка C: типы и указатели'
+summary: 'Тема: Архитектура ОС и системное программирование на C. Навык и инструмент:
+  C.'
+xp: 190
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Понимание того, как ОС управляет памятью, процессами, правами и системными
+    вызовами, помогает находить и исправлять низкоуровневые ошибки.
+
+
+    Тема урока: **Основы языка C: типы и указатели**.'
+  bachelor: 'Практическое задание по теме «Основы языка C: типы и указатели». Системные
+    инженеры проверяют границы буферов, утечки памяти и права процессов через strace,
+    ASan и /proc.'
+  master: 'Выполни задачу «Основы языка C: типы и указатели» чисто и с учётом граничных
+    условий (`verify.py`).'
+diagram: '[OS / Memory / Syscalls] ---> [ Анализ и безопасная проверка ] ---> [вердикт]'
+goal:
+  zero: 'В рамках темы «Основы языка C: типы и указатели»: Реализуй `safe_slice(buf:
+    bytes, offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
+    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
+  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
+    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
+    иначе выброси `ValueError`.'
+  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
+    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
+    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: Виртуальная память
+  def: Абстракция ОС, изолирующая адресное пространство каждого процесса.
+- term: Bounds check
+  def: Проверка, что обращение к массиву или буферу не выходит за его границы.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  Всегда проверяй offset >= 0 and offset + size <= capacity перед чтением\
+  \ буфера."
+starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
+  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+blocks:
+  simple: 'Понимание того, как ОС управляет памятью, процессами, правами и системными
+    вызовами, помогает находить и исправлять низкоуровневые ошибки. Тема урока: «Основы
+    языка C: типы и указатели».'
+  real_life: Системные инженеры проверяют границы буферов, утечки памяти и права процессов
+    через strace, ASan и /proc.
+  examples: "Пример:\n  Всегда проверяй offset >= 0 and offset + size <= capacity\
+    \ перед чтением буфера."

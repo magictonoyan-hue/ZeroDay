@@ -1,0 +1,58 @@
+id: t6_l15
+number: 115
+tier: 1
+stage: 6
+title: SSH и безопасные туннели
+summary: 'Тема: Компьютерные сети и анализ трафика. Навык и инструмент: BASH.'
+xp: 190
+kind: terminal
+language: python
+target_file: solution.py
+theory:
+  zero: 'Сети — это язык, на котором общаются компьютеры: IP-адреса, подсети CIDR,
+    порты TCP/UDP, DNS и HTTP.
+
+
+    Тема урока: **SSH и безопасные туннели**.'
+  bachelor: Практическое задание по теме «SSH и безопасные туннели». Сетевые инженеры
+    и SOC-аналитики разбирают таблицы маршрутизации, подсети и заголовки трафика,
+    чтобы выявлять аномалии.
+  master: Выполни задачу «SSH и безопасные туннели» чисто и с учётом граничных условий
+    (`verify.py`).
+diagram: '[Packet / CIDR / DNS / HTTP] ---> [ Сетевой анализатор ] ---> [структурированный
+  вывод]'
+goal:
+  zero: 'В рамках темы «SSH и безопасные туннели»: Реализуй `is_allowed_target(host:
+    str, allowlist: set[str]) -> bool` — верни `True`, только если нормализованный
+    `host` есть в `allowlist` и не является `127.0.0.1` / `localhost` / `169.254.169.254`.'
+  bachelor: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool`
+    — верни `True`, только если нормализованный `host` есть в `allowlist` и не является
+    `127.0.0.1` / `localhost` / `169.254.169.254`.'
+  master: 'Реализуй `is_allowed_target(host: str, allowlist: set[str]) -> bool` —
+    верни `True`, только если нормализованный `host` есть в `allowlist` и не является
+    `127.0.0.1` / `localhost` / `169.254.169.254`. Все проверки `[MASTER]` должны
+    пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: CIDR
+  def: Бесклассовая адресация подсетей вида `10.0.0.0/24`.
+- term: TCP/UDP
+  def: 'Основные транспортные протоколы: с установлением соединения (TCP) и без него
+    (UDP).'
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  import ipaddress; ipaddress.ip_address(ip) in ipaddress.ip_network(cidr,\
+  \ strict=False)"
+starter_code: "BLOCKED = {'127.0.0.1', 'localhost', '169.254.169.254'}\n\n\ndef is_allowed_target(host:\
+  \ str, allowlist: set[str]) -> bool:\n    # TODO: защитная проверка allowlist против\
+  \ SSRF\n    return False\n"
+blocks:
+  simple: 'Сети — это язык, на котором общаются компьютеры: IP-адреса, подсети CIDR,
+    порты TCP/UDP, DNS и HTTP. Тема урока: «SSH и безопасные туннели».'
+  real_life: Сетевые инженеры и SOC-аналитики разбирают таблицы маршрутизации, подсети
+    и заголовки трафика, чтобы выявлять аномалии.
+  examples: "Пример:\n  import ipaddress; ipaddress.ip_address(ip) in ipaddress.ip_network(cidr,\
+    \ strict=False)"

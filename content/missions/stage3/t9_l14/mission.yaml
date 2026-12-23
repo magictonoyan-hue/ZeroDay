@@ -1,0 +1,52 @@
+id: t9_l14
+number: 182
+tier: 3
+stage: 9
+title: Control-Flow Integrity (CFI)
+summary: 'Тема: Реверс-инжиниринг и бинарная эксплуатация. Навык и инструмент: C.'
+xp: 290
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
+    строк и флагов защиты бинарного файла.
+
+
+    Тема урока: **Control-Flow Integrity (CFI)**.'
+  bachelor: Практическое задание по теме «Control-Flow Integrity (CFI)». Исследователи
+    безопасности проверяют наличие защит PIE, NX, Stack Canary и RELRO, а также разбирают
+    форматы ELF/PE.
+  master: Выполни задачу «Control-Flow Integrity (CFI)» чисто и с учётом граничных
+    условий (`verify.py`).
+diagram: '[Binary Metadata / Headers] ---> [ Статический разбор ] ---> [отчёт о свойствах]'
+goal:
+  zero: 'В рамках темы «Control-Flow Integrity (CFI)»: Реализуй `safe_slice(buf: bytes,
+    offset: int, length: int) -> bytes` — верни срез, если `offset >= 0`, `length
+    >= 0` и `offset + length <= len(buf)`, иначе выброси `ValueError`.'
+  bachelor: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes`
+    — верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
+    иначе выброси `ValueError`.'
+  master: 'Реализуй `safe_slice(buf: bytes, offset: int, length: int) -> bytes` —
+    верни срез, если `offset >= 0`, `length >= 0` и `offset + length <= len(buf)`,
+    иначе выброси `ValueError`. Все проверки `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: ELF
+  def: Стандартный формат исполняемых и библиотечных файлов в Linux.
+- term: Hardening
+  def: Включение защитных механизмов компилятора (NX, PIE, Canary, RELRO).
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"
+starter_code: "def safe_slice(buf: bytes, offset: int, length: int) -> bytes:\n  \
+  \  # TODO: проверь границы и верни buf[offset:offset+length]\n    return b''\n"
+blocks:
+  simple: 'Реверс-инжиниринг начинается с аккуратного изучения заголовков файла, секций,
+    строк и флагов защиты бинарного файла. Тема урока: «Control-Flow Integrity (CFI)».'
+  real_life: Исследователи безопасности проверяют наличие защит PIE, NX, Stack Canary
+    и RELRO, а также разбирают форматы ELF/PE.
+  examples: "Пример:\n  data.startswith(b'\\x7fELF')  # проверка сигнатуры ELF-файла"

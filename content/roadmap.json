@@ -464,7 +464,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l01"
             },
             {
               "id": "t3_l02",
@@ -474,7 +475,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l02"
             },
             {
               "id": "t3_l03",
@@ -484,7 +486,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l03"
             },
             {
               "id": "t3_l04",
@@ -494,7 +497,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l04"
             },
             {
               "id": "t3_l05",
@@ -504,7 +508,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l05"
             },
             {
               "id": "t3_l06",
@@ -514,7 +519,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l06"
             },
             {
               "id": "t3_l07",
@@ -524,7 +530,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l07"
             },
             {
               "id": "t3_l08",
@@ -534,7 +541,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l08"
             },
             {
               "id": "t3_l09",
@@ -544,7 +552,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l09"
             },
             {
               "id": "t3_l10",
@@ -554,7 +563,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l10"
             },
             {
               "id": "t3_l11",
@@ -564,7 +574,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l11"
             },
             {
               "id": "t3_l12",
@@ -574,7 +585,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l12"
             },
             {
               "id": "t3_l13",
@@ -584,7 +596,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l13"
             },
             {
               "id": "t3_l14",
@@ -594,7 +607,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l14"
             },
             {
               "id": "t3_l15",
@@ -604,7 +618,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l15"
             },
             {
               "id": "t3_l16",
@@ -614,7 +629,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l16"
             },
             {
               "id": "t3_l17",
@@ -624,7 +640,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l17"
             },
             {
               "id": "t3_l18",
@@ -634,7 +651,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l18"
             },
             {
               "id": "t3_l19",
@@ -644,7 +662,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l19"
             },
             {
               "id": "t3_l20",
@@ -654,7 +673,8 @@
               "xp": 190,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t3_l20"
             },
             {
               "id": "t3_exam",
@@ -664,7 +684,8 @@
               "xp": 500,
               "kind": "exam",
               "language": "python",
-              "docker_image": "zdp/track3-exam:latest"
+              "docker_image": "zdp/track3-exam:latest",
+              "mission_path": "stage1/t3_exam"
             }
           ]
         },
@@ -682,7 +703,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l01"
             },
             {
               "id": "t4_l02",
@@ -692,7 +714,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l02"
             },
             {
               "id": "t4_l03",
@@ -702,7 +725,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l03"
             },
             {
               "id": "t4_l04",
@@ -712,7 +736,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l04"
             },
             {
               "id": "t4_l05",
@@ -722,7 +747,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l05"
             },
             {
               "id": "t4_l06",
@@ -732,7 +758,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l06"
             },
             {
               "id": "t4_l07",
@@ -742,7 +769,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l07"
             },
             {
               "id": "t4_l08",
@@ -752,7 +780,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l08"
             },
             {
               "id": "t4_l09",
@@ -762,7 +791,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l09"
             },
             {
               "id": "t4_l10",
@@ -772,7 +802,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l10"
             },
             {
               "id": "t4_l11",
@@ -782,7 +813,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l11"
             },
             {
               "id": "t4_l12",
@@ -792,7 +824,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l12"
             },
             {
               "id": "t4_l13",
@@ -802,7 +835,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l13"
             },
             {
               "id": "t4_l14",
@@ -812,7 +846,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l14"
             },
             {
               "id": "t4_l15",
@@ -822,7 +857,8 @@
               "xp": 190,
               "kind": "code",
               "language": "sql",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t4_l15"
             },
             {
               "id": "t4_exam",
@@ -832,7 +868,8 @@
               "xp": 500,
               "kind": "exam",
               "language": "sql",
-              "docker_image": "zdp/track4-exam:latest"
+              "docker_image": "zdp/track4-exam:latest",
+              "mission_path": "stage1/t4_exam"
             }
           ]
         },
@@ -850,7 +887,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l01"
             },
             {
               "id": "t5_l02",
@@ -860,7 +898,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l02"
             },
             {
               "id": "t5_l03",
@@ -870,7 +909,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l03"
             },
             {
               "id": "t5_l04",
@@ -880,7 +920,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l04"
             },
             {
               "id": "t5_l05",
@@ -890,7 +931,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l05"
             },
             {
               "id": "t5_l06",
@@ -900,7 +942,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l06"
             },
             {
               "id": "t5_l07",
@@ -910,7 +953,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l07"
             },
             {
               "id": "t5_l08",
@@ -920,7 +964,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l08"
             },
             {
               "id": "t5_l09",
@@ -930,7 +975,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l09"
             },
             {
               "id": "t5_l10",
@@ -940,7 +986,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l10"
             },
             {
               "id": "t5_l11",
@@ -950,7 +997,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l11"
             },
             {
               "id": "t5_l12",
@@ -960,7 +1008,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l12"
             },
             {
               "id": "t5_l13",
@@ -970,7 +1019,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l13"
             },
             {
               "id": "t5_l14",
@@ -980,7 +1030,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l14"
             },
             {
               "id": "t5_l15",
@@ -990,7 +1041,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l15"
             },
             {
               "id": "t5_l16",
@@ -1000,7 +1052,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l16"
             },
             {
               "id": "t5_l17",
@@ -1010,7 +1063,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l17"
             },
             {
               "id": "t5_l18",
@@ -1020,7 +1074,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l18"
             },
             {
               "id": "t5_l19",
@@ -1030,7 +1085,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l19"
             },
             {
               "id": "t5_l20",
@@ -1040,7 +1096,8 @@
               "xp": 190,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t5_l20"
             },
             {
               "id": "t5_exam",
@@ -1050,7 +1107,8 @@
               "xp": 500,
               "kind": "exam",
               "language": "c",
-              "docker_image": "zdp/track5-exam:latest"
+              "docker_image": "zdp/track5-exam:latest",
+              "mission_path": "stage1/t5_exam"
             }
           ]
         },
@@ -1068,7 +1126,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l01"
             },
             {
               "id": "t6_l02",
@@ -1078,7 +1137,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l02"
             },
             {
               "id": "t6_l03",
@@ -1088,7 +1148,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l03"
             },
             {
               "id": "t6_l04",
@@ -1098,7 +1159,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l04"
             },
             {
               "id": "t6_l05",
@@ -1108,7 +1170,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l05"
             },
             {
               "id": "t6_l06",
@@ -1118,7 +1181,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l06"
             },
             {
               "id": "t6_l07",
@@ -1128,7 +1192,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l07"
             },
             {
               "id": "t6_l08",
@@ -1138,7 +1203,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l08"
             },
             {
               "id": "t6_l09",
@@ -1148,7 +1214,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l09"
             },
             {
               "id": "t6_l10",
@@ -1158,7 +1225,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l10"
             },
             {
               "id": "t6_l11",
@@ -1168,7 +1236,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l11"
             },
             {
               "id": "t6_l12",
@@ -1178,7 +1247,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l12"
             },
             {
               "id": "t6_l13",
@@ -1188,7 +1258,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l13"
             },
             {
               "id": "t6_l14",
@@ -1198,7 +1269,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l14"
             },
             {
               "id": "t6_l15",
@@ -1208,7 +1280,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l15"
             },
             {
               "id": "t6_l16",
@@ -1218,7 +1291,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l16"
             },
             {
               "id": "t6_l17",
@@ -1228,7 +1302,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l17"
             },
             {
               "id": "t6_l18",
@@ -1238,7 +1313,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l18"
             },
             {
               "id": "t6_l19",
@@ -1248,7 +1324,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l19"
             },
             {
               "id": "t6_l20",
@@ -1258,7 +1335,8 @@
               "xp": 190,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage1/t6_l20"
             },
             {
               "id": "t6_exam",
@@ -1268,7 +1346,8 @@
               "xp": 500,
               "kind": "exam",
               "language": "bash",
-              "docker_image": "zdp/track6-exam:latest"
+              "docker_image": "zdp/track6-exam:latest",
+              "mission_path": "stage1/t6_exam"
             }
           ]
         }
@@ -1293,7 +1372,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l01"
             },
             {
               "id": "t7_l02",
@@ -1303,7 +1383,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l02"
             },
             {
               "id": "t7_l03",
@@ -1313,7 +1394,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l03"
             },
             {
               "id": "t7_l04",
@@ -1323,7 +1405,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l04"
             },
             {
               "id": "t7_l05",
@@ -1333,7 +1416,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l05"
             },
             {
               "id": "t7_l06",
@@ -1343,7 +1427,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l06"
             },
             {
               "id": "t7_l07",
@@ -1353,7 +1438,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l07"
             },
             {
               "id": "t7_l08",
@@ -1363,7 +1449,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l08"
             },
             {
               "id": "t7_l09",
@@ -1373,7 +1460,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l09"
             },
             {
               "id": "t7_l10",
@@ -1383,7 +1471,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l10"
             },
             {
               "id": "t7_l11",
@@ -1393,7 +1482,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l11"
             },
             {
               "id": "t7_l12",
@@ -1403,7 +1493,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l12"
             },
             {
               "id": "t7_l13",
@@ -1413,7 +1504,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l13"
             },
             {
               "id": "t7_l14",
@@ -1423,7 +1515,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l14"
             },
             {
               "id": "t7_l15",
@@ -1433,7 +1526,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l15"
             },
             {
               "id": "t7_l16",
@@ -1443,7 +1537,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l16"
             },
             {
               "id": "t7_l17",
@@ -1453,7 +1548,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l17"
             },
             {
               "id": "t7_l18",
@@ -1463,7 +1559,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l18"
             },
             {
               "id": "t7_l19",
@@ -1473,7 +1570,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l19"
             },
             {
               "id": "t7_l20",
@@ -1483,7 +1581,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l20"
             },
             {
               "id": "t7_l21",
@@ -1493,7 +1592,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l21"
             },
             {
               "id": "t7_l22",
@@ -1503,7 +1603,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l22"
             },
             {
               "id": "t7_l23",
@@ -1513,7 +1614,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l23"
             },
             {
               "id": "t7_l24",
@@ -1523,7 +1625,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t7_l24"
             },
             {
               "id": "t7_l25",
@@ -1533,7 +1636,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track7:latest"
+              "docker_image": "zdp/track7:latest",
+              "mission_path": "stage2/t7_l25"
             },
             {
               "id": "t7_exam",
@@ -1543,7 +1647,8 @@
               "xp": 650,
               "kind": "exam",
               "language": "python",
-              "docker_image": "zdp/track7-exam:latest"
+              "docker_image": "zdp/track7-exam:latest",
+              "mission_path": "stage2/t7_exam"
             }
           ]
         },
@@ -1561,7 +1666,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track8:latest"
+              "docker_image": "zdp/track8:latest",
+              "mission_path": "stage2/t8_l01"
             },
             {
               "id": "t8_l02",
@@ -1571,7 +1677,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l02"
             },
             {
               "id": "t8_l03",
@@ -1581,7 +1688,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l03"
             },
             {
               "id": "t8_l04",
@@ -1591,7 +1699,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track8:latest"
+              "docker_image": "zdp/track8:latest",
+              "mission_path": "stage2/t8_l04"
             },
             {
               "id": "t8_l05",
@@ -1601,7 +1710,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l05"
             },
             {
               "id": "t8_l06",
@@ -1611,7 +1721,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l06"
             },
             {
               "id": "t8_l07",
@@ -1621,7 +1732,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track8:latest"
+              "docker_image": "zdp/track8:latest",
+              "mission_path": "stage2/t8_l07"
             },
             {
               "id": "t8_l08",
@@ -1631,7 +1743,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l08"
             },
             {
               "id": "t8_l09",
@@ -1641,7 +1754,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l09"
             },
             {
               "id": "t8_l10",
@@ -1651,7 +1765,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track8:latest"
+              "docker_image": "zdp/track8:latest",
+              "mission_path": "stage2/t8_l10"
             },
             {
               "id": "t8_l11",
@@ -1661,7 +1776,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l11"
             },
             {
               "id": "t8_l12",
@@ -1671,7 +1787,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l12"
             },
             {
               "id": "t8_l13",
@@ -1681,7 +1798,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track8:latest"
+              "docker_image": "zdp/track8:latest",
+              "mission_path": "stage2/t8_l13"
             },
             {
               "id": "t8_l14",
@@ -1691,7 +1809,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l14"
             },
             {
               "id": "t8_l15",
@@ -1701,7 +1820,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l15"
             },
             {
               "id": "t8_l16",
@@ -1711,7 +1831,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track8:latest"
+              "docker_image": "zdp/track8:latest",
+              "mission_path": "stage2/t8_l16"
             },
             {
               "id": "t8_l17",
@@ -1721,7 +1842,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l17"
             },
             {
               "id": "t8_l18",
@@ -1731,7 +1853,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l18"
             },
             {
               "id": "t8_l19",
@@ -1741,7 +1864,8 @@
               "xp": 240,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track8:latest"
+              "docker_image": "zdp/track8:latest",
+              "mission_path": "stage2/t8_l19"
             },
             {
               "id": "t8_l20",
@@ -1751,7 +1875,8 @@
               "xp": 240,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage2/t8_l20"
             },
             {
               "id": "t8_exam",
@@ -1761,7 +1886,8 @@
               "xp": 650,
               "kind": "exam",
               "language": "python",
-              "docker_image": "zdp/track8-exam:latest"
+              "docker_image": "zdp/track8-exam:latest",
+              "mission_path": "stage2/t8_exam"
             }
           ]
         }
@@ -1786,7 +1912,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "c",
-              "docker_image": "zdp/track9:latest"
+              "docker_image": "zdp/track9:latest",
+              "mission_path": "stage3/t9_l01"
             },
             {
               "id": "t9_l02",
@@ -1796,7 +1923,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l02"
             },
             {
               "id": "t9_l03",
@@ -1806,7 +1934,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l03"
             },
             {
               "id": "t9_l04",
@@ -1816,7 +1945,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "c",
-              "docker_image": "zdp/track9:latest"
+              "docker_image": "zdp/track9:latest",
+              "mission_path": "stage3/t9_l04"
             },
             {
               "id": "t9_l05",
@@ -1826,7 +1956,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l05"
             },
             {
               "id": "t9_l06",
@@ -1836,7 +1967,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l06"
             },
             {
               "id": "t9_l07",
@@ -1846,7 +1978,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "c",
-              "docker_image": "zdp/track9:latest"
+              "docker_image": "zdp/track9:latest",
+              "mission_path": "stage3/t9_l07"
             },
             {
               "id": "t9_l08",
@@ -1856,7 +1989,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l08"
             },
             {
               "id": "t9_l09",
@@ -1866,7 +2000,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l09"
             },
             {
               "id": "t9_l10",
@@ -1876,7 +2011,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "c",
-              "docker_image": "zdp/track9:latest"
+              "docker_image": "zdp/track9:latest",
+              "mission_path": "stage3/t9_l10"
             },
             {
               "id": "t9_l11",
@@ -1886,7 +2022,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l11"
             },
             {
               "id": "t9_l12",
@@ -1896,7 +2033,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l12"
             },
             {
               "id": "t9_l13",
@@ -1906,7 +2044,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "c",
-              "docker_image": "zdp/track9:latest"
+              "docker_image": "zdp/track9:latest",
+              "mission_path": "stage3/t9_l13"
             },
             {
               "id": "t9_l14",
@@ -1916,7 +2055,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l14"
             },
             {
               "id": "t9_l15",
@@ -1926,7 +2066,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l15"
             },
             {
               "id": "t9_l16",
@@ -1936,7 +2077,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "c",
-              "docker_image": "zdp/track9:latest"
+              "docker_image": "zdp/track9:latest",
+              "mission_path": "stage3/t9_l16"
             },
             {
               "id": "t9_l17",
@@ -1946,7 +2088,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l17"
             },
             {
               "id": "t9_l18",
@@ -1956,7 +2099,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l18"
             },
             {
               "id": "t9_l19",
@@ -1966,7 +2110,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "c",
-              "docker_image": "zdp/track9:latest"
+              "docker_image": "zdp/track9:latest",
+              "mission_path": "stage3/t9_l19"
             },
             {
               "id": "t9_l20",
@@ -1976,7 +2121,8 @@
               "xp": 290,
               "kind": "code",
               "language": "c",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t9_l20"
             },
             {
               "id": "t9_exam",
@@ -1986,7 +2132,8 @@
               "xp": 800,
               "kind": "exam",
               "language": "c",
-              "docker_image": "zdp/track9-exam:latest"
+              "docker_image": "zdp/track9-exam:latest",
+              "mission_path": "stage3/t9_exam"
             }
           ]
         },
@@ -2004,7 +2151,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track10:latest"
+              "docker_image": "zdp/track10:latest",
+              "mission_path": "stage3/t10_l01"
             },
             {
               "id": "t10_l02",
@@ -2014,7 +2162,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l02"
             },
             {
               "id": "t10_l03",
@@ -2024,7 +2173,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l03"
             },
             {
               "id": "t10_l04",
@@ -2034,7 +2184,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track10:latest"
+              "docker_image": "zdp/track10:latest",
+              "mission_path": "stage3/t10_l04"
             },
             {
               "id": "t10_l05",
@@ -2044,7 +2195,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l05"
             },
             {
               "id": "t10_l06",
@@ -2054,7 +2206,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l06"
             },
             {
               "id": "t10_l07",
@@ -2064,7 +2217,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track10:latest"
+              "docker_image": "zdp/track10:latest",
+              "mission_path": "stage3/t10_l07"
             },
             {
               "id": "t10_l08",
@@ -2074,7 +2228,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l08"
             },
             {
               "id": "t10_l09",
@@ -2084,7 +2239,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l09"
             },
             {
               "id": "t10_l10",
@@ -2094,7 +2250,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track10:latest"
+              "docker_image": "zdp/track10:latest",
+              "mission_path": "stage3/t10_l10"
             },
             {
               "id": "t10_l11",
@@ -2104,7 +2261,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l11"
             },
             {
               "id": "t10_l12",
@@ -2114,7 +2272,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l12"
             },
             {
               "id": "t10_l13",
@@ -2124,7 +2283,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track10:latest"
+              "docker_image": "zdp/track10:latest",
+              "mission_path": "stage3/t10_l13"
             },
             {
               "id": "t10_l14",
@@ -2134,7 +2294,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l14"
             },
             {
               "id": "t10_l15",
@@ -2144,7 +2305,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t10_l15"
             },
             {
               "id": "t10_exam",
@@ -2154,7 +2316,8 @@
               "xp": 800,
               "kind": "exam",
               "language": "bash",
-              "docker_image": "zdp/track10-exam:latest"
+              "docker_image": "zdp/track10-exam:latest",
+              "mission_path": "stage3/t10_exam"
             }
           ]
         },
@@ -2172,7 +2335,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track11:latest"
+              "docker_image": "zdp/track11:latest",
+              "mission_path": "stage3/t11_l01"
             },
             {
               "id": "t11_l02",
@@ -2182,7 +2346,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l02"
             },
             {
               "id": "t11_l03",
@@ -2192,7 +2357,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l03"
             },
             {
               "id": "t11_l04",
@@ -2202,7 +2368,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track11:latest"
+              "docker_image": "zdp/track11:latest",
+              "mission_path": "stage3/t11_l04"
             },
             {
               "id": "t11_l05",
@@ -2212,7 +2379,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l05"
             },
             {
               "id": "t11_l06",
@@ -2222,7 +2390,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l06"
             },
             {
               "id": "t11_l07",
@@ -2232,7 +2401,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track11:latest"
+              "docker_image": "zdp/track11:latest",
+              "mission_path": "stage3/t11_l07"
             },
             {
               "id": "t11_l08",
@@ -2242,7 +2412,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l08"
             },
             {
               "id": "t11_l09",
@@ -2252,7 +2423,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l09"
             },
             {
               "id": "t11_l10",
@@ -2262,7 +2434,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track11:latest"
+              "docker_image": "zdp/track11:latest",
+              "mission_path": "stage3/t11_l10"
             },
             {
               "id": "t11_l11",
@@ -2272,7 +2445,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l11"
             },
             {
               "id": "t11_l12",
@@ -2282,7 +2456,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l12"
             },
             {
               "id": "t11_l13",
@@ -2292,7 +2467,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/track11:latest"
+              "docker_image": "zdp/track11:latest",
+              "mission_path": "stage3/t11_l13"
             },
             {
               "id": "t11_l14",
@@ -2302,7 +2478,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l14"
             },
             {
               "id": "t11_l15",
@@ -2312,7 +2489,8 @@
               "xp": 290,
               "kind": "terminal",
               "language": "bash",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t11_l15"
             },
             {
               "id": "t11_exam",
@@ -2322,7 +2500,8 @@
               "xp": 800,
               "kind": "exam",
               "language": "bash",
-              "docker_image": "zdp/track11-exam:latest"
+              "docker_image": "zdp/track11-exam:latest",
+              "mission_path": "stage3/t11_exam"
             }
           ]
         },
@@ -2340,7 +2519,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track12:latest"
+              "docker_image": "zdp/track12:latest",
+              "mission_path": "stage3/t12_l01"
             },
             {
               "id": "t12_l02",
@@ -2350,7 +2530,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l02"
             },
             {
               "id": "t12_l03",
@@ -2360,7 +2541,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l03"
             },
             {
               "id": "t12_l04",
@@ -2370,7 +2552,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track12:latest"
+              "docker_image": "zdp/track12:latest",
+              "mission_path": "stage3/t12_l04"
             },
             {
               "id": "t12_l05",
@@ -2380,7 +2563,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l05"
             },
             {
               "id": "t12_l06",
@@ -2390,7 +2574,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l06"
             },
             {
               "id": "t12_l07",
@@ -2400,7 +2585,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track12:latest"
+              "docker_image": "zdp/track12:latest",
+              "mission_path": "stage3/t12_l07"
             },
             {
               "id": "t12_l08",
@@ -2410,7 +2596,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l08"
             },
             {
               "id": "t12_l09",
@@ -2420,7 +2607,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l09"
             },
             {
               "id": "t12_l10",
@@ -2430,7 +2618,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track12:latest"
+              "docker_image": "zdp/track12:latest",
+              "mission_path": "stage3/t12_l10"
             },
             {
               "id": "t12_l11",
@@ -2440,7 +2629,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l11"
             },
             {
               "id": "t12_l12",
@@ -2450,7 +2640,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l12"
             },
             {
               "id": "t12_l13",
@@ -2460,7 +2651,8 @@
               "xp": 290,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/track12:latest"
+              "docker_image": "zdp/track12:latest",
+              "mission_path": "stage3/t12_l13"
             },
             {
               "id": "t12_l14",
@@ -2470,7 +2662,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l14"
             },
             {
               "id": "t12_l15",
@@ -2480,7 +2673,8 @@
               "xp": 290,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "docker_image": "",
+              "mission_path": "stage3/t12_l15"
             },
             {
               "id": "t12_exam",
@@ -2490,7 +2684,8 @@
               "xp": 800,
               "kind": "exam",
               "language": "python",
-              "docker_image": "zdp/track12-exam:latest"
+              "docker_image": "zdp/track12-exam:latest",
+              "mission_path": "stage3/t12_exam"
             }
           ]
         },
@@ -2508,7 +2703,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_ssti"
             },
             {
               "id": "rt_lfi",
@@ -2518,7 +2714,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_lfi"
             },
             {
               "id": "rt_xxe",
@@ -2528,7 +2725,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_xxe"
             },
             {
               "id": "rt_deser",
@@ -2538,7 +2736,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_deser"
             },
             {
               "id": "rt_proto",
@@ -2548,7 +2747,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_proto"
             },
             {
               "id": "rt_waf",
@@ -2558,7 +2758,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_waf"
             },
             {
               "id": "rt_ssrf",
@@ -2568,7 +2769,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_ssrf"
             },
             {
               "id": "rt_suid",
@@ -2578,7 +2780,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_suid"
             },
             {
               "id": "rt_cron",
@@ -2588,7 +2791,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_cron"
             },
             {
               "id": "rt_path",
@@ -2598,7 +2802,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_path"
             },
             {
               "id": "rt_secrets",
@@ -2608,7 +2813,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_secrets"
             },
             {
               "id": "rt_arp",
@@ -2618,7 +2824,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_arp"
             },
             {
               "id": "rt_pivot",
@@ -2628,7 +2835,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "bash",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_pivot"
             },
             {
               "id": "rt_jwt",
@@ -2638,7 +2846,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_jwt"
             },
             {
               "id": "rt_padding",
@@ -2648,7 +2857,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_padding"
             },
             {
               "id": "rt_nonce",
@@ -2658,7 +2868,8 @@
               "xp": 320,
               "kind": "docker",
               "language": "python",
-              "docker_image": "zdp/red-blue-lab:latest"
+              "docker_image": "zdp/red-blue-lab:latest",
+              "mission_path": "stage3/rt_nonce"
             }
           ]
         }

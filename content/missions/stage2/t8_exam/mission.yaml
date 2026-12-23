@@ -1,0 +1,55 @@
+id: t8_exam
+number: 168
+tier: 2
+stage: 8
+title: 'Экзамен Этапа 8: Прикладная и математическая криптография'
+summary: Итоговая комплексная проверка всех навыков темы «Прикладная и математическая
+  криптография».
+xp: 650
+kind: exam
+language: python
+target_file: solution.py
+theory:
+  zero: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей.
+
+
+    Тема урока: **Экзамен Этапа 8: Прикладная и математическая криптография**.'
+  bachelor: 'Практическое задание по теме «Экзамен Этапа 8: Прикладная и математическая
+    криптография». Инженеры проверяют подписи через `hmac.compare_digest`, избегают
+    устаревших хэшей и контролируют уникальность nonce.'
+  master: 'Выполни задачу «Экзамен Этапа 8: Прикладная и математическая криптография»
+    чисто и с учётом граничных условий (`verify.py`).'
+diagram: '[Data + Key] ---> [ Криптопримитив / Проверка ] ---> [целостность и тайна]'
+goal:
+  zero: 'В рамках темы «Экзамен Этапа 8: Прикладная и математическая криптография»:
+    Реализуй `sign_hmac(key: bytes, msg: bytes) -> str` (SHA-256 hex) и `verify_hmac(key:
+    bytes, msg: bytes, sig: str) -> bool` с константным временем сравнения.'
+  bachelor: 'Реализуй `sign_hmac(key: bytes, msg: bytes) -> str` (SHA-256 hex) и `verify_hmac(key:
+    bytes, msg: bytes, sig: str) -> bool` с константным временем сравнения.'
+  master: 'Реализуй `sign_hmac(key: bytes, msg: bytes) -> str` (SHA-256 hex) и `verify_hmac(key:
+    bytes, msg: bytes, sig: str) -> bool` с константным временем сравнения. Все проверки
+    `[MASTER]` должны пройти.'
+checklist:
+- Прочитай теорию и разбор реального применения
+- Реализуй решение в `solution.py`
+- Запусти проверку `verify.py`
+glossary:
+- term: HMAC
+  def: Код аутентификации сообщения, подтверждающий целостность и подлинность данных.
+- term: Nonce
+  def: Одноразовое число, которое нельзя повторно использовать с тем же ключом.
+hints:
+- Внимательно проверь сигнатуру и возвращаемый тип в `solution.py`.
+- "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
+starter_code: "import hashlib\nimport hmac\n\n\ndef sign_hmac(key: bytes, msg: bytes)\
+  \ -> str:\n    # TODO: верни HMAC-SHA256 hex\n    return ''\n\n\ndef verify_hmac(key:\
+  \ bytes, msg: bytes, sig: str) -> bool:\n    # TODO: сравни через hmac.compare_digest\n\
+  \    return False\n"
+blocks:
+  simple: 'Прикладная криптография защищает данные с помощью проверенных алгоритмов:
+    хэширования, HMAC, AES-GCM и асимметричных подписей. Тема урока: «Экзамен Этапа
+    8: Прикладная и математическая криптография».'
+  real_life: Инженеры проверяют подписи через `hmac.compare_digest`, избегают устаревших
+    хэшей и контролируют уникальность nonce.
+  examples: "Пример:\n  import hmac; hmac.compare_digest(expected_mac, actual_mac)"
