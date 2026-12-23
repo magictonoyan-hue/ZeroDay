@@ -1,0 +1,81 @@
+"""Crossfade MusicEngine for ZERO-DAY PROTOCOL (5 royalty-free tracks + auto Red Alert switch)."""
+from __future__ import annotations
+
+from pathlib import Path
+import pygame
+
+from app.core.paths import resource_path
+
+TRACKS = [
+    ("1", "Terminal Rain (Synthwave)", "01_terminal_rain.wav"),
+    ("2", "Late Night Lo-Fi", "02_late_night_lofi.wav"),
+    ("3", "Old-School Boom-Bap (Rap)", "03_old_school_rap.wav"),
+    ("4", "Deep Focus (Cyber Ambient)", "04_deep_focus.wav"),
+    ("5", "Red Alert (Live Attack)", "05_red_alert.wav"),
+]
+
+
+class MusicEngine:
+    def __init__(self, initial_volume: float = 0.35) -> None:
+        self.volume = max(0.0, min(1.0, initial_volume))
+        self.current_idx = 0
+        self.prev_chill_idx = 0
+        self.playing = False
+        self.music_dir = resource_path("assets", "music")
+        self.ready = bool(pygame.mixer.get_init())
+
+    def play_track(self, idx: int, fade_ms: int = 700) -> str:
+        idx = idx % len(TRACKS)
+        tid, title, fname = TRACKS[idx]
+        p = self.music_dir / fname
+        if not self.ready or not p.exists():
+            self.current_idx = idx
+            return title
+        try:
+            pygame.mixer.music.load(str(p))
+            pygame.mixer.music.set_volume(self.volume)
+            pygame.mixer.music.play(loops=-1, fade_ms=fade_ms)
+            self.current_idx = idx
+            if idx != 4:
+                self.prev_chill_idx = idx
+            self.playing = True
+        except Exception:
+            pass
+        return title
+
+    def next_track(self) -> str:
+        return self.play_track((self.current_idx + 1) % 4)
+
+    def enter_alert(self) -> str:
+        if self.current_idx != 4:
+            self.prev_chill_idx = self.current_idx
+        return self.play_track(4, fade_ms=450)
+
+    def exit_alert(self) -> str:
+        return self.play_track(self.prev_chill_idx, fade_ms=900)
+
+    def set_volume(self, pct: int) -> int:
+        pct = max(0, min(100, int(pct)))
+        self.volume = pct / 100.0
+        if self.ready:
+            try:
+                pygame.mixer.music.set_volume(self.volume)
+            except Exception:
+                pass
+        return pct
+
+    def stop(self) -> None:
+        if self.ready:
+            try:
+                pygame.mixer.music.fadeout(400)
+            except Exception:
+                pass
+        self.playing = False
+
+    def format_status(self) -> list[str]:
+        lines = [f"=== ATX-RADIO (Vol: {int(self.volume * 100)}% · {'ON' if self.playing else 'OFF'}) ==="]
+        for i, (tid, title, _) in enumerate(TRACKS):
+            mark = "►" if (i == self.current_idx and self.playing) else " "
+            lines.append(f"  {mark} [{tid}] {title}")
+        lines.append("Cmds: music 1..5 | music next | music vol 0..100 | music off")
+        return lines

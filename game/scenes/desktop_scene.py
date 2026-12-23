@@ -86,7 +86,7 @@ BUILTIN_CMDS = [
     "exam", "answer", "interview", "tools", "dirty", "career", "difficulty",
     "attack", "block", "ask", "export", "achievements", "sound",
     "stats", "rank", "daily",
-    "story", "mail", "shop", "buy", "outfit", "netscan", "ssh", "exit", "dockerlab",
+    "story", "mail", "shop", "buy", "outfit", "netscan", "ssh", "exit", "dockerlab", "music",
 ]
 
 LOCAL_PAGES = {
@@ -247,6 +247,8 @@ class DesktopScene:
             ("Scan Virtual Lab (netscan)", lambda: self._run_terminal_cmd("netscan")),
             ("Export GitHub Portfolio", lambda: self._run_terminal_cmd("export")),
             ("Toggle Rain Ambient", lambda: self._run_terminal_cmd("sound rain")),
+            ("Next Music Track (ATX-Radio)", lambda: self._run_terminal_cmd("music next")),
+            ("Play Old-School Rap Beat", lambda: self._run_terminal_cmd("music 3")),
             ("Return to Living Room", lambda: self.engine.switch_scene("room")),
         ]
 
@@ -404,6 +406,7 @@ class DesktopScene:
             "Stop it: click FIREWALL in NetMap or run 'block <ip>'!",
         ])
         self._focus_win(self._get_win("netmap"))
+        self.engine.music.enter_alert()
         self.engine.sfx.play("alarm")
 
     def _stop_attack(self, by: str) -> None:
@@ -416,6 +419,7 @@ class DesktopScene:
         self.netmap_note = f"BLOCKED {self.attacker_ip}! Attack stopped (+{dxp} XP)"
         self.term_lines.append(f"[PASS] Attack from {self.attacker_ip} stopped ({by})! +{dxp} XP")
         self._unlock("defender")
+        self.engine.music.exit_alert()
         self._check_z2m()
 
     def _check_z2m(self) -> None:
@@ -621,6 +625,27 @@ class DesktopScene:
             return
         if low == "achievements":
             self.term_lines.extend(format_achievements_report(self.engine.db))
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "music" or low.startswith("music "):
+            args = low.split()[1:]
+            if not args:
+                self.term_lines.extend(self.engine.music.format_status())
+            elif args[0] == "off":
+                self.engine.music.stop()
+                self.term_lines.append("[OK] ATX-Radio: OFF")
+            elif args[0] == "next":
+                title = self.engine.music.next_track()
+                self.term_lines.append(f"[OK] Now playing: {title}")
+            elif args[0] == "vol" and len(args) > 1 and args[1].isdigit():
+                pct = self.engine.music.set_volume(int(args[1]))
+                self.engine.db.set_setting("music_volume", str(pct))
+                self.term_lines.append(f"[OK] Music volume: {pct}%")
+            elif args[0].isdigit() and 1 <= int(args[0]) <= 5:
+                title = self.engine.music.play_track(int(args[0]) - 1)
+                self.term_lines.append(f"[OK] Now playing: {title}")
+            else:
+                self.term_lines.extend(self.engine.music.format_status())
             self.term_lines = self.term_lines[-24:]
             return
         if low == "sound" or low.startswith("sound "):

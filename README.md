@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v7.1-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v7.1" />
+    <img src="https://img.shields.io/badge/Release-v8.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v8.0" />
   </a>
   <a href="#-скачать-готовую-игру">
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
@@ -98,7 +98,9 @@
 | **🎧 Процедурный эмбиент дождя** | Мягкий шум дождя и звуки тревоги/клавиатуры/успеха (чистый Python) | `sound on\|off\|rain` |
 | **⌨️ Палитра команд (`Ctrl+K` / `F1`)** | Мгновенный запуск любого окна, атаки, экспорта портфолио, треков и звука | `Ctrl+K` или `F1` |
 | **📊 Ранг, статистика и `Daily Quest`** | 7 рангов (`Newbie` → `Zero-Day Master`) + ежедневное задание с наградой `+300 XP` | `stats` / `daily` / `daily claim` |
-| **📖 Сюжетная арка (`PROTOCOL: ZERO`)** | 6 глав кибер-триллера с перепиской (**VEX**, **SOC-KIRA**, **GHOST_0x**) и выборами `1/2` | `story` / `story choose 1\|2` |
+| **📖 Сюжетная арка (`PROTOCOL: ZERO`)** | **22 главы (4 акта)** с перепиской (**VEX**, **SOC-KIRA**, **GHOST_0x**), репутацией и **3 концовками** | `story` / окно `ATX-Mail` |
+| **🎵 Саундтрек `ATX-Radio` (5 треков)** | Synthwave, Lo-Fi, **Old-School Boom-Bap (Rap 90 BPM)**, Cyber Ambient, авто-`Red Alert` при атаке | `music 1..5` / `music vol 0..100` |
+| **🎨 Нарисованная комната и персонаж** | Полноценный PNG-фон *Terminal Noir* + прозрачный PNG-спрайт оператора, дождь, кот, стикеры | В `RoomScene` |
 | **🛒 Магазин апгрейдов (`ATX-Shop`)** | Трата `CR` на 2/3 монитора, **неонового кота-питомца**, тёплую лампу и цвет худи | `shop` / `buy <id>` / `outfit` |
 | **🌐 Многомашинная сеть (HTB-стиль)** | 5 виртуальных хостов (`gateway`, `web`, `api`, `db`, `vault.lab`) с флагами | `netscan` / `ssh vault.lab` |
 | **🔧 Пайпы в эмуляторе bash** | Настоящие `\|`, `>`, `>>`, `grep`, `wc`, `head`, `tail`, `sort`, `uniq -c`, `cut`, `awk`, `sed`, `sha256sum`, `diff` | Везде в `Terminal` |

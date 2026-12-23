@@ -26,13 +26,19 @@ class RoomScene:
         self._rain = [[random.uniform(315, 965), random.uniform(60, 385), random.uniform(210, 340)] for _ in range(60)]
         self._steam = [[random.random(), random.random()] for _ in range(9)]
         self._bg_png: pygame.Surface | None = None
+        self._char_png: pygame.Surface | None = None
+        self._char_png_flip: pygame.Surface | None = None
         try:
             from app.core.paths import resource_path
             bg_p = resource_path("assets", "room", "room_bg.png")
             if bg_p.exists():
                 self._bg_png = pygame.transform.smoothscale(pygame.image.load(str(bg_p)).convert_alpha(), (VIRTUAL_W, 720))
+            ch_p = resource_path("assets", "character", "operator.png")
+            if ch_p.exists():
+                self._char_png = pygame.image.load(str(ch_p)).convert_alpha()
+                self._char_png_flip = pygame.transform.flip(self._char_png, True, False)
         except Exception:
-            self._bg_png = None
+            pass
 
         self.zones = {
             "bed": pygame.Rect(38, 452, 246, 92),
@@ -205,10 +211,18 @@ class RoomScene:
         # Custom hoodie rim accent around character
         outfit_map = {"green": PALETTE["green"], "cyan": PALETTE["cyan"], "amber": PALETTE["amber"], "purple": PALETTE["purple"]}
         outfit_col = outfit_map.get(self.engine.db.get_setting("outfit", "green") or "green", PALETTE["green"])
-        halo = pygame.Surface((80, 120), pygame.SRCALPHA)
-        pygame.draw.ellipse(halo, (*outfit_col, 24), (8, 12, 64, 96))
-        surf.blit(halo, (int(self.char_x) - 40, self.FLOOR_Y - 112))
-        draw_pixel_character(surf, self.char_x, self.FLOOR_Y, state=self.state, t=self._t, facing=self.facing)
+        halo = pygame.Surface((96, 196), pygame.SRCALPHA)
+        pygame.draw.ellipse(halo, (*outfit_col, 24), (8, 12, 80, 172))
+        surf.blit(halo, (int(self.char_x) - 48, self.FLOOR_Y - 190))
+        if self._char_png is not None:
+            sp = self._char_png if self.facing >= 0 else self._char_png_flip
+            bob = int(math.sin(self._t * (9.0 if self.state == "walking" else 2.2)) * (4 if self.state == "walking" else 2))
+            sh = pygame.Surface((76, 18), pygame.SRCALPHA)
+            pygame.draw.ellipse(sh, (0, 0, 0, 115), sh.get_rect())
+            surf.blit(sh, (int(self.char_x) - 38, self.FLOOR_Y - 6))
+            surf.blit(sp, (int(self.char_x) - sp.get_width() // 2, self.FLOOR_Y - sp.get_height() + bob + 4))
+        else:
+            draw_pixel_character(surf, self.char_x, self.FLOOR_Y, state=self.state, t=self._t, facing=self.facing)
 
         if self.hover:
             labels = {

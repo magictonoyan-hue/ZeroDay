@@ -7,6 +7,7 @@ import pygame
 from app.core.database import Database
 from app.core.mission_loader import MissionLoader
 from app.core.runner import LabRunner
+from game.music import MusicEngine
 from game.sfx import SoundEngine
 from game.theme import VIRTUAL_H, VIRTUAL_W, build_crt_overlay
 from game.ui import LiteI18n
@@ -50,6 +51,10 @@ class GameEngine:
         self.runner = LabRunner()
         self.i18n = LiteI18n(self.db.get_setting("language", "ru") or "ru")
         self.sfx = SoundEngine(enabled=bool(self.db.get_character().get("sound_enabled", 1)))
+        vol_pct = int(self.db.get_setting("music_volume", "35") or 35)
+        self.music = MusicEngine(initial_volume=vol_pct / 100.0)
+        if self.sfx.enabled and not headless:
+            self.music.play_track(2, fade_ms=900)  # Default vibe: Old-School Boom-Bap / chill!
 
         self.active_mission = self.loader.load_mission(
             self.db.get_profile().get("active_module_id", "m01_files_and_paths")
