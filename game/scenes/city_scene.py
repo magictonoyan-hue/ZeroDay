@@ -48,26 +48,26 @@ DISTRICT_ZONES = [
 
 DISTRICT_NPCS = [
     [
-        {"id": "kira", "name": "KIRA", "role": "SOC-аналитик", "x": 270.0, "y": 548.0, "base_x": 270.0, "patrol": 36.0, "spd": 26.0, "dir": 1, "col": PALETTE["cyan"], "hair": (40, 210, 255), "coat": (18, 42, 62)},
-        {"id": "mara", "name": "MARA", "role": "Барбер", "x": 470.0, "y": 532.0, "base_x": 470.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["purple"], "hair": (210, 90, 255), "coat": (44, 20, 56)},
-        {"id": "toko", "name": "TOKO", "role": "Продавец 24/7", "x": 792.0, "y": 532.0, "base_x": 792.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["amber"], "hair": (255, 198, 70), "coat": (52, 38, 16)},
-        {"id": "ghost", "name": "GHOST", "role": "Информатор", "x": 932.0, "y": 546.0, "base_x": 932.0, "patrol": 14.0, "spd": 18.0, "dir": -1, "col": PALETTE["green"], "hair": (200, 220, 230), "coat": (16, 36, 34)},
+        {"id": "kira", "name": "KIRA", "role": "SOC-аналитик", "x": 270.0, "y": 564.0, "base_x": 270.0, "patrol": 32.0, "spd": 24.0, "dir": 1, "col": PALETTE["cyan"], "hair": (40, 210, 255), "coat": (18, 42, 62)},
+        {"id": "mara", "name": "MARA", "role": "Барбер", "x": 502.0, "y": 562.0, "base_x": 502.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["purple"], "hair": (210, 90, 255), "coat": (44, 20, 56)},
+        {"id": "toko", "name": "TOKO", "role": "Продавец 24/7", "x": 768.0, "y": 562.0, "base_x": 768.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["amber"], "hair": (255, 198, 70), "coat": (52, 38, 16)},
+        {"id": "ghost", "name": "GHOST", "role": "Информатор", "x": 932.0, "y": 564.0, "base_x": 932.0, "patrol": 14.0, "spd": 18.0, "dir": -1, "col": PALETTE["green"], "hair": (200, 220, 230), "coat": (16, 36, 34)},
     ],
     [
-        {"id": "pulse", "name": "PULSE", "role": "Бариста / DJ", "x": 480.0, "y": 538.0, "base_x": 480.0, "patrol": 22.0, "spd": 20.0, "dir": 1, "col": PALETTE["cyan"], "hair": (0, 245, 155), "coat": (22, 36, 58)},
-        {"id": "byte", "name": "BYTE", "role": "Охрана метро", "x": 796.0, "y": 542.0, "base_x": 796.0, "patrol": 18.0, "spd": 16.0, "dir": -1, "col": PALETTE["amber"], "hair": (255, 170, 50), "coat": (46, 36, 20)},
-        {"id": "zero_doc", "name": "ZERO_DOC", "role": "Кибер-доктор", "x": 1095.0, "y": 536.0, "base_x": 1095.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["green"], "hair": (220, 230, 240), "coat": (16, 48, 38)},
+        {"id": "pulse", "name": "PULSE", "role": "Бариста / DJ", "x": 476.0, "y": 564.0, "base_x": 476.0, "patrol": 22.0, "spd": 20.0, "dir": 1, "col": PALETTE["cyan"], "hair": (0, 245, 155), "coat": (22, 36, 58)},
+        {"id": "byte", "name": "BYTE", "role": "Охрана метро", "x": 796.0, "y": 564.0, "base_x": 796.0, "patrol": 18.0, "spd": 16.0, "dir": -1, "col": PALETTE["amber"], "hair": (255, 170, 50), "coat": (46, 36, 20)},
+        {"id": "zero_doc", "name": "ZERO_DOC", "role": "Кибер-доктор", "x": 1095.0, "y": 564.0, "base_x": 1095.0, "patrol": 0.0, "spd": 0.0, "dir": -1, "col": PALETTE["green"], "hair": (220, 230, 240), "coat": (16, 48, 38)},
     ],
     [
-        {"id": "cap", "name": "CAP", "role": "Механик порта", "x": 200.0, "y": 540.0, "base_x": 200.0, "patrol": 28.0, "spd": 22.0, "dir": 1, "col": PALETTE["amber"], "hair": (180, 190, 200), "coat": (40, 32, 22)},
+        {"id": "cap", "name": "CAP", "role": "Механик порта", "x": 200.0, "y": 566.0, "base_x": 200.0, "patrol": 28.0, "spd": 22.0, "dir": 1, "col": PALETTE["amber"], "hair": (180, 190, 200), "coat": (40, 32, 22)},
     ],
 ]
 
 # One collectible data-case per district for the "Утраченный дроп" street quest
 DATA_CASES = [
-    {"id": "drop_0", "district": 0, "x": 602.0, "y": 562.0},
-    {"id": "drop_1", "district": 1, "x": 318.0, "y": 562.0},
-    {"id": "drop_2", "district": 2, "x": 800.0, "y": 562.0},
+    {"id": "drop_0", "district": 0, "x": 602.0, "y": 566.0},
+    {"id": "drop_1", "district": 1, "x": 318.0, "y": 566.0},
+    {"id": "drop_2", "district": 2, "x": 800.0, "y": 566.0},
 ]
 
 
@@ -102,8 +102,8 @@ class CityScene:
         # Active NPCs/enemies per district (deep copies for patrol state)
         self._npcs_by_d = [[dict(n) for n in grp] for grp in DISTRICT_NPCS]
         self._enemies = {
-            0: {"name": "KAI", "x": 1110.0, "y": 556.0, "home_x": 1110.0, "facing": -1, "hp": 100, "max_hp": 100, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (14, 22), "reward": 120, "col": PALETTE["red"]},
-            2: {"name": "VEXER", "x": 1080.0, "y": 556.0, "home_x": 1080.0, "facing": -1, "hp": 140, "max_hp": 140, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (18, 26), "reward": 180, "col": (255, 80, 40)},
+            0: {"name": "KAI", "x": 1110.0, "y": 564.0, "home_x": 1110.0, "facing": -1, "hp": 100, "max_hp": 100, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (14, 22), "reward": 120, "col": PALETTE["red"]},
+            2: {"name": "VEXER", "x": 1080.0, "y": 564.0, "home_x": 1080.0, "facing": -1, "hp": 140, "max_hp": 140, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (18, 26), "reward": 180, "col": (255, 80, 40)},
         }
 
         # Ambient pedestrians & traffic
@@ -113,8 +113,8 @@ class CityScene:
             {"x": 1160.0, "y": 700.0, "dir": -1, "spd": 56.0, "col": (58, 70, 80), "umbrella": PALETTE["amber"]},
         ]
         self._cars = [
-            {"x": 180.0, "y": 608.0, "spd": 240.0, "base_spd": 240.0, "dir": 1, "col": PALETTE["cyan"], "w": 264, "braking": False},
-            {"x": 960.0, "y": 652.0, "spd": 290.0, "base_spd": 290.0, "dir": -1, "col": PALETTE["amber"], "w": 236, "braking": False},
+            {"x": 160.0, "y": 626.0, "spd": 240.0, "base_spd": 240.0, "dir": 1, "col": PALETTE["cyan"], "w": 345, "braking": False},
+            {"x": 880.0, "y": 670.0, "spd": 290.0, "base_spd": 290.0, "dir": -1, "col": PALETTE["amber"], "w": 321, "braking": False},
         ]
         self._afterimages: list[dict] = []  # dodge dash ghosts
         self._hitstop = 0.0
@@ -1005,17 +1005,18 @@ class CityScene:
 
     def _draw_npc(self, surf: pygame.Surface, n: dict) -> None:
         nx, ny = int(n["x"]), int(n["y"])
-        bob = int(math.sin(self._t * (4.0 if n["spd"] > 0 else 2.4) + nx * 0.03) * 2)
-        sh = pygame.Surface((62, 14), pygame.SRCALPHA)
-        pygame.draw.ellipse(sh, (0, 0, 0, 125), sh.get_rect())
-        surf.blit(sh, (nx - 31, ny - 7))
+        # Feet stay dead flat on the sidewalk; subtle idle sway for patrols only
+        bob = int(math.sin(self._t * 6.0 + nx * 0.04) * 1.5) if n["spd"] > 0 else 0
+        sh = pygame.Surface((58, 14), pygame.SRCALPHA)
+        pygame.draw.ellipse(sh, (0, 0, 0, 165), sh.get_rect())
+        surf.blit(sh, (nx - 29, ny - 6))
         pair = self._npc_sprites.get(n["id"])
         top_y = ny - 188
         if pair is not None:
             # Base sprite faces left except kira/pulse which face right
             right_facing_base = n["id"] in ("kira", "pulse")
             sp = pair[0] if (n["dir"] >= 0) == right_facing_base else pair[1]
-            surf.blit(sp, (nx - sp.get_width() // 2, ny - sp.get_height() + bob + 6))
+            surf.blit(sp, (nx - sp.get_width() // 2, ny - sp.get_height() + bob + 2))
             top_y = ny - sp.get_height() - 10
         else:
             pygame.draw.rect(surf, n["coat"], (nx - 16, ny - 84 + bob, 32, 54), border_radius=6)
@@ -1077,7 +1078,7 @@ class CityScene:
                 sp = sp.copy()
                 sp.set_alpha(175)
             dx = px - sp.get_width() // 2
-            dy = py - sp.get_height() + bob + 6
+            dy = py - sp.get_height() + bob + 2
             surf.blit(sp, (dx, dy))
             if self.hit_flash > 0:
                 sil = self._silhouette_flash(sp, (255, 65, 100), 185)
