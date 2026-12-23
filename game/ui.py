@@ -59,23 +59,31 @@ def wrap_text(text: str, font: pygame.font.Font, max_width: int) -> list[str]:
 
 
 class PixelButton:
-    """Tactile button with 1px hover glow and 2px physical press offset."""
+    """Modern Terminal Noir button: smooth glow halo, glass sheen, corner ticks, tactile press."""
 
     def __init__(
         self,
         rect: pygame.Rect,
         label: str,
         accent: tuple[int, int, int] = PALETTE["cyan"],
-        font_size: int = 10,
+        font_size: int = 12,
         bold: bool = True,
+        primary: bool = False,
     ) -> None:
         self.rect = rect.copy()
         self.label = label
         self.accent = accent
         self.font_size = font_size
         self.bold = bold
+        self.primary = primary
         self.hovered = False
         self.pressed = False
+        self.hover_t = 0.0
+
+    def update(self, dt: float) -> None:
+        target = 1.0 if self.hovered else 0.0
+        speed = 11.0 if self.hovered else 7.5
+        self.hover_t += (target - self.hover_t) * min(1.0, dt * speed)
 
     def handle_event(self, event: pygame.event.Event, mpos: tuple[int, int], sfx=None) -> bool:
         was_hover = self.hovered
@@ -95,16 +103,16 @@ class PixelButton:
         return False
 
     def draw(self, surf: pygame.Surface) -> None:
-        off = 1 if self.pressed else 0
-        r = self.rect.move(0, off)
-        # Drop shadow when not pressed
-        if not self.pressed:
-            pygame.draw.rect(surf, (0, 0, 0), self.rect.move(1, 2), border_radius=2)
-        bg = PALETTE["hover"] if self.hovered else PALETTE["panel_alt"]
-        border = self.accent if self.hovered else PALETTE["border_hi"]
-        pygame.draw.rect(surf, bg, r, border_radius=2)
-        pygame.draw.rect(surf, border, r, 1, border_radius=2)
-        font = get_font(self.font_size, bold=self.bold)
-        col = self.accent if self.hovered else PALETTE["text"]
-        txt = font.render(self.label, True, col)
-        surf.blit(txt, txt.get_rect(center=r.center))
+        from game.gfx import draw_game_button
+        draw_game_button(
+            surf,
+            self.rect,
+            self.label,
+            accent=self.accent,
+            hovered=self.hovered,
+            pressed=self.pressed,
+            font_size=self.font_size,
+            bold=self.bold,
+            primary=self.primary,
+            hover_t=self.hover_t,
+        )

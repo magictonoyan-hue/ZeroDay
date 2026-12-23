@@ -17,10 +17,10 @@ class TitleScene:
         self._steam = [[random.random(), random.random()] for _ in range(9)]
         self._lightning = 0.0
 
-        self.btn_continue = PixelButton(pygame.Rect(440, 358, 400, 48), "▸  CONTINUE", PALETTE["green"], 16)
-        self.btn_new = PixelButton(pygame.Rect(440, 420, 192, 40), "NEW CAREER", PALETTE["cyan"], 13)
-        self.btn_endless = PixelButton(pygame.Rect(648, 420, 192, 40), "ENDLESS LAB", PALETTE["amber"], 13)
-        self.btn_lang = PixelButton(pygame.Rect(1152, 22, 102, 34), "RU | EN", PALETTE["cyan"], 13)
+        self.btn_continue = PixelButton(pygame.Rect(440, 356, 400, 50), "▸  CONTINUE", PALETTE["green"], 16, primary=True)
+        self.btn_new = PixelButton(pygame.Rect(440, 420, 192, 42), "NEW CAREER", PALETTE["cyan"], 13)
+        self.btn_endless = PixelButton(pygame.Rect(648, 420, 192, 42), "ENDLESS LAB", PALETTE["amber"], 13)
+        self.btn_lang = PixelButton(pygame.Rect(1148, 22, 108, 36), "RU | EN", PALETTE["cyan"], 13)
 
     def handle_event(self, event: pygame.event.Event, mpos: tuple[int, int]) -> None:
         sfx = self.engine.sfx
@@ -51,30 +51,46 @@ class TitleScene:
             self._lightning = max(0.0, self._lightning - dt * 2.2)
         elif random.random() < dt * 0.12:
             self._lightning = 0.45
+        for b in (self.btn_continue, self.btn_new, self.btn_endless, self.btn_lang):
+            b.update(dt)
 
     def draw(self, surf: pygame.Surface) -> None:
+        from game.gfx import draw_corner_ticks, draw_glow_rect
+
         draw_pixel_room(surf, self._t, self._rain, self._steam, monitors=3, lightning=self._lightning)
         draw_pixel_character(surf, 536, 540, state="typing", t=self._t, facing=1)
 
         dim = pygame.Surface((VIRTUAL_W, VIRTUAL_H), pygame.SRCALPHA)
-        dim.fill((5, 8, 14, 138))
+        dim.fill((5, 8, 14, 146))
         surf.blit(dim, (0, 0))
 
-        # Sleek HD frosted card
-        card = pygame.Rect(390, 200, 500, 294)
+        # Sleek HD frosted card with ambient glow & Terminal Noir brackets
+        card = pygame.Rect(386, 194, 508, 306)
+        draw_glow_rect(surf, card, PALETTE["cyan"], radius=14, layers=4, spread=4, max_alpha=28)
         card_bg = pygame.Surface((card.w, card.h), pygame.SRCALPHA)
-        pygame.draw.rect(card_bg, (10, 15, 24, 232), (0, 0, card.w, card.h), border_radius=12)
+        pygame.draw.rect(card_bg, (9, 14, 23, 236), (0, 0, card.w, card.h), border_radius=12)
+        pygame.draw.rect(card_bg, (20, 34, 50, 140), (0, 0, card.w, 64), border_top_left_radius=12, border_top_right_radius=12)
         surf.blit(card_bg, card.topleft)
-        pygame.draw.rect(surf, PALETTE["cyan"], card, 2, border_radius=12)
-        pygame.draw.line(surf, PALETTE["green"], (card.x + 28, card.y), (card.right - 28, card.y), 3)
+        pygame.draw.rect(surf, PALETTE["border_hi"], card, 1, border_radius=12)
+        pygame.draw.line(surf, PALETTE["green"], (card.x + 36, card.y), (card.right - 36, card.y), 2)
+        draw_corner_ticks(surf, card, PALETTE["cyan"], length=16, thickness=2, pad=8)
 
-        t_surf = get_font(32, bold=True).render("ZERO-DAY PROTOCOL", True, PALETTE["green"])
+        # Tiny pulsing status tag inside top of card
+        pulse_col = PALETTE["green"] if int(self._t * 2) % 2 == 0 else PALETTE["teal"]
+        pygame.draw.circle(surf, pulse_col, (card.centerx - 88, card.y + 30), 3)
+        surf.blit(get_font(11, bold=True).render("SYSTEM READY  ·  OFFLINE", True, PALETTE["muted"]), (card.centerx - 76, card.y + 23))
+
+        t_shadow = get_font(33, bold=True).render("ZERO-DAY PROTOCOL", True, (0, 0, 0))
+        t_surf = get_font(33, bold=True).render("ZERO-DAY PROTOCOL", True, PALETTE["green"])
+        surf.blit(t_shadow, t_shadow.get_rect(center=(VIRTUAL_W // 2, 268)))
         surf.blit(t_surf, t_surf.get_rect(center=(VIRTUAL_W // 2, 266)))
-        s_surf = get_font(15).render("Zero-to-Master Edition  //  ATX-OS", True, PALETTE["cyan"])
-        surf.blit(s_surf, s_surf.get_rect(center=(VIRTUAL_W // 2, 308)))
+        s_surf = get_font(14, bold=True).render("Zero-to-Master Edition  //  ATX-OS", True, PALETTE["cyan"])
+        surf.blit(s_surf, s_surf.get_rect(center=(VIRTUAL_W // 2, 310)))
 
         for b in (self.btn_continue, self.btn_new, self.btn_endless, self.btn_lang):
             b.draw(surf)
 
-        v_surf = get_font(12).render("NATIVE HD 1280×720  ·  PYGAME CLIENT", True, PALETTE["dim"])
-        surf.blit(v_surf, (20, VIRTUAL_H - 28))
+        v_surf = get_font(12, bold=True).render("NATIVE HD 1280×720  ·  257 LESSONS  ·  OFFLINE RAG", True, PALETTE["dim"])
+        surf.blit(v_surf, (24, VIRTUAL_H - 28))
+        r_surf = get_font(12, bold=True).render("BUILD v2.2", True, PALETTE["dim"])
+        surf.blit(r_surf, (VIRTUAL_W - 102, VIRTUAL_H - 28))

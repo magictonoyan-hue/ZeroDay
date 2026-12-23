@@ -9,6 +9,15 @@ import pygame
 
 from app.core.rag_engine import RagEngine
 from app.core.shell_emu import run_emu_command
+from game.gfx import (
+    build_desktop_wallpaper,
+    draw_app_icon,
+    draw_corner_ticks,
+    draw_game_button,
+    draw_glass_window_chrome,
+    draw_glow_rect,
+    draw_resize_grip,
+)
 from game.theme import PALETTE, VIRTUAL_H, VIRTUAL_W, get_font
 from game.ui import strip_md, wrap_text
 
@@ -75,6 +84,7 @@ class DesktopScene:
         self.start_open = False
         self._last_click_ts = 0
         self._last_click_id = ""
+        self._wallpaper = build_desktop_wallpaper(VIRTUAL_W, VIRTUAL_H)
         self.rag = RagEngine(engine.db.db_path)
 
         # Windows (z-order: last element is topmost/focused)
@@ -561,90 +571,119 @@ class DesktopScene:
         self._t += dt
 
     def draw(self, surf: pygame.Surface) -> None:
-        # 1. Wallpaper
-        surf.fill((7, 11, 18))
-        for x in range(0, VIRTUAL_W, 44):
-            pygame.draw.line(surf, (13, 21, 33), (x, 0), (x, VIRTUAL_H))
-        for y in range(0, VIRTUAL_H, 44):
-            pygame.draw.line(surf, (13, 21, 33), (0, y), (VIRTUAL_W, y))
-        wm = get_font(54, bold=True).render("ATX-OS", True, (18, 34, 48))
-        surf.blit(wm, (VIRTUAL_W - 242, VIRTUAL_H - 118))
+        mpos = pygame.mouse.get_pos()
+        # Scale mouse pos only if engine scales window
+        win_w, win_h = pygame.display.get_surface().get_size() if pygame.display.get_surface() else (VIRTUAL_W, VIRTUAL_H)
+        if win_w > 0 and win_h > 0:
+            mpos = (int(mpos[0] * VIRTUAL_W / win_w), int(mpos[1] * VIRTUAL_H / win_h))
 
-        # 2. Desktop shortcut icons
+        # 1. Atmospheric cached wallpaper
+        surf.blit(self._wallpaper, (0, 0))
+
+        # 2. Desktop shortcut icons with bespoke vector art & hover glow
         f11 = get_font(11, bold=True)
-        for _aid, ico, label, r in self.icons:
-            pygame.draw.rect(surf, (12, 19, 29), r, border_radius=8)
-            pygame.draw.rect(surf, (30, 46, 66), r, 1, border_radius=8)
-            it = get_font(20, bold=True).render(ico, True, PALETTE["cyan"])
-            surf.blit(it, it.get_rect(center=(r.centerx, r.y + 27)))
-            lt = f11.render(label, True, PALETTE["text"])
-            surf.blit(lt, lt.get_rect(center=(r.centerx, r.y + 57)))
+        for app_id, _ico, label, r in self.icons:
+            hov = r.collidepoint(mpos)
+            sel = self._last_click_id == app_id
+            if hov or sel:
+                bg_s = pygame.Surface((r.w, r.h), pygame.SRCALPHA)
+                pygame.draw.rect(bg_s, (22, 38, 56, 170 if hov else 115), (0, 0, r.w, r.h), border_radius=10)
+                surf.blit(bg_s, r.topleft)
+                pygame.draw.rect(surf, PALETTE["cyan"] if hov else PALETTE["border_hi"], r, 1, border_radius=10)
+                if hov:
+                    draw_corner_ticks(surf, r, PALETTE["cyan"], length=6, thickness=1)
+            draw_app_icon(surf, app_id, r.centerx, r.y + 29, size=40, hovered=hov)
+            lt_sh = f11.render(label, True, (0, 0, 0))
+            lt = f11.render(label, True, PALETTE["cyan"] if hov else PALETTE["text"])
+            lx = r.centerx - lt.get_width() // 2
+            surf.blit(lt_sh, (lx, r.y + 57))
+            surf.blit(lt, (lx, r.y + 56))
 
         # 3. Floating Windows
         for i, w in enumerate(self.windows):
             if not w.visible or w.minimized:
                 continue
-            self._draw_window(surf, w, i == len(self.windows) - 1)
+            self._draw_window(surf, w, i == len(self.windows) - 1, mpos)
 
-        # 4. Bottom Taskbar
+        # 4. Frosted Bottom Taskbar
         ty = VIRTUAL_H - self.TASKBAR_H
-        pygame.draw.rect(surf, (10, 15, 24), (0, ty, VIRTUAL_W, self.TASKBAR_H))
+        tb_s = pygame.Surface((VIRTUAL_W, self.TASKBAR_H), pygame.SRCALPHA)
+        pygame.draw.rect(tb_s, (8, 12, 20, 240), (0, 0, VIRTUAL_W, self.TASKBAR_H))
+        pygame.draw.rect(tb_s, (18, 28, 42, 160), (0, 0, VIRTUAL_W, 14))
+        surf.blit(tb_s, (0, ty))
         pygame.draw.line(surf, PALETTE["border_hi"], (0, ty), (VIRTUAL_W, ty), 1)
-        sb = pygame.Rect(10, ty + 6, 86, 32)
-        pygame.draw.rect(surf, (16, 36, 48), sb, border_radius=5)
-        pygame.draw.rect(surf, PALETTE["cyan"], sb, 1, border_radius=5)
-        sl = get_font(13, bold=True).render("▸ ATX", True, PALETTE["green"])
-        surf.blit(sl, sl.get_rect(center=sb.center))
+        pygame.draw.line(surf, (0, 210, 255), (0, ty), (180, ty), 1)
 
-        bx = 106
+        sb = pygame.Rect(10, ty + 6, 90, 32)
+        draw_game_button(surf, sb, "▸ ATX", PALETTE["green"], hovered=sb.collidepoint(mpos) or self.start_open, primary=self.start_open, font_size=13)
+
+        bx = 110
         for w in self.windows:
             if not w.visible:
                 continue
-            wr = pygame.Rect(bx, ty + 6, 108, 32)
-            pygame.draw.rect(surf, PALETTE["panel_alt"], wr, border_radius=5)
-            pygame.draw.rect(surf, PALETTE["cyan"] if w is self.windows[-1] else PALETTE["border_hi"], wr, 1, border_radius=5)
-            tl = get_font(12, bold=True).render(w.tab_label, True, PALETTE["text"])
-            surf.blit(tl, tl.get_rect(center=wr.center))
-            bx += 114
+            wr = pygame.Rect(bx, ty + 6, 110, 32)
+            active = w is self.windows[-1] and not w.minimized
+            hov = wr.collidepoint(mpos)
+            bg_c = (24, 38, 56) if active else ((20, 30, 44) if hov else (13, 19, 29))
+            pygame.draw.rect(surf, bg_c, wr, border_radius=6)
+            pygame.draw.rect(surf, PALETTE["cyan"] if active else (PALETTE["border_hi"] if hov else PALETTE["border"]), wr, 1, border_radius=6)
+            if active:
+                pygame.draw.rect(surf, PALETTE["green"], (wr.x + 18, wr.bottom - 3, wr.w - 36, 2), border_radius=1)
+            dot_c = PALETTE["green"] if active else PALETTE["dim"]
+            pygame.draw.circle(surf, dot_c, (wr.x + 13, wr.centery), 2)
+            tl = get_font(12, bold=True).render(w.tab_label, True, PALETTE["text"] if active else PALETTE["muted"])
+            surf.blit(tl, (wr.x + 22, wr.centery - tl.get_height() // 2))
+            bx += 116
 
+        # Right telemetry tray pill
+        tray_r = pygame.Rect(VIRTUAL_W - 328, ty + 6, 318, 32)
+        pygame.draw.rect(surf, (12, 18, 28), tray_r, border_radius=6)
+        pygame.draw.rect(surf, PALETTE["border"], tray_r, 1, border_radius=6)
         xp = int(self.engine.db.get_profile().get("xp", 0))
         cr = int(self.engine.db.get_room_state().get("credits", 0))
-        f13b = get_font(13, bold=True)
-        surf.blit(f13b.render(f"{xp} XP", True, PALETTE["green"]), (VIRTUAL_W - 310, ty + 14))
-        surf.blit(f13b.render(f"{cr} CR", True, PALETTE["amber"]), (VIRTUAL_W - 228, ty + 14))
-        lb = pygame.Rect(VIRTUAL_W - 150, ty + 8, 66, 28)
-        pygame.draw.rect(surf, PALETTE["panel_alt"], lb, border_radius=4)
-        pygame.draw.rect(surf, PALETTE["border_hi"], lb, 1, border_radius=4)
-        lt = get_font(12, bold=True).render(self.engine.i18n.lang.upper(), True, PALETTE["cyan"])
-        surf.blit(lt, lt.get_rect(center=lb.center))
-        surf.blit(f13b.render(datetime.now().strftime("%H:%M"), True, PALETTE["text"]), (VIRTUAL_W - 68, ty + 14))
+        f12b = get_font(12, bold=True)
+        surf.blit(f12b.render(f"{xp} XP", True, PALETTE["green"]), (tray_r.x + 14, ty + 15))
+        pygame.draw.line(surf, PALETTE["border"], (tray_r.x + 84, ty + 12), (tray_r.x + 84, ty + 32))
+        surf.blit(f12b.render(f"{cr} CR", True, PALETTE["amber"]), (tray_r.x + 98, ty + 15))
+        lb = pygame.Rect(VIRTUAL_W - 150, ty + 8, 64, 28)
+        draw_game_button(surf, lb, self.engine.i18n.lang.upper(), PALETTE["cyan"], hovered=lb.collidepoint(mpos), font_size=11)
+        surf.blit(f12b.render(datetime.now().strftime("%H:%M"), True, PALETTE["text"]), (VIRTUAL_W - 68, ty + 15))
 
         if self.start_open:
-            items = [">_  Terminal", "◈  Missions", "▣  Files", "</> Editor", "◎  Browser", "⬡  NetMap", "✦  VEX Notes", "⌂  Back to Room"]
-            mr = pygame.Rect(10, ty - (len(items) * 32 + 12), 210, len(items) * 32 + 12)
-            pygame.draw.rect(surf, PALETTE["panel"], mr, border_radius=6)
-            pygame.draw.rect(surf, PALETTE["cyan"], mr, 1, border_radius=6)
-            for idx, lbl in enumerate(items):
-                surf.blit(get_font(13).render(lbl, True, PALETTE["text"]), (mr.x + 16, mr.y + 12 + idx * 32))
+            items = [
+                ("terminal", "Terminal"),
+                ("missions", "Missions"),
+                ("files", "Files"),
+                ("editor", "Editor"),
+                ("browser", "Browser"),
+                ("netmap", "NetMap"),
+                ("vex", "VEX Notes"),
+                ("room", "Back to Room"),
+            ]
+            mr = pygame.Rect(10, ty - (len(items) * 38 + 18), 232, len(items) * 38 + 18)
+            sh = pygame.Surface((mr.w + 20, mr.h + 20), pygame.SRCALPHA)
+            pygame.draw.rect(sh, (0, 0, 0, 140), (10, 12, mr.w, mr.h), border_radius=10)
+            surf.blit(sh, (mr.x - 10, mr.y - 10))
+            draw_glow_rect(surf, mr, PALETTE["cyan"], radius=10, layers=2, spread=3, max_alpha=24)
+            pygame.draw.rect(surf, (11, 16, 25), mr, border_radius=10)
+            pygame.draw.rect(surf, PALETTE["cyan"], mr, 1, border_radius=10)
+            for idx, (aid, lbl) in enumerate(items):
+                row_r = pygame.Rect(mr.x + 8, mr.y + 9 + idx * 38, mr.w - 16, 34)
+                if row_r.collidepoint(mpos):
+                    pygame.draw.rect(surf, (22, 38, 56), row_r, border_radius=6)
+                    pygame.draw.rect(surf, PALETTE["cyan"], row_r, 1, border_radius=6)
+                if aid != "room":
+                    draw_app_icon(surf, aid, row_r.x + 18, row_r.centery, size=22, hovered=row_r.collidepoint(mpos))
+                else:
+                    pygame.draw.circle(surf, PALETTE["amber"], (row_r.x + 18, row_r.centery), 7, 1)
+                    pygame.draw.circle(surf, PALETTE["amber"], (row_r.x + 18, row_r.centery), 2)
+                surf.blit(get_font(13, bold=row_r.collidepoint(mpos)).render(lbl, True, PALETTE["text"]), (row_r.x + 38, row_r.y + 8))
 
-    def _draw_window(self, surf: pygame.Surface, w: GameWindow, focused: bool) -> None:
-        sh = pygame.Surface((w.rect.w + 10, w.rect.h + 10), pygame.SRCALPHA)
-        pygame.draw.rect(sh, (0, 0, 0, 120), sh.get_rect(), border_radius=8)
-        surf.blit(sh, (w.rect.x - 3, w.rect.y - 2))
-
-        pygame.draw.rect(surf, PALETTE["panel"], w.rect, border_radius=7)
-        border = PALETTE["cyan"] if focused else PALETTE["border_hi"]
-        pygame.draw.rect(surf, border, w.rect, 1, border_radius=7)
-
-        tr = w.title_rect()
-        pygame.draw.rect(surf, (18, 28, 42) if focused else (13, 20, 30), tr, border_top_left_radius=7, border_top_right_radius=7)
-        pygame.draw.line(surf, border, (tr.x, tr.bottom), (tr.right, tr.bottom))
-        surf.blit(get_font(13, bold=True).render(w.title, True, PALETTE["cyan"] if focused else PALETTE["muted"]), (tr.x + 12, tr.y + 8))
-
-        for rr, sym, col in ((w.min_rect(), "−", PALETTE["text"]), (w.max_rect(), "□", PALETTE["text"]), (w.close_rect(), "×", PALETTE["red"])):
-            pygame.draw.rect(surf, col if sym == "×" else PALETTE["border_hi"], rr, 1, border_radius=3)
-            st = get_font(12, bold=True).render(sym, True, col)
-            surf.blit(st, st.get_rect(center=rr.center))
+    def _draw_window(self, surf: pygame.Surface, w: GameWindow, focused: bool, mpos: tuple[int, int] = (0, 0)) -> None:
+        draw_glass_window_chrome(
+            surf, w.rect, w.title, focused,
+            w.min_rect(), w.max_rect(), w.close_rect(), mpos,
+        )
 
         b = w.body_rect()
         prev = surf.get_clip()
@@ -653,13 +692,23 @@ class DesktopScene:
             pygame.draw.rect(surf, PALETTE["term_bg"], b)
             ft = get_font(14)
             for i, ln in enumerate(self.term_lines):
-                surf.blit(ft.render(ln, True, PALETTE["green"]), (b.x + 14, b.y + 12 + i * 22))
+                col = PALETTE["green"]
+                if ln.startswith("==="):
+                    col = PALETTE["amber"]
+                elif ln.startswith("[PASS]"):
+                    col = PALETTE["green"]
+                elif ln.startswith("[FAIL]") or "error" in ln.lower() or "not found" in ln.lower():
+                    col = PALETTE["red"]
+                elif ln.startswith("atx@"):
+                    col = PALETTE["cyan"]
+                surf.blit(ft.render(ln, True, col), (b.x + 14, b.y + 12 + i * 22))
             cur = "▌" if int(self._t * 2) % 2 == 0 and self.active_input == "terminal" else ""
             iy = b.bottom - 34
-            pygame.draw.line(surf, PALETTE["border"], (b.x, iy - 10), (b.right, iy - 10))
+            pygame.draw.rect(surf, (8, 12, 19), (b.x, iy - 10, b.w, 44))
+            pygame.draw.line(surf, PALETTE["border_hi"], (b.x, iy - 10), (b.right, iy - 10))
             surf.blit(ft.render(f"atx@lab:~$ {self.term_input}{cur}", True, PALETTE["cyan"]), (b.x + 14, iy))
         elif w.app_id == "guide":
-            self._draw_guide(surf, b)
+            self._draw_guide(surf, b, mpos)
         elif w.app_id == "missions":
             self._draw_missions(surf, b)
         elif w.app_id == "files":
@@ -674,8 +723,7 @@ class DesktopScene:
             self._draw_vex(surf, b)
         surf.set_clip(prev)
 
-        # Bottom-right resize grip indicator
-        pygame.draw.line(surf, PALETTE["dim"], (w.rect.right - 12, w.rect.bottom - 4), (w.rect.right - 4, w.rect.bottom - 12), 1)
+        draw_resize_grip(surf, w.rect, focused)
 
     def _draw_files(self, surf: pygame.Surface, b: pygame.Rect) -> None:
         surf.blit(get_font(13, bold=True).render(f"Path: {self.cwd}", True, PALETTE["cyan"]), (b.x + 14, b.y + 12))
@@ -730,7 +778,7 @@ class DesktopScene:
             col = PALETTE["amber"] if ln.startswith("[") else PALETTE["text"]
             surf.blit(get_font(12).render(ln, True, col), (b.x + 14, b.y + 58 + i * 21))
 
-    def _draw_guide(self, surf: pygame.Surface, b: pygame.Rect) -> None:
+    def _draw_guide(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
         m = self.engine.active_mission
         if not m:
             return
@@ -738,10 +786,11 @@ class DesktopScene:
         done_here = self.step_idx in self.done_steps
         surf.blit(get_font(15, bold=True).render(f"M{m.number:02d}  ·  Шаг {self.step_idx + 1} / {len(steps)}", True, PALETTE["amber"]), (b.x + 18, b.y + 16))
         pb = pygame.Rect(b.x + 18, b.y + 44, b.w - 36, 10)
-        pygame.draw.rect(surf, (20, 30, 44), pb, border_radius=4)
+        pygame.draw.rect(surf, (18, 28, 42), pb, border_radius=5)
+        pygame.draw.rect(surf, PALETTE["border"], pb, 1, border_radius=5)
         fw = int(pb.w * len(self.done_steps) / max(1, len(steps)))
         if fw > 0:
-            pygame.draw.rect(surf, PALETTE["green"], (pb.x, pb.y, fw, pb.h), border_radius=4)
+            pygame.draw.rect(surf, PALETTE["green"], (pb.x, pb.y, fw, pb.h), border_radius=5)
 
         raw_why = strip_md((m.blocks.get("simple") if m.blocks else "") or m.summary).strip()
         why = raw_why.split(".")[0] + "." if "." in raw_why else raw_why
@@ -751,8 +800,9 @@ class DesktopScene:
             y += 21
 
         s_box = pygame.Rect(b.x + 14, b.y + 168, b.w - 28, 118)
-        pygame.draw.rect(surf, PALETTE["panel_alt"], s_box, border_radius=6)
-        pygame.draw.rect(surf, PALETTE["green"] if done_here else PALETTE["border_hi"], s_box, 1, border_radius=6)
+        pygame.draw.rect(surf, (16, 24, 36), s_box, border_radius=8)
+        pygame.draw.rect(surf, PALETTE["green"] if done_here else PALETTE["border_hi"], s_box, 1, border_radius=8)
+        draw_corner_ticks(surf, s_box, PALETTE["green"] if done_here else PALETTE["cyan"], length=8, thickness=1)
         surf.blit(get_font(12, bold=True).render("✓ ШАГ ВЫПОЛНЕН" if done_here else "ЧТО СДЕЛАТЬ ПРЯМО СЕЙЧАС", True, PALETTE["green"]), (s_box.x + 14, s_box.y + 12))
         sy = s_box.y + 40
         for ln in wrap_text(strip_md(steps[self.step_idx]), get_font(14), s_box.w - 28)[:3]:
@@ -761,14 +811,10 @@ class DesktopScene:
 
         cmd = self._step_cmd(steps[self.step_idx])
         pr = pygame.Rect(b.x + 18, b.y + 300, b.w - 36, 38)
-        pygame.draw.rect(surf, (14, 34, 46), pr, border_radius=5)
-        pygame.draw.rect(surf, PALETTE["cyan"], pr, 1, border_radius=5)
-        surf.blit(get_font(13, bold=True).render(f"Paste: {cmd}" if cmd else "Выполни шаг", True, PALETTE["green"]), (pr.x + 14, pr.y + 11))
+        draw_game_button(surf, pr, f"▸  Paste: {cmd}" if cmd else "Выполни шаг", PALETTE["cyan"], hovered=pr.collidepoint(mpos), font_size=13)
 
         hr = pygame.Rect(b.x + 18, b.y + 354, b.w - 36, 34)
-        pygame.draw.rect(surf, PALETTE["panel_alt"], hr, border_radius=5)
-        pygame.draw.rect(surf, PALETTE["amber"], hr, 1, border_radius=5)
-        surf.blit(get_font(13).render("▾ Скрыть подсказку" if self.hint_open else "▸ Показать подсказку", True, PALETTE["amber"]), (hr.x + 14, hr.y + 9))
+        draw_game_button(surf, hr, "▾  Скрыть подсказку" if self.hint_open else "▸  Показать подсказку", PALETTE["amber"], hovered=hr.collidepoint(mpos), font_size=12)
         if self.hint_open and m.hints:
             ht = strip_md(m.hints[min(self.step_idx, len(m.hints) - 1)])
             hy = hr.bottom + 10
@@ -779,15 +825,12 @@ class DesktopScene:
         if self.verify_msg:
             surf.blit(get_font(14, bold=True).render(self.verify_msg, True, PALETTE["green"] if self.verify_ok else PALETTE["red"]), (b.x + 18, b.bottom - 84))
 
-        for r, lbl, acc in (
-            (pygame.Rect(b.x + 18, b.bottom - 52, 74, 36), "←", PALETTE["muted"]),
-            (pygame.Rect(b.x + 102, b.bottom - 52, 74, 36), "→", PALETTE["muted"]),
-            (pygame.Rect(b.right - 156, b.bottom - 52, 138, 36), "✓ Проверить", PALETTE["green"]),
+        for r, lbl, acc, prim in (
+            (pygame.Rect(b.x + 18, b.bottom - 52, 74, 36), "←", PALETTE["muted"], False),
+            (pygame.Rect(b.x + 102, b.bottom - 52, 74, 36), "→", PALETTE["muted"], False),
+            (pygame.Rect(b.right - 160, b.bottom - 52, 142, 36), "✓  Проверить", PALETTE["green"], True),
         ):
-            pygame.draw.rect(surf, PALETTE["panel_alt"], r, border_radius=5)
-            pygame.draw.rect(surf, acc, r, 1, border_radius=5)
-            t = get_font(12, bold=True).render(lbl, True, acc)
-            surf.blit(t, t.get_rect(center=r.center))
+            draw_game_button(surf, r, lbl, acc, hovered=r.collidepoint(mpos), primary=prim, font_size=12)
 
     def _draw_missions(self, surf: pygame.Surface, b: pygame.Rect) -> None:
         mods = self._stage1_modules()
