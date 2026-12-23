@@ -1,0 +1,44 @@
+id: cap03_ctf_chain
+number: 256
+tier: 3
+stage: 14
+title: 'Capstone 3: Офлайн CTF-арена (цепочка артефактов)'
+summary: Декодируй подсказку из clue.txt, найди финальную запись в vault.db и подтверди
+  её SHA-256.
+xp: 500
+kind: code
+language: python
+target_file: solve_ctf.py
+theory:
+  zero: 'Классическая мини-CTF цепочка: в `lab/clue.txt` спрятан Base64-артефакт,
+    а в `lab/vault.db` — финальный `FLAG{...}`.'
+  bachelor: Автоматизируй извлечение и сверку флага с помощью `base64`, `sqlite3`
+    и `hashlib`.
+  master: Оба источника (Base64 и SQLite) должны сойтись по SHA-256.
+diagram: clue.txt (Base64) + vault.db (SQLite) ---> verify SHA-256 ---> FLAG{...}
+goal:
+  zero: 'Реализуй `solve(clue_path: str, db_path: str) -> dict`, вернув `{''flag'':
+    flag_str, ''sha256'': sha256_hex}`.'
+  bachelor: Прочитай флаг из `clue.txt` и сверь с `vault.db`.
+  master: Выброси `ValueError`, если значения не совпадают.
+checklist:
+- Извлечь и декодировать Base64 из clue.txt
+- Прочитать label='final' из vault.db
+- 'Вернуть {''flag'': ..., ''sha256'': ...}'
+glossary:
+- term: CTF
+  def: Capture The Flag — соревновательный формат практических задач по кибербезопасности.
+hints:
+- В `clue.txt` строка после `'-> '` — это Base64.
+- В `vault.db` таблица `secrets(id, label, value)`.
+starter_code: "import base64\nimport hashlib\nimport sqlite3\nfrom pathlib import\
+  \ Path\n\n\ndef solve(clue_path: str, db_path: str) -> dict:\n    # TODO: декодируй\
+  \ флаг из clue.txt, сверь с vault.db и верни {'flag': ..., 'sha256': ...}\n    return\
+  \ {\"flag\": \"\", \"sha256\": \"\"}\n"
+blocks:
+  simple: 'Реальная мини-CTF задача полностью офлайн: работа с файлами, Base64, базой
+    данных SQLite и проверкой целостности SHA-256.'
+  real_life: Именно такие цепочки встречаются в соревнованиях Capture The Flag и при
+    расследовании реальных инцидентов.
+  examples: "Пример:\n  raw = Path(clue_path).read_text().split('-> ')[1].strip()\n\
+    \  flag = base64.b64decode(raw).decode()"

@@ -1,0 +1,51 @@
+id: cap02_pcap_forensics
+number: 255
+tier: 3
+stage: 14
+title: 'Capstone 2: Разбор реального PCAP и большого access.log'
+summary: Исследуй настоящий бинарный файл traffic.pcap и журнал access.log на 1 000
+  строк, найди источник аномалий.
+xp: 500
+kind: code
+language: python
+target_file: analyze.py
+theory:
+  zero: 'В папке `lab/` лежат настоящий бинарный дамп `traffic.pcap` (формат libpcap:
+    Ethernet + IPv4 + TCP) и `access.log` на 1 000 строк.'
+  bachelor: Распарси заголовки `traffic.pcap` средствами `struct` (без Wireshark)
+    и сопоставь самый активный IP с журналом `access.log`.
+  master: 'Верни словарь `{''top_ip'': ..., ''top_count'': ..., ''pcap_packets'':
+    ...}`.'
+diagram: traffic.pcap (binary) + access.log (1000 lines) ---> analyze.py ---> IOC
+  report
+goal:
+  zero: 'Реализуй `analyze_incident(pcap_path: str, log_path: str) -> dict`, вернув
+    `{''top_ip'': ip_с_401, ''pcap_packets'': число_пакетов_в_pcap, ''http_401_count'':
+    число_401}`.'
+  bachelor: Извлеки реальные данные из `traffic.pcap` и `access.log`.
+  master: Корректный бинарный разбор libpcap + подсчёт аномалий `401`.
+checklist:
+- Прочитать 24-байтный заголовок libpcap и посчитать пакеты
+- Найти IP с ответами HTTP 401 в access.log
+- Проверить результат через verify.py
+glossary:
+- term: PCAP
+  def: Стандартный бинарный формат записи сетевого трафика (Wireshark / tcpdump /
+    tshark).
+hints:
+- В libpcap после глобального заголовка 24 байта каждый пакет имеет 16-байтный заголовок
+  `<IIII` (`incl_len` — третье поле).
+- В `access.log` ищи строки с `' 401 '`.
+starter_code: "import struct\nfrom collections import Counter\nfrom pathlib import\
+  \ Path\n\n\ndef analyze_incident(pcap_path: str, log_path: str) -> dict:\n    #\
+  \ TODO: посчитай число пакетов в traffic.pcap и IP с ошибками 401 в access.log\n\
+  \    return {\"top_ip\": \"\", \"pcap_packets\": 0, \"http_401_count\": 0}\n"
+blocks:
+  simple: 'Это настоящая задача сетевого и лог-форензики: бинарный `traffic.pcap`
+    можно открыть даже в Wireshark или `tshark`, а в Python разобрать за 15 строк
+    через `struct`.'
+  real_life: SOC- и DFIR-аналитики ежедневно коррелируют сетевые дампы PCAP с журналами
+    веб-серверов.
+  examples: "Пример чтения пакетов libpcap:\n  pos = 24\n  while pos + 16 <= len(data):\n\
+    \      _, _, incl_len, _ = struct.unpack_from('<IIII', data, pos)\n      pos +=\
+    \ 16 + incl_len"

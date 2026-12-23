@@ -1,0 +1,53 @@
+id: cap04_docker_lab
+number: 257
+tier: 3
+stage: 14
+title: 'Capstone 4: Hardened Docker-стенд (локальная лаборатория)'
+summary: 'Усиль Dockerfile и docker-compose.yml (non-root, cap_drop: ALL, read_only,
+  127.0.0.1). Работает и с Docker, и без него.'
+xp: 500
+kind: code
+language: yaml
+target_file: Dockerfile
+theory:
+  zero: 'Усиление (hardening) Docker-контейнера: не запускай от `root`, не используй
+    `:latest`, добавь `cap_drop: [ALL]`, `read_only: true` и привязывай порт только
+    к `127.0.0.1`.'
+  bachelor: Отредактируй `Dockerfile` и `docker-compose.yml`, чтобы оба файла прошли
+    проверку безопасности (а если установлен Docker — можно запустить `docker compose
+    up --build`).
+  master: 'Полный hardening стенда: pinned tag, non-root USER, `cap_drop: ALL`, `no-new-privileges`,
+    `read_only: true`, loopback binding.'
+diagram: Dockerfile + docker-compose.yml ---> hardening check ---> optional `docker
+  compose up`
+goal:
+  zero: В `Dockerfile` замени `:latest` на конкретную версию (напр. `python:3.12-slim`)
+    и добавь non-root `USER appuser`.
+  bachelor: Усиль `Dockerfile` (pinned tag + non-root USER).
+  master: Пройди все проверки hardening `Dockerfile`.
+checklist:
+- Убрать :latest из FROM
+- Добавить USER appuser (не root)
+- Проверить через verify.py
+glossary:
+- term: Container Hardening
+  def: Набор ограничений, снижающих ущерб при компрометации приложения внутри контейнера.
+hints:
+- 'Пример: `FROM python:3.12-slim` и `USER appuser`.'
+starter_code: 'FROM python:latest
+
+  WORKDIR /app
+
+  COPY . /app
+
+  CMD ["python3", "-m", "http.server", "8000"]
+
+  '
+blocks:
+  simple: Это готовый шаблон собственного локального Docker-стенда. Если Docker установлен
+    — запускай `docker compose up --build` в папке `lab/`. Если Docker нет — задание
+    всё равно полностью проходимо и проверяется локально.
+  real_life: 'DevSecOps-инженеры требуют pinned-образы, non-root пользователей, `cap_drop:
+    ALL` и `read_only: true` во всех продакшен-сервисах.'
+  examples: "Пример hardened Dockerfile:\n  FROM python:3.12-slim\n  RUN useradd -m\
+    \ appuser\n  USER appuser"

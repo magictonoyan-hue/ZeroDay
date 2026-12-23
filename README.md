@@ -5,8 +5,8 @@
 # ⚡ ZERO-DAY PROTOCOL
 ### *Zero-to-Master Cybersecurity & Programming Simulator (`ATX-OS`)*
 
-**Нативная 2D-игра и виртуальная операционная система, которая ведёт с полного нуля до уверенного уровня магистратуры по программированию и кибербезопасности.**  
-Никакой «магической симуляции взлома» — только реальный код, команды терминала, логи, автопроверка `verify.py` и офлайн-наставник **VEX**.
+**Нативная 2D-игра и виртуальная операционная система, которая ведёт с полного нуля до практического уровня программирования и кибербезопасности.**  
+Никакой «магической симуляции взлома» — **257 уникальных уроков и живых Capstone-проектов** на реальном коде, терминале, SQLite, бинарном PCAP, HTTP API и Docker-стенде с офлайн-наставником **VEX**.
 
 <p>
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
@@ -15,23 +15,23 @@
   <a href="#-скачать-готовую-игру">
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
   </a>
-  <a href="#-запуск-из-исходников">
-    <img src="https://img.shields.io/badge/Python-3.11%2B-ffb800?style=for-the-badge&labelColor=070a0f" alt="Python" />
+  <a href="#-программа-обучения-257-уроков-и-capstone">
+    <img src="https://img.shields.io/badge/Lessons-257%20Unique-ffb800?style=for-the-badge&labelColor=070a0f" alt="257 Lessons" />
   </a>
-  <a href="#-примеры-игрового-процесса">
+  <a href="#-примеры-уроков-и-живых-задач">
     <img src="https://img.shields.io/badge/Mentor-Offline%20RAG%20(FTS5)-00f59b?style=for-the-badge&labelColor=070a0f" alt="Offline RAG" />
   </a>
-  <a href="#-что-внутри">
+  <a href="#-как-это-применяется-в-реальной-жизни">
     <img src="https://img.shields.io/badge/Lang-RU%20%7C%20EN-ff3366?style=for-the-badge&labelColor=070a0f" alt="Languages" />
   </a>
 </p>
 
 <p>
   <a href="#-скачать-готовую-игру"><b>📥 Скачать</b></a> •
-  <a href="#-что-внутри"><b>🎮 Что внутри</b></a> •
-  <a href="#-примеры-игрового-процесса"><b>💻 Примеры</b></a> •
-  <a href="#-программа-обучения-12-этапов"><b>🗺️ Программа</b></a> •
-  <a href="#-запуск-из-исходников"><b>🛠️ Исходники</b></a>
+  <a href="#-реальные-скриншоты-из-игры"><b>📸 Скриншоты</b></a> •
+  <a href="#-примеры-уроков-и-живых-задач"><b>💻 Примеры</b></a> •
+  <a href="#-как-это-применяется-в-реальной-жизни"><b>🌍 Реальная жизнь</b></a> •
+  <a href="#-программа-обучения-257-уроков-и-capstone"><b>🗺️ Программа</b></a>
 </p>
 
 </div>
@@ -40,7 +40,7 @@
 
 ## 📥 Скачать готовую игру
 
-Выбирай свою операционную систему и скачивай последний релиз со страницы [**GitHub Releases (`v2.0`)**](https://github.com/magictonoyan-hue/ZeroDay/releases/latest):
+Выбирай свою ОС и скачивай установщик со страницы [**GitHub Releases**](https://github.com/magictonoyan-hue/ZeroDay/releases/latest):
 
 | Платформа | Файл установщика | Как запустить |
 | :--- | :--- | :--- |
@@ -48,35 +48,55 @@
 | 🪟 **Windows** | `ZeroDayProtocol-Windows-Setup.exe` | Запусти установщик — ярлык с логотипом появится на рабочем столе |
 | 🍎 **macOS** | `ZeroDayProtocol-macOS.dmg` | Открой образ и перетащи **ZeroDayProtocol** в папку `Applications` |
 
-> 💡 **100% автономно:** игра не требует интернета, GPU или ключей API. Прогресс, код и сохранения лежат локально в стандартной папке пользователя вашей ОС (`SQLite`).
+> 💡 **100% автономно:** игра не требует интернета, GPU или API-ключей. Все сохранения, прогресс и код хранятся локально в SQLite.
 
 ---
 
-## 🎮 Что внутри
+## 📸 Реальные скриншоты из игры
 
-- 🌃 **Живая комната в стиле *Terminal Noir*** — персонаж, смена дня/ночи, дождь за окном, пар от кофе, индикаторы серверной стойки, показатели `Energy`, `Focus`, `Mood` и `Caffeine`.
-- 🖥️ **Настоящий рабочий стол `ATX-OS` (HD `1280×720`)** — плавающие окна (`_ □ ×`), перетаскивание, изменение размера, панель задач, файловый менеджер, редактор кода и терминал на чистом Python (работает одинаково на Linux, Windows и macOS).
-- 🧠 **Офлайн-наставник `VEX` (Local RAG)** — мгновенный поиск по **SQLite FTS5 + BM25** без LLM и интернета: объясняет `Traceback`, подсказывает команды и флаги, ведёт по шагам без слива готового ответа.
-- 🌍 **Двуязычность `RU | EN`** — мгновенное переключение интерфейса, теории, глоссария и RAG-поиска на лету (код, команды и реальные ошибки остаются на английском).
-- 🛡️ **Практическая кибербезопасность** — адаптер инструментов `Arsenal` (`nmap`, `sqlmap`, `tshark`, `ffuf`, `hydra`, `openssl`, `gdb`, `strace`, `iptables`, `curl`), встроенный `HTTP Repeater / Proxy`, карта сети `NetMap`, режим живой атаки **Red vs Blue**.
-- 🕵️ **Продвинутые модули** — доска расследований `Evidence Board` (MITRE ATT&CK), `Detection Lab` (правила **Sigma**), `Threat Modeling` (**STRIDE**), `OSINT & Phishing Lab`, `Bounty Board` и собственная библиотека скриптов `~/my_toolkit/`.
-- ♾️ **Бесконечный тренажёр (`Endless Labs`)** — процедурные задачи по логам, Python, SQL/SQLi, сетям/CIDR и криптографии.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/title_screen.png" alt="Title Screen" /><br/>
+      <sub><b>Главный экран</b> — HD 1280×720, Terminal Noir, смена языка <code>RU | EN</code></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/room_view.png" alt="Living Room View" /><br/>
+      <sub><b>Живая комната</b> — дождь, серверная стойка, персонаж, кофе и энергия</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/atx_desktop.png" alt="ATX-OS Desktop" /><br/>
+      <sub><b>Рабочий стол <code>ATX-OS</code></b> — настоящие иконки, окна и терминал</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/atx_mission_split.png" alt="Mission Split View" /><br/>
+      <sub><b>Split-View обучение</b> — слева живой терминал, справа пошаговый Guide</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/roadmap_view.png" alt="Roadmap" /><br/>
+      <sub><b>Карта обучения (PySide6)</b> — прогресс, фильтры, поиск по всем этапам</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/theory_view.png" alt="Theory and Glossary" /><br/>
+      <sub><b>Теория и словарь</b> — простое объяснение, схемы и кликабельные термины</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 💻 Примеры игрового процесса
+## 💻 Примеры уроков и живых задач
 
-### 1. Работа в терминале `ATX-OS` (как на настоящем Linux)
+### 1. 🐧 Linux и терминал (`start 01` → `verify`)
 ```text
 atx@zero-day:~$ missions
 [01] Что такое файл, папка и путь             [READY]  +100 XP
 [02] Навигация: pwd, ls, cd                   [READY]  +120 XP
-[03] Поиск в логах: cat, grep, find           [READY]  +150 XP
 ...
-
-atx@zero-day:~/lab/m01$ start 01
-> Открываю миссию M01 и компактный Guide справа...
-
 atx@zero-day:~/lab/m01$ ls -la
 notes/   welcome.txt
 
@@ -87,11 +107,11 @@ atx@zero-day:~/lab/m01$ verify
 [PASS] Отлично! Все проверки пройдены (+100 XP, +50 CR)
 ```
 
-### 2. Реальная задача по анализу безопасности (Python / Blue Team)
+### 2. 🐍 Python + анализ логов безопасности (Этап 2)
 ```python
-# Миссия: найди IP-адрес, с которого было >= 5 неудачных попыток входа
 from collections import Counter
 
+# Найти IP-адреса с >= 5 неудачными попытками входа в auth.log
 failed = [
     line.split("from ")[1].split()[0]
     for line in open("auth.log")
@@ -101,32 +121,59 @@ attackers = [ip for ip, count in Counter(failed).items() if count >= 5]
 print("Blocked:", attackers)
 ```
 
-### 3. Правило обнаружения в `Detection Lab (Sigma)`
-```yaml
-title: Potential SSH Brute Force
-logsource:
-  product: linux
-  service: auth
-detection:
-  selection:
-    event: "Failed password"
-  condition: selection | count() > 5
+### 3. 🗄️ SQL и защита от SQL-инъекций (Этап 4)
+```python
+# Безопасно: данные передаются отдельно от текста SQL-запроса
+def get_user_role(con, username: str):
+    row = con.execute(
+        "SELECT role FROM users WHERE name = ?", (username,)
+    ).fetchone()
+    return row[0] if row else None
 ```
 
-### 4. Мгновенный разбор ошибки от `VEX` (без интернета и нейросетей)
+### 4. 🌐 Живой HTTP API (`Capstone 1: cap01_secure_api`)
+`verify.py` **сам запускает сервер игрока** на `127.0.0.1` и отправляет настоящие HTTP-запросы, проверяя `/health`, выдачу пользователя, заголовок `X-Content-Type-Options: nosniff` и устойчивость к SQLi (`' OR '1'='1` → `404`).
+
+### 5. 📡 Бинарный разбор настоящего `traffic.pcap` (`Capstone 2`)
+```python
+import struct
+from pathlib import Path
+
+data = Path("traffic.pcap").read_bytes()
+pos, packets = 24, 0
+while pos + 16 <= len(data):
+    _, _, incl_len, _ = struct.unpack_from("<IIII", data, pos)
+    pos += 16 + incl_len
+    packets += 1
+print("Packets captured:", packets)
+```
+
+### 6. 🧠 Офлайн-наставник `VEX` (Local RAG, без интернета и LLM)
 ```text
-[VEX // Local RAG • 0.3 ms]
+[VEX // SQLite FTS5 • 0.3 ms]
 Ошибка: KeyError: 'user'
-Почему это произошло: ты обращаешься к ключу, которого нет в словаре.
-Как исправить: проверь наличие ключа или используй data.get('user', 'guest').
-Подсказка (1/5): посмотри на ключи через print(data.keys()).
+Почему произошло: обращение к ключу, которого нет в словаре.
+Как исправить: используй data.get('user', 'guest') или проверь 'user' in data.
+Подсказка (1/5): выведи доступные ключи через print(data.keys()).
 ```
 
 ---
 
-## 🗺️ Программа обучения (12 этапов)
+## 🌍 Как это применяется в реальной жизни
 
-Полная карта в `content/roadmap.json` охватывает **13 треков и 253 играбельных урока** (все с `mission.yaml`, `lab/` и автопроверкой `verify.py`):
+| Профессия / роль | Какие навыки из игры используются каждый день |
+| :--- | :--- |
+| 🛡️ **SOC-аналитик / Blue Team** | Разбор `auth.log` и `access.log`, поиск аномалий и сканирования портов, корреляция событий, правила **Sigma**, метрики TP/FP/FN, триаж алертов и `Incident Report`. |
+| 🐍 **Python / Backend-разработчик** | Типизация и `dataclass`, `CSV`/`JSON`/`SQLite`, логирование, тестирование, профилирование (`O(n)` vs `O(n²)`), `asyncio`, чистая архитектура и безопасные HTTP API. |
+| 🔥 **AppSec-инженер** | Параметризация SQL, экранирование HTML, `CSP`, `HttpOnly/SameSite/Secure`, CSRF/OAuth `state`, проверка `JWT`, защита от `IDOR`, `SSRF` и `Path Traversal`, SAST/SCA. |
+| ☁️ **DevSecOps / Cloud Security** | Hardening `Dockerfile` (non-root, pinned tags, `cap_drop: ALL`, `read_only: true`), секреты в Vault/KMS, Kubernetes `NetworkPolicy` и `RBAC`, SBOM и подпись артефактов. |
+| 🕵️ **DFIR / Malware Analyst** | Сохранение улик (`SHA-256`, Chain of Custody), сборка таймлайна, статический триаж (`strings`, энтропия Шеннона, заголовки ELF/PE), YARA-логика, дефанг IoC и **MITRE ATT&CK**. |
+
+---
+
+## 🗺️ Программа обучения (257 уроков и Capstone)
+
+Полная карта в `content/roadmap.json` охватывает **14 треков** — все **257 уроков уникальны**, с теорией (`zero` / `bachelor` / `master`), диаграммой, словарём, `lab/` и собственным автотестом `verify.py`:
 
 | # | Этап | Готово |
 | :-: | :--- | :-: |
@@ -143,8 +190,7 @@ detection:
 | 11 | ☁️ Cloud, Docker/Kubernetes и DevSecOps | ✅ **16 / 16** |
 | 12 | 🕵️ DFIR, SIEM, Threat Modeling и магистерская защита | ✅ **16 / 16** |
 | 13 | 🛡️ Red Team / Ethical Hacking (защитные практики) | ✅ **16 / 16** |
-
-> ✅ **Все 253 урока уникальны:** у каждого есть своё объяснение простыми словами, реальное применение, пример, диаграмма, стартовый файл в `lab/` и отдельный автотест `verify.py`.
+| 14 | 🚀 **Capstone: свой HTTP API, бинарный PCAP, CTF-арена и Docker-стенд** | ✅ **4 / 4** |
 
 ---
 
@@ -160,8 +206,6 @@ detection:
 
 ## 🛠️ Запуск из исходников
 
-В проекте сохранены **два клиента**, использующих общее ядро (`app/core/`), базу SQLite и RAG-движок:
-
 ```bash
 git clone https://github.com/magictonoyan-hue/ZeroDay.git
 cd ZeroDay
@@ -174,33 +218,7 @@ python3 main_pygame.py
 python3 main.py
 ```
 
-Сборка установщиков для **Linux, Windows и macOS** автоматизирована через GitHub Actions (`.github/workflows/build-all.yml`). Подробнее — в [**`BUILD.md`**](BUILD.md).
-
----
-
-## 📂 Архитектура проекта
-
-```text
-ZeroDay/
-├── main_pygame.py              # Точка входа: нативный HD-клиент (Pygame)
-├── main.py                     # Точка входа: десктопная станция (PySide6 / Qt6)
-├── game/                       # Игровой движок 60 FPS, спрайты, SFX и сцены
-│   ├── engine.py               # Цикл рендера, переходы, частицы, CRT-эффект
-│   └── scenes/                 # TitleScene, RoomScene, DesktopScene (ATX-OS)
-├── app/
-│   ├── core/                   # Общее ядро: SQLite, Local RAG, Shell-эмулятор, i18n
-│   └── ui/                     # Модули PySide6: Arsenal, Sigma, STRIDE, OSINT, NetMap…
-├── content/
-│   ├── roadmap.json            # Полная карта обучения (13 треков, 253 карточки)
-│   ├── glossary.json           # Двуязычный словарь терминов (RU / EN)
-│   ├── error_solutions.json    # База разборов ошибок для VEX
-│   └── missions/stage0/        # Готовые интерактивные миссии с verify.py
-├── locales/                    # Локализация интерфейса (ru.json, en.json)
-├── assets/logo/                # Фирменный логотип (SVG, PNG, ICO, ICNS)
-├── build/                      # PyInstaller spec и конфиг Inno Setup
-├── scripts/                    # Скрипты сборки и создания ярлыков
-└── .github/workflows/          # Автосборка релизов Linux / Windows / macOS
-```
+Кроссплатформенная сборка для **Linux, Windows и macOS** описана в [**`BUILD.md`**](BUILD.md) и автоматизирована через `.github/workflows/build-all.yml`.
 
 ---
 

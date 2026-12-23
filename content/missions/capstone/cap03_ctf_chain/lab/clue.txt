@@ -1,0 +1,1 @@
+Step 1: decode Base64 token -> RkxBR3thdHhfemVyb190b19tYXN0ZXJfMjAyNn0=

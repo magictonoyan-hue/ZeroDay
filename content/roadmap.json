@@ -2872,6 +2872,52 @@
               "mission_path": "stage3/rt_nonce"
             }
           ]
+        },
+        {
+          "id": 14,
+          "title": "Capstone: живые проекты, PCAP, CTF и Docker-стенд",
+          "modules": [
+            {
+              "id": "cap01_secure_api",
+              "number": 254,
+              "title": "Capstone 1: Свой защищённый HTTP API (живые тесты)",
+              "summary": "Подними реальный локальный HTTP API на 127.0.0.1 с параметризованным SQLite, авторизацией и защитными заголовками.",
+              "xp": 500,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "capstone/cap01_secure_api"
+            },
+            {
+              "id": "cap02_pcap_forensics",
+              "number": 255,
+              "title": "Capstone 2: Разбор реального PCAP и большого access.log",
+              "summary": "Исследуй настоящий бинарный файл traffic.pcap и журнал access.log на 1 000 строк, найди источник аномалий.",
+              "xp": 500,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "capstone/cap02_pcap_forensics"
+            },
+            {
+              "id": "cap03_ctf_chain",
+              "number": 256,
+              "title": "Capstone 3: Офлайн CTF-арена (цепочка артефактов)",
+              "summary": "Декодируй подсказку из clue.txt, найди финальную запись в vault.db и подтверди её SHA-256.",
+              "xp": 500,
+              "kind": "code",
+              "language": "python",
+              "mission_path": "capstone/cap03_ctf_chain"
+            },
+            {
+              "id": "cap04_docker_lab",
+              "number": 257,
+              "title": "Capstone 4: Hardened Docker-стенд (локальная лаборатория)",
+              "summary": "Усиль Dockerfile и docker-compose.yml (non-root, cap_drop: ALL, read_only, 127.0.0.1). Работает и с Docker, и без него.",
+              "xp": 500,
+              "kind": "code",
+              "language": "yaml",
+              "mission_path": "capstone/cap04_docker_lab"
+            }
+          ]
         }
       ]
     }
