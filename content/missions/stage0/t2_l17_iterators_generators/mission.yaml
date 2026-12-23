@@ -1,0 +1,45 @@
+id: t2_l17
+number: 33
+tier: 0
+stage: 2
+title: Итераторы и генераторы
+summary: 'Потоковая обработка больших файлов с yield без переполнения памяти. Инструмент:
+  Python yield.'
+xp: 160
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Обычная функция `return` возвращает сразу всё. Генератор с `yield` отдаёт
+    элементы **по одному по мере запроса** — так можно читать лог на 10 ГБ, почти
+    не тратя память.
+  bachelor: Напиши генератор `iter_matching(lines, keyword)` с использованием `yield`.
+  master: Убедись, что вызов возвращает именно генератор (`types.GeneratorType`),
+    а поиск регистронезависим.
+diagram: 10 GB log ---> yield line ---> 1 строка в памяти за раз (O(1) RAM)
+goal:
+  zero: 'Реализуй функцию-генератор `iter_matching(lines, keyword: str)`, которая
+    по одной отдаёт (`yield`) очищенные строки, содержащие `keyword` (без учёта регистра).'
+  bachelor: 'Реализуй функцию-генератор `iter_matching(lines, keyword: str)`, которая
+    по одной отдаёт (`yield`) очищенные строки, содержащие `keyword` (без учёта регистра).'
+  master: Функция должна быть ленивым генератором (использовать `yield`, а не возвращать
+    список).
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: yield
+  def: Ключевое слово, превращающее функцию в ленивый генератор.
+hints:
+- Проходи циклом `for line in lines:`.
+- 'Если `keyword.lower() in line.lower(): yield line.strip()`.'
+starter_code: "def iter_matching(lines, keyword: str):\n    # TODO: используй yield,\
+  \ чтобы отдавать очищенные строки по одной\n    if False:\n        yield ''\n"
+blocks:
+  simple: Если загрузить огромный файл логов целиком в список, скрипт упадёт с нехваткой
+    памяти. Генераторы читают данные как конвейер — по одной строке.
+  real_life: Парсеры сетевого трафика и SIEM-агенты работают как потоковые генераторы,
+    обрабатывая миллионы событий в секунду.
+  examples: "Пример:\n  def count_up(n):\n      for i in range(n):\n          yield\
+    \ i"

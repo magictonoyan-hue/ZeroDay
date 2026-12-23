@@ -1,0 +1,52 @@
+id: t2_l22
+number: 38
+tier: 0
+stage: 2
+title: HTTP-клиенты и API
+summary: 'Безопасный разбор JSON-ответов REST API и HTTP-кодов состояния. Инструмент:
+  urllib/HTTP.'
+xp: 160
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Веб-сервисы общаются по HTTP и возвращают код ответа (`200 OK`, `401 Unauthorized`,
+    `404 Not Found`, `500 Error`) и JSON-тело.
+  bachelor: Корректно обработай 2xx, ошибки клиента/сервера и невалидный JSON без
+    падения программы.
+  master: Верни словарь со статусом `ok`, числом `code` и строкой `user` (или `error`
+    при проблеме).
+diagram: 'API JSON (200/404/500) ---> parse_api_status() ---> {''ok'': bool, ''error'':
+  ...}'
+goal:
+  zero: 'Реализуй `parse_api_response(status_code: int, body: str) -> dict`: при `200
+    <= status_code < 300` и валидном JSON с ключом `''user''` верни `{''ok'': True,
+    ''user'': ...}`; иначе верни `{''ok'': False, ''code'': status_code}`.'
+  bachelor: 'Реализуй `parse_api_response(status_code: int, body: str) -> dict`: при
+    `200 <= status_code < 300` и валидном JSON с ключом `''user''` верни `{''ok'':
+    True, ''user'': ...}`; иначе верни `{''ok'': False, ''code'': status_code}`.'
+  master: 'Невалидный JSON при статусе 200 должен безопасно возвращать `{''ok'': False,
+    ''code'': 200}`.'
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: REST API
+  def: Интерфейс взаимодействия сервисов поверх HTTP и JSON.
+- term: HTTP Status Code
+  def: 'Трёхзначный код результата запроса: 2xx успех, 4xx ошибка клиента, 5xx ошибка
+    сервера.'
+hints:
+- 'Проверь `if not (200 <= status_code < 300): return {''ok'': False, ''code'': status_code}`.'
+- Распарси JSON и проверь `isinstance(data, dict) and 'user' in data`.
+starter_code: "import json\n\n\ndef parse_api_response(status_code: int, body: str)\
+  \ -> dict:\n    # TODO: верни {'ok': True, 'user': ...} или {'ok': False, 'code':\
+  \ status_code}\n    return {'ok': False, 'code': status_code}\n"
+blocks:
+  simple: Никогда не доверяй ответу удалённого API вслепую — сервер может вернуть
+    HTML-страницу ошибки вместо JSON или неожиданный статус-код.
+  real_life: Интеграции с Threat Intelligence API (VirusTotal, Shodan) всегда оборачивают
+    разбор ответов в проверки статуса и `try/except json.JSONDecodeError`.
+  examples: "Пример:\n  try:\n      data = json.loads(body)\n  except json.JSONDecodeError:\n\
+    \      return {'ok': False, 'code': status_code}"

@@ -1,0 +1,46 @@
+id: t2_l19
+number: 35
+tier: 0
+stage: 2
+title: Контекстные менеджеры (with)
+summary: 'Гарантированное освобождение ресурсов через __enter__/__exit__. Инструмент:
+  Python with.'
+xp: 160
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Конструкция `with` гарантирует, что ресурс (файл, соединение, блокировка)
+    закроется даже если внутри блока произошла ошибка.
+  bachelor: Реализуй класс контекстного менеджера с методами `__enter__` и `__exit__`.
+  master: Не подавляй исключения (возвращай `False`/`None` из `__exit__`), но всегда
+    записывай завершающее событие.
+diagram: 'with AuditScope(log, ''scan''):  ---> __enter__ (''BEGIN'') ... __exit__
+  (''END'')'
+goal:
+  zero: 'Реализуй класс `AuditScope(events: list[str], name: str)`: при входе добавляет
+    `f''ENTER:{name}''`, при выходе (даже при исключении!) добавляет `f''EXIT:{name}''`.'
+  bachelor: 'Реализуй класс `AuditScope(events: list[str], name: str)`: при входе
+    добавляет `f''ENTER:{name}''`, при выходе (даже при исключении!) добавляет `f''EXIT:{name}''`.'
+  master: Исключение внутри блока `with` должно пробрасываться дальше (не глотай его!).
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: Context manager
+  def: Объект с методами `__enter__` и `__exit__`, используемый с оператором `with`.
+hints:
+- В `__enter__(self)` добавь `f'ENTER:{self.name}'` и верни `self`.
+- В `__exit__(self, exc_type, exc, tb)` добавь `f'EXIT:{self.name}'` и верни `False`.
+starter_code: "class AuditScope:\n    def __init__(self, events: list[str], name:\
+  \ str):\n        self.events = events\n        self.name = name\n\n    def __enter__(self):\n\
+  \        # TODO: добавь ENTER:{self.name}\n        return self\n\n    def __exit__(self,\
+  \ exc_type, exc, tb):\n        # TODO: добавь EXIT:{self.name} и не подавляй исключения\n\
+  \        return False\n"
+blocks:
+  simple: Забыл закрыть файл или снять блокировку при ошибке — программа зависла.
+    Менеджеры контекста `with` страхуют тебя автоматически.
+  real_life: Соединения с базой данных, транзакции и временные директории для песочниц
+    всегда оборачиваются в `with`.
+  examples: "Пример:\n  with AuditScope(events, 'auth'):\n      do_work()"

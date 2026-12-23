@@ -1,0 +1,51 @@
+id: t2_l09
+number: 25
+tier: 0
+stage: 2
+title: Модули и пакеты Python
+summary: 'Импорты, стандартная библиотека и разделение кода на переиспользуемые модули.
+  Инструмент: Python.'
+xp: 140
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Модуль — это обычный `.py`-файл с готовыми функциями. Подключая стандартные
+    модули (`ipaddress`, `hashlib`, `pathlib`), ты не изобретаешь велосипед и пишешь
+    безопасный код.
+  bachelor: Используй встроенные модули `ipaddress` и `hashlib` для проверки приватных
+    адресов и вычисления SHA-256.
+  master: Обработай невалидный IP через `ValueError` и возвращай `False` в `is_private_ip`.
+diagram: solution.py ---> import ipaddress, hashlib ---> чистый переиспользуемый код
+goal:
+  zero: 'Реализуй две функции в `solution.py`, используя стандартную библиотеку: `is_private_ip(addr:
+    str) -> bool` (через `ipaddress`) и `sha256_hex(text: str) -> str` (через `hashlib`).'
+  bachelor: 'Реализуй две функции в `solution.py`, используя стандартную библиотеку:
+    `is_private_ip(addr: str) -> bool` (через `ipaddress`) и `sha256_hex(text: str)
+    -> str` (через `hashlib`).'
+  master: На невалидной строке IP `is_private_ip` должна возвращать `False`, не падая
+    с исключением.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: Модуль
+  def: Файл `.py`, который можно подключить через `import`.
+- term: SHA-256
+  def: Криптографическая хэш-функция, возвращающая 256-битный отпечаток (64 hex-символа).
+hints:
+- 'В `is_private_ip` оберни `ipaddress.ip_address(addr).is_private` в `try ... except
+  ValueError: return False`.'
+- В `sha256_hex` используй `hashlib.sha256(text.encode('utf-8')).hexdigest()`.
+starter_code: "import hashlib\nimport ipaddress\n\n\ndef is_private_ip(addr: str)\
+  \ -> bool:\n    # TODO: верни True для приватных IP (10.x, 192.168.x, 127.x), False\
+  \ для публичных/невалидных\n    return False\n\n\ndef sha256_hex(text: str) -> str:\n\
+  \    # TODO: верни SHA-256 hex-строку в нижнем регистре\n    return ''\n"
+blocks:
+  simple: 'В Python «батарейки включены»: вместо ручной проверки IP через `split(''.'')`
+    есть проверенный модуль `ipaddress`, а для криптографических хэшей — `hashlib`.'
+  real_life: Инструменты безопасности всегда опираются на стандартные и проверенные
+    библиотеки, чтобы избегать ошибок парсинга и криптографии.
+  examples: "Пример:\n  import ipaddress, hashlib\n  ipaddress.ip_address('192.168.1.1').is_private\
+    \  # True\n  hashlib.sha256(b'hello').hexdigest()"

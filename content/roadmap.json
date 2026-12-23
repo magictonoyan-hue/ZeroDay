@@ -235,201 +235,201 @@
               "id": "t2_l06",
               "number": 22,
               "title": "Кортежи и множества (set)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "summary": "Неизменяемые кортежи, уникальные значения и операции над множествами. Инструмент: Python.",
               "xp": 140,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l06_tuples_sets"
             },
             {
               "id": "t2_l07",
               "number": 23,
               "title": "Срезы и генераторы списков",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "summary": "Элегантная фильтрация, преобразование и срезы последовательностей. Инструмент: Python.",
               "xp": 140,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l07_slices_comprehensions"
             },
             {
               "id": "t2_l08",
               "number": 24,
               "title": "Аргументы *args и **kwargs",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "summary": "Гибкие функции с произвольным числом позиционных и именованных параметров. Инструмент: Python.",
               "xp": 140,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l08_args_kwargs"
             },
             {
               "id": "t2_l09",
               "number": 25,
               "title": "Модули и пакеты Python",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "summary": "Импорты, стандартная библиотека и разделение кода на переиспользуемые модули. Инструмент: Python.",
               "xp": 140,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l09_modules_packages"
             },
             {
               "id": "t2_l10",
               "number": 26,
               "title": "Виртуальные окружения venv",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
+              "summary": "Изоляция зависимостей проекта и разбор requirements.txt. Инструмент: Python/venv.",
               "xp": 140,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l10_venv_requirements"
             },
             {
               "id": "t2_l11",
               "number": 27,
               "title": "Регулярные выражения (re)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Поиск IPv4, email, токенов и шаблонов в шумных логах. Инструмент: Python re.",
+              "xp": 150,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l11_regex"
             },
             {
               "id": "t2_l12",
               "number": 28,
               "title": "Дата и время (datetime)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Парсинг временных меток ISO-8601 и расчёт длительности сессий. Инструмент: Python datetime.",
+              "xp": 150,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l12_datetime"
             },
             {
               "id": "t2_l13",
               "number": 29,
               "title": "Работа с CSV и TSV",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Чтение табличных выгрузок через csv.DictReader и аудит учётных записей. Инструмент: Python csv.",
+              "xp": 150,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l13_csv_tsv"
             },
             {
               "id": "t2_l14",
               "number": 30,
               "title": "Логирование (logging)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Уровни DEBUG/INFO/WARNING/ERROR и фильтрация записей аудита. Инструмент: Python logging.",
+              "xp": 150,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l14_logging"
             },
             {
               "id": "t2_l15",
               "number": 31,
               "title": "Консольные утилиты (argparse)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Разбор флагов командной строки --host, --port и --verbose. Инструмент: Python argparse.",
+              "xp": 150,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l15_argparse"
             },
             {
               "id": "t2_l16",
               "number": 32,
               "title": "Типизация (typing / dataclass)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Структурированные модели данных с dataclass и аннотациями типов. Инструмент: Python dataclasses.",
+              "xp": 150,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l16_typing_dataclass"
             },
             {
               "id": "t2_l17",
               "number": 33,
               "title": "Итераторы и генераторы",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Потоковая обработка больших файлов с yield без переполнения памяти. Инструмент: Python yield.",
+              "xp": 160,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l17_iterators_generators"
             },
             {
               "id": "t2_l18",
               "number": 34,
               "title": "Декораторы и замыкания",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Обёртки для аудита, кэширования и проверки прав доступа. Инструмент: Python decorators.",
+              "xp": 160,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l18_decorators_closures"
             },
             {
               "id": "t2_l19",
               "number": 35,
               "title": "Контекстные менеджеры (with)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Гарантированное освобождение ресурсов через __enter__/__exit__. Инструмент: Python with.",
+              "xp": 160,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l19_context_managers"
             },
             {
               "id": "t2_l20",
               "number": 36,
               "title": "Модульное тестирование (pytest)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Проверка граничных условий и надёжный валидатор паролей. Инструмент: pytest/assert.",
+              "xp": 160,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l20_unit_testing"
             },
             {
               "id": "t2_l21",
               "number": 37,
               "title": "Профилирование и cProfile",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Оптимизация поиска дубликатов с O(n²) до O(n). Инструмент: cProfile/timeit.",
+              "xp": 160,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l21_profiling"
             },
             {
               "id": "t2_l22",
               "number": 38,
               "title": "HTTP-клиенты и API",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Безопасный разбор JSON-ответов REST API и HTTP-кодов состояния. Инструмент: urllib/HTTP.",
+              "xp": 160,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l22_http_api"
             },
             {
               "id": "t2_l23",
               "number": 39,
               "title": "Асинхронность (asyncio)",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Параллельный опрос нескольких хостов с asyncio.gather. Инструмент: Python asyncio.",
+              "xp": 170,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l23_asyncio"
             },
             {
               "id": "t2_l24",
               "number": 40,
               "title": "Архитектура чистого кода",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Разделение ответственности: нормализация, проверка и сборка отчёта. Инструмент: Python.",
+              "xp": 170,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l24_clean_architecture"
             },
             {
               "id": "t2_l25",
               "number": 41,
               "title": "Мини-проект: CLI-сканер отчётов",
-              "summary": "Тема: Python с нуля до уверенного разработчика. Навык и инструмент: PYTHON.",
-              "xp": 140,
+              "summary": "Итоговый проект перед экзаменом: подсчёт находок по критичности и вердикт. Инструмент: Python.",
+              "xp": 200,
               "kind": "code",
               "language": "python",
-              "docker_image": ""
+              "mission_path": "stage0/t2_l25_cli_report_scanner"
             },
             {
               "id": "m12_stage2_exam_log_analyzer",

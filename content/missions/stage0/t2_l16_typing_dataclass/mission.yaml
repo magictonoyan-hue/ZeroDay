@@ -1,0 +1,49 @@
+id: t2_l16
+number: 32
+tier: 0
+stage: 2
+title: Типизация (typing / dataclass)
+summary: 'Структурированные модели данных с dataclass и аннотациями типов. Инструмент:
+  Python dataclasses.'
+xp: 150
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: '`@dataclass` автоматически создаёт `__init__`, `__repr__` и `__eq__` для
+    классов, которые хранят данные. Это избавляет от шаблонного кода.'
+  bachelor: Опиши неизменяемую модель `IncidentEvent` (`frozen=True`) с методом `is_high()`.
+  master: Проверь, что `IncidentEvent` действительно неизменяемый (`frozen=True`)
+    и `is_high()` возвращает `True` для `'HIGH'` и `'CRITICAL'`.
+diagram: '@dataclass(frozen=True) class IncidentEvent: host, severity, message'
+goal:
+  zero: 'Создай `@dataclass(frozen=True)` класс `IncidentEvent` с полями `host: str`,
+    `severity: str`, `message: str` и методом `is_high(self) -> bool` (`True`, если
+    `severity` в `{''HIGH'', ''CRITICAL''}`).'
+  bachelor: 'Создай `@dataclass(frozen=True)` класс `IncidentEvent` с полями `host:
+    str`, `severity: str`, `message: str` и методом `is_high(self) -> bool` (`True`,
+    если `severity` в `{''HIGH'', ''CRITICAL''}`).'
+  master: Регистр `severity` в `is_high()` не должен иметь значения.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: dataclass
+  def: Декоратор Python для создания компактных классов данных.
+- term: frozen=True
+  def: Запрещает изменять поля объекта после создания (защита от багов).
+hints:
+- Добавь декоратор `@dataclass(frozen=True)` над `class IncidentEvent:`.
+- В `is_high()` проверь `self.severity.upper() in {'HIGH', 'CRITICAL'}`.
+starter_code: "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass\
+  \ IncidentEvent:\n    host: str\n    severity: str\n    message: str\n\n    def\
+  \ is_high(self) -> bool:\n        # TODO: True для HIGH и CRITICAL (без учёта регистра)\n\
+  \        return False\n"
+blocks:
+  simple: Вместо хрупких словарей, где легко опечататься в ключе, профессионалы используют
+    `dataclass` с чёткой схемой полей.
+  real_life: В системах анализа инцидентов события передаются между парсером, коррелятором
+    и отчётом как строгие объекты `IncidentEvent`.
+  examples: "Пример:\n  @dataclass(frozen=True)\n  class Node:\n      host: str\n\
+    \      port: int"

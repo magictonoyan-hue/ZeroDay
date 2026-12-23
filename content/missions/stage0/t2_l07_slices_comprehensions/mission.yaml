@@ -1,0 +1,52 @@
+id: t2_l07
+number: 23
+tier: 0
+stage: 2
+title: Срезы и генераторы списков
+summary: 'Элегантная фильтрация, преобразование и срезы последовательностей. Инструмент:
+  Python.'
+xp: 140
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Срез `items[start:stop:step]` берёт часть списка или строки. Генератор списка
+    `[выражение for x in items if условие]` позволяет отфильтровать и преобразовать
+    данные в одну читаемую строку.
+  bachelor: Применяй list comprehensions для фильтрации и нормализации записей без
+    лишних временных списков.
+  master: Реализуй `extract_errors(lines, limit)` с очисткой пробелов, регистронезависимым
+    фильтром `ERROR` и ограничением срезом.
+diagram: lines ---> [line.strip() for line in lines if 'ERROR' in line][:3]
+goal:
+  zero: 'Реализуй `extract_errors(lines: list[str], limit: int = 5) -> list[str]`
+    — верни первые `limit` очищенных (`strip()`) строк, содержащих `''error''` (без
+    учёта регистра).'
+  bachelor: 'Реализуй `extract_errors(lines: list[str], limit: int = 5) -> list[str]`
+    — верни первые `limit` очищенных (`strip()`) строк, содержащих `''error''` (без
+    учёта регистра).'
+  master: Убедись, что `limit <= 0` возвращает пустой список `[]` и исходный список
+    не мутируется.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: Срез (slice)
+  def: Синтаксис `seq[start:stop:step]` для выборки части строки или списка.
+- term: List comprehension
+  def: Компактный способ создать новый список из существующей последовательности.
+hints:
+- 'Проверь `if limit <= 0: return []`.'
+- Используй `[line.strip() for line in lines if 'error' in line.lower()][:limit]`.
+starter_code: "def extract_errors(lines: list[str], limit: int = 5) -> list[str]:\n\
+  \    # TODO: верни первые limit очищенных строк с 'error' (без учёта регистра)\n\
+  \    return []\n"
+blocks:
+  simple: Когда перед тобой тысячи строк лога, циклы на 5 строк можно заменить аккуратным
+    генератором списка. А срезы вроде `[:5]` быстро берут первые или последние записи.
+  real_life: Парсер журналов приложений отбрасывает шум, вытаскивает только строки
+    с `ERROR` и показывает последние 20 проблем в дашборде.
+  examples: "Пример:\n  errs = [s.strip() for s in lines if 'error' in s.lower()][:limit]\n\
+    \nТипичная ошибка новичка: использовать срез `[:limit]` при `limit = -1` (вернёт\
+    \ всё, кроме последнего элемента)."

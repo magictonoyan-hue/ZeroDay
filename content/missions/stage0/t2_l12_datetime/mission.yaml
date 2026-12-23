@@ -1,0 +1,49 @@
+id: t2_l12
+number: 28
+tier: 0
+stage: 2
+title: Дата и время (datetime)
+summary: 'Парсинг временных меток ISO-8601 и расчёт длительности сессий. Инструмент:
+  Python datetime.'
+xp: 150
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Модуль `datetime` умеет превращать строки времени в объекты (`fromisoformat`),
+    сравнивать их и считать разницу в секундах (`(t2 - t1).total_seconds()`).
+  bachelor: Реализуй проверку истечения сессии по ISO-8601 меткам и заданному TTL
+    в секундах.
+  master: Функция должна корректно работать с разницей ровно равной `ttl_seconds`
+    (сессия ещё НЕ истекла).
+diagram: t1='2026-01-01T10:00:00'  t2='2026-01-01T10:05:30' ---> timedelta = 330s
+goal:
+  zero: 'Реализуй `is_session_expired(created_iso: str, now_iso: str, ttl_seconds:
+    int) -> bool` — верни `True`, если между `created_iso` и `now_iso` прошло СТРОГО
+    больше `ttl_seconds` секунд.'
+  bachelor: 'Реализуй `is_session_expired(created_iso: str, now_iso: str, ttl_seconds:
+    int) -> bool` — верни `True`, если между `created_iso` и `now_iso` прошло СТРОГО
+    больше `ttl_seconds` секунд.'
+  master: Убедись, что при разнице ровно `ttl_seconds` возвращается `False`.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: ISO-8601
+  def: Стандарт записи даты и времени вида `2026-12-24T01:30:00`.
+- term: TTL
+  def: Time To Live — время жизни токена, кэша или сессии.
+hints:
+- Используй `datetime.fromisoformat(...)` для обеих строк.
+- Сравни `(t_now - t_created).total_seconds() > ttl_seconds`.
+starter_code: "from datetime import datetime\n\n\ndef is_session_expired(created_iso:\
+  \ str, now_iso: str, ttl_seconds: int) -> bool:\n    # TODO: верни True, если прошло\
+  \ строго больше ttl_seconds\n    return False\n"
+blocks:
+  simple: Таймлайн атаки, протухание JWT-токенов и окна брутфорса — везде нужно точно
+    считать разницу между временными метками.
+  real_life: Бэкенд проверяет срок жизни сессионной куки или токена восстановления
+    пароля и отклоняет просроченные запросы.
+  examples: "Пример:\n  t1 = datetime.fromisoformat(created_iso)\n  t2 = datetime.fromisoformat(now_iso)\n\
+    \  (t2 - t1).total_seconds() > ttl_seconds"

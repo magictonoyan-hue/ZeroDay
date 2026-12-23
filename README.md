@@ -12,10 +12,18 @@
   <a href="https://github.com/magictonoyan-hue/ZeroDay/releases/latest">
     <img src="https://img.shields.io/badge/Release-v2.0-00f59b?style=for-the-badge&labelColor=070a0f" alt="Release v2.0" />
   </a>
-  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
-  <img src="https://img.shields.io/badge/Python-3.11%2B-ffb800?style=for-the-badge&labelColor=070a0f" alt="Python" />
-  <img src="https://img.shields.io/badge/Mentor-Offline%20RAG%20(FTS5)-00f59b?style=for-the-badge&labelColor=070a0f" alt="Offline RAG" />
-  <img src="https://img.shields.io/badge/Lang-RU%20%7C%20EN-ff3366?style=for-the-badge&labelColor=070a0f" alt="Languages" />
+  <a href="#-скачать-готовую-игру">
+    <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-00d2ff?style=for-the-badge&labelColor=070a0f" alt="Platforms" />
+  </a>
+  <a href="#-запуск-из-исходников">
+    <img src="https://img.shields.io/badge/Python-3.11%2B-ffb800?style=for-the-badge&labelColor=070a0f" alt="Python" />
+  </a>
+  <a href="#-примеры-игрового-процесса">
+    <img src="https://img.shields.io/badge/Mentor-Offline%20RAG%20(FTS5)-00f59b?style=for-the-badge&labelColor=070a0f" alt="Offline RAG" />
+  </a>
+  <a href="#-что-внутри">
+    <img src="https://img.shields.io/badge/Lang-RU%20%7C%20EN-ff3366?style=for-the-badge&labelColor=070a0f" alt="Languages" />
+  </a>
 </p>
 
 <p>
@@ -122,8 +130,8 @@ detection:
 
 | # | Этап | Направление |
 | :-: | :--- | :--- |
-| 1 | 🐧 Цифровая грамотность, Linux и терминал | 15 уроков + экзамен *(полностью играбельно)* |
-| 2 | 🐍 Python с нуля до уверенного разработчика | 25 уроков + экзамен *(первые миссии уже доступны)* |
+| 1 | 🐧 Цифровая грамотность, Linux и терминал | 15 уроков + экзамен *(✅ 16/16 готовы)* |
+| 2 | 🐍 Python с нуля до уверенного разработчика | 25 уроков + экзамен *(✅ 26/26 готовы)* |
 | 3 | 🧮 Алгоритмы, структуры данных и дискретная математика | 20 уроков + экзамен |
 | 4 | 🗄️ Git, инженерия и базы данных / SQL | 15 уроков + экзамен |
 | 5 | ⚙️ Архитектура ОС и системное программирование на C | 20 уроков + экзамен |

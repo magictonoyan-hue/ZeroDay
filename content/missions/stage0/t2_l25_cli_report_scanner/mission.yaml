@@ -1,0 +1,51 @@
+id: t2_l25
+number: 41
+tier: 0
+stage: 2
+title: 'Мини-проект: CLI-сканер отчётов'
+summary: 'Итоговый проект перед экзаменом: подсчёт находок по критичности и вердикт.
+  Инструмент: Python.'
+xp: 200
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: 'В этом мини-проекте соединяются словари, циклы, условия и чистые функции:
+    мы строим сводку отчёта безопасности и выносим вердикт `PASS` или `FAIL`.'
+  bachelor: Сформируй детерминированный JSON-совместимый словарь сводки по списку
+    находок.
+  master: Вердикт `'FAIL'`, если есть хотя бы одна находка `'HIGH'` или `'CRITICAL'`,
+    иначе `'PASS'`.
+diagram: 'findings[] ---> summarize_report() ---> {''total'': N, ''by_severity'':
+  {...}, ''status'': ''FAIL''|''PASS''}'
+goal:
+  zero: 'Реализуй `summarize_report(findings: list[dict]) -> dict`. На входе список
+    словарей вида `{''severity'': ''HIGH'', ''rule'': ''...''}`. Верни `{''total'':
+    len, ''by_severity'': {lvl_upper: count}, ''status'': ''FAIL'' если есть HIGH/CRITICAL
+    иначе ''PASS''}`.'
+  bachelor: 'Реализуй `summarize_report(findings: list[dict]) -> dict`. На входе список
+    словарей вида `{''severity'': ''HIGH'', ''rule'': ''...''}`. Верни `{''total'':
+    len, ''by_severity'': {lvl_upper: count}, ''status'': ''FAIL'' если есть HIGH/CRITICAL
+    иначе ''PASS''}`.'
+  master: 'Пустой список находок должен возвращать `{''total'': 0, ''by_severity'':
+    {}, ''status'': ''PASS''}`.'
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: Security Gate
+  def: Автоматическая проверка, блокирующая релиз при критичных уязвимостях.
+hints:
+- Используй `collections.Counter` или обычный словарь для подсчёта `severity`.
+- Передай `dict(counts)` в итоговый словарь.
+starter_code: "from collections import Counter\n\n\ndef summarize_report(findings:\
+  \ list[dict]) -> dict:\n    # TODO: верни {'total': ..., 'by_severity': {...}, 'status':\
+  \ 'PASS'|'FAIL'}\n    return {'total': 0, 'by_severity': {}, 'status': 'PASS'}\n"
+blocks:
+  simple: Любой сканер (SAST, DAST, проверка контейнеров) заканчивает работу сводным
+    отчётом, по которому CI решает — пропустить сборку (`PASS`) или остановить (`FAIL`).
+  real_life: В DevSecOps такие скрипты работают как «security gate» в каждом Pull
+    Request.
+  examples: "Пример:\n  counts = Counter(f['severity'].upper() for f in findings)\n\
+    \  status = 'FAIL' if counts['HIGH'] or counts['CRITICAL'] else 'PASS'"

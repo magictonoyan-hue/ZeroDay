@@ -1,0 +1,52 @@
+id: t2_l10
+number: 26
+tier: 0
+stage: 2
+title: Виртуальные окружения venv
+summary: 'Изоляция зависимостей проекта и разбор requirements.txt. Инструмент: Python/venv.'
+xp: 140
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Виртуальное окружение `venv` — это отдельная «песочница» для библиотек проекта.
+    Так версии пакетов разных проектов не конфликтуют друг с другом. Зависимости фиксируют
+    в `requirements.txt`.
+  bachelor: Разбирай строки `requirements.txt`, игнорируя комментарии `#` и пустые
+    строки, выделяя имя пакета и версию.
+  master: Поддержи операторы `==`, `>=`, `<=`, `~=` и нормализуй имена пакетов в нижний
+    регистр.
+diagram: project/.venv/  (изолированные пакеты) <--- requirements.txt (pytest==8.2.0)
+goal:
+  zero: 'Реализуй `parse_requirements(text: str) -> dict[str, str]` — распарси содержимое
+    `requirements.txt` в словарь `{имя_пакета_в_нижнем_регистре: спецификация_версии}`
+    (если версии нет — `''''`).'
+  bachelor: 'Реализуй `parse_requirements(text: str) -> dict[str, str]` — распарси
+    содержимое `requirements.txt` в словарь `{имя_пакета_в_нижнем_регистре: спецификация_версии}`
+    (если версии нет — `''''`).'
+  master: Игнорируй пустые строки и комментарии `#`, а также корректно обрабатывай
+    `==`, `>=`, `<=`, `~=`.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: venv
+  def: Встроенный модуль Python для создания изолированного окружения пакетов.
+- term: requirements.txt
+  def: Файл со списком зависимостей проекта и их версий.
+hints:
+- Проходи по `text.splitlines()`, отрезай комментарии `line.split('#', 1)[0].strip()`.
+- Регулярка `r'^([A-Za-z0-9_.-]+)\s*((?:==|>=|<=|~=).+)?$'` удобно разделяет имя и
+  версию.
+starter_code: "import re\n\n\ndef parse_requirements(text: str) -> dict[str, str]:\n\
+  \    # TODO: верни словарь {pkg_name_lower: version_spec}\n    return {}\n"
+blocks:
+  simple: Чтобы твой инструмент безопасности запускался у друга без ошибок версий,
+    зависимости фиксируют в `requirements.txt` и ставят в отдельное окружение `python
+    -m venv .venv`.
+  real_life: В CI/CD (например, GitHub Actions) сборщик создаёт чистое окружение и
+    устанавливает точные версии из `requirements.txt`, чтобы исключить сюрпризы и
+    supply-chain атаки.
+  examples: "Пример:\n  requests>=2.31\n  # dev\n  pyyaml==6.0.3\n  -> {'requests':\
+    \ '>=2.31', 'pyyaml': '==6.0.3'}"

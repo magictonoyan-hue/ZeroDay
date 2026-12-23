@@ -1,0 +1,50 @@
+id: t2_l14
+number: 30
+tier: 0
+stage: 2
+title: Логирование (logging)
+summary: 'Уровни DEBUG/INFO/WARNING/ERROR и фильтрация записей аудита. Инструмент:
+  Python logging.'
+xp: 150
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Вместо `print()` в реальных программах используют модуль `logging`. Он умеет
+    добавлять время, уровень важности (`INFO`, `WARNING`, `ERROR`) и отключать лишний
+    шум.
+  bachelor: Реализуй фильтрацию событий по числовому порогу уровня (как в стандартном
+    `logging`).
+  master: Неизвестный уровень события должен безопасно игнорироваться, а регистр не
+    должен мешать фильтрации.
+diagram: DEBUG(10) < INFO(20) < WARNING(30) < ERROR(40) < CRITICAL(50)
+goal:
+  zero: 'Реализуй `filter_by_level(records: list[tuple[str, str]], min_level: str)
+    -> list[str]` — из списка кортежей `(level, message)` верни сообщения с уровнем
+    `>= min_level` в формате `''[LEVEL] message''`.'
+  bachelor: 'Реализуй `filter_by_level(records: list[tuple[str, str]], min_level:
+    str) -> list[str]` — из списка кортежей `(level, message)` верни сообщения с уровнем
+    `>= min_level` в формате `''[LEVEL] message''`.'
+  master: Используй стандартные веса `DEBUG=10, INFO=20, WARNING=30, ERROR=40, CRITICAL=50`
+    и игнорируй неизвестные уровни.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: Log level
+  def: 'Приоритет записи журнала: от `DEBUG` до `CRITICAL`.'
+hints:
+- Создай словарь весов `LEVELS`.
+- Сравни `LEVELS.get(lvl.upper(), 0) >= LEVELS[min_level.upper()]`.
+starter_code: "LEVELS = {\n    'DEBUG': 10,\n    'INFO': 20,\n    'WARNING': 30,\n\
+  \    'ERROR': 40,\n    'CRITICAL': 50,\n}\n\n\ndef filter_by_level(records: list[tuple[str,\
+  \ str]], min_level: str) -> list[str]:\n    # TODO: верни список '[LEVEL] message'\
+  \ с уровнем >= min_level\n    return []\n"
+blocks:
+  simple: Во время разработки тебе нужны подробные `DEBUG`-логи, а в продакшене —
+    только `WARNING` и `ERROR`. Система уровней решает это одним параметром.
+  real_life: Когда сервер падает ночью, именно аккуратные логи с уровнями позволяют
+    восстановить цепочку событий за пару минут.
+  examples: "Пример:\n  LEVELS = {'DEBUG': 10, 'INFO': 20, 'WARNING': 30, 'ERROR':\
+    \ 40, 'CRITICAL': 50}"

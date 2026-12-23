@@ -1,0 +1,49 @@
+id: t2_l13
+number: 29
+tier: 0
+stage: 2
+title: Работа с CSV и TSV
+summary: 'Чтение табличных выгрузок через csv.DictReader и аудит учётных записей.
+  Инструмент: Python csv.'
+xp: 150
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: CSV — это текстовая таблица, где колонки разделены запятыми. `csv.DictReader`
+    превращает каждую строку в удобный словарь по именам заголовков.
+  bachelor: Используй `csv.DictReader` с `io.StringIO` (для строк) или `open(...,
+    newline='')` (для файлов).
+  master: Верни отсортированный список имён неактивных администраторов (без учёта
+    пробелов и регистра `role`).
+diagram: users.csv ---> csv.DictReader ---> [{'user':'root','role':'admin','active':'0'}]
+goal:
+  zero: 'Реализуй `find_inactive_admins(csv_text: str) -> list[str]` — из CSV с колонками
+    `user,role,active` верни отсортированный список `user`, у которых `role == ''admin''`
+    и `active == ''0''`.'
+  bachelor: 'Реализуй `find_inactive_admins(csv_text: str) -> list[str]` — из CSV
+    с колонками `user,role,active` верни отсортированный список `user`, у которых
+    `role == ''admin''` и `active == ''0''`.'
+  master: Обрезай лишние пробелы и сравнивай `role.lower()`.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: CSV
+  def: Comma-Separated Values — текстовый табличный формат данных.
+- term: DictReader
+  def: Класс модуля `csv`, читающий строки таблицы как словари.
+hints:
+- Передай `io.StringIO(csv_text.strip())` в `csv.DictReader`.
+- Проверяй `row['role'].strip().lower() == 'admin' and row['active'].strip() == '0'`.
+starter_code: "import csv\nimport io\n\n\ndef find_inactive_admins(csv_text: str)\
+  \ -> list[str]:\n    # TODO: верни отсортированный список user с role=='admin' и\
+  \ active=='0'\n    return []\n"
+blocks:
+  simple: Выгрузки из Active Directory, SIEM и биллинга почти всегда приходят в CSV.
+    Умение быстро разобрать такую таблицу спасает часы ручной работы.
+  real_life: Перед аудитом безопасности инженер ищет забытые учётки с правами администратора,
+    чтобы вовремя их отключить.
+  examples: "Пример:\n  reader = csv.DictReader(io.StringIO(csv_text))\n  for row\
+    \ in reader: ..."

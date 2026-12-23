@@ -1,0 +1,52 @@
+id: t2_l08
+number: 24
+tier: 0
+stage: 2
+title: Аргументы *args и **kwargs
+summary: 'Гибкие функции с произвольным числом позиционных и именованных параметров.
+  Инструмент: Python.'
+xp: 140
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: '`*args` собирает все лишние позиционные аргументы в кортеж, а `**kwargs`
+    — все лишние именованные аргументы в словарь. Это удобно для логгеров, обёрток
+    и API-клиентов.'
+  bachelor: Используй `*args` и `**kwargs` для создания универсального форматировщика
+    оповещений.
+  master: Ключи из `kwargs` должны быть отсортированы по алфавиту для детерминированного
+    вывода.
+diagram: "format_alert('WARN', 'cpu', 'mem', host='db1', code=503)\n  args=('cpu','mem')\
+  \   kwargs={'host':'db1','code':503}"
+goal:
+  zero: 'Реализуй `format_alert(level: str, *tags: str, **meta) -> str`. Формат: `[LEVEL]
+    tag1,tag2 | key1=val1 key2=val2` (ключи `meta` отсортированы; если `tags` пуст,
+    пиши `none`; если `meta` пуст, не добавляй ` | ...`).'
+  bachelor: 'Реализуй `format_alert(level: str, *tags: str, **meta) -> str`. Формат:
+    `[LEVEL] tag1,tag2 | key1=val1 key2=val2` (ключи `meta` отсортированы; если `tags`
+    пуст, пиши `none`; если `meta` пуст, не добавляй ` | ...`).'
+  master: Обеспечь верхний регистр `level` и детерминированный порядок `meta` через
+    `sorted(meta.items())`.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: '*args'
+  def: Сбор произвольного числа позиционных аргументов в кортеж.
+- term: '**kwargs'
+  def: Сбор произвольного числа именованных аргументов в словарь.
+hints:
+- 'Собери теги: `tag_str = '',''.join(tags) if tags else ''none''`.'
+- 'Если `meta` не пуст: `meta_str = '' ''.join(f''{k}={v}'' for k, v in sorted(meta.items()))`.'
+starter_code: "def format_alert(level: str, *tags: str, **meta) -> str:\n    # TODO:\
+  \ верни строку вида '[WARN] ssh,brute | host=srv1'\n    return ''\n"
+blocks:
+  simple: 'Представь функцию отправки тревоги: сегодня у события есть только `host`,
+    а завтра добавятся `ip`, `port` и `user`. `*args` и `**kwargs` позволяют принимать
+    любые дополнительные детали без переписывания функции.'
+  real_life: В системах мониторинга (SIEM, Prometheus) события имеют разный набор
+    полей — гибкие функции упрощают сборку структурированных алертов.
+  examples: "Пример:\n  format_alert('warn', 'ssh', 'brute', host='srv1', attempts=9)\n\
+    \  # -> '[WARN] ssh,brute | attempts=9 host=srv1'"

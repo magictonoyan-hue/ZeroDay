@@ -1,0 +1,50 @@
+id: t2_l18
+number: 34
+tier: 0
+stage: 2
+title: Декораторы и замыкания
+summary: 'Обёртки для аудита, кэширования и проверки прав доступа. Инструмент: Python
+  decorators.'
+xp: 160
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Декоратор — это функция, которая оборачивает другую функцию и добавляет ей
+    поведение (логирование, подсчёт вызовов, проверку авторизации) без изменения её
+    кода.
+  bachelor: Сохраняй метаданные обёрнутой функции через `@functools.wraps(fn)`.
+  master: Сохраняй счётчик в атрибуте `wrapper.calls` и корректно пробрасывай `*args,
+    **kwargs` и возвращаемое значение.
+diagram: '@count_calls ---> def scan(): ... ---> scan.calls == 2'
+goal:
+  zero: Реализуй декоратор `count_calls(fn)`, который считает количество вызовов функции
+    в атрибуте `wrapped.calls` (начинается с `0`) и возвращает оригинальный результат.
+  bachelor: Реализуй декоратор `count_calls(fn)`, который считает количество вызовов
+    функции в атрибуте `wrapped.calls` (начинается с `0`) и возвращает оригинальный
+    результат.
+  master: Используй `@functools.wraps(fn)`, чтобы сохранить `__name__` оригинальной
+    функции.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: Декоратор
+  def: Функция, принимающая другую функцию и возвращающая её улучшенную обёртку.
+- term: Замыкание (closure)
+  def: Внутренняя функция, запоминающая переменные из внешней области видимости.
+hints:
+- Объяви `wrapper.calls = 0` перед `return wrapper`.
+- Внутри `wrapper` делай `wrapper.calls += 1` и `return fn(*args, **kwargs)`.
+starter_code: "import functools\n\n\ndef count_calls(fn):\n    # TODO: увеличь wrapper.calls\
+  \ на каждом вызове и верни результат fn\n    @functools.wraps(fn)\n    def wrapper(*args,\
+  \ **kwargs):\n        return fn(*args, **kwargs)\n    wrapper.calls = 0\n    return\
+  \ wrapper\n"
+blocks:
+  simple: В веб-фреймворках вроде Flask/FastAPI декораторы `@login_required` и `@rate_limit`
+    защищают целые группы маршрутов одной строкой.
+  real_life: Аудит-декоратор записывает, кто и когда вызвал критическую функцию, даже
+    если саму функцию писал другой разработчик.
+  examples: "Пример:\n  def my_dec(fn):\n      @functools.wraps(fn)\n      def wrapper(*args,\
+    \ **kwargs):\n          return fn(*args, **kwargs)\n      return wrapper"

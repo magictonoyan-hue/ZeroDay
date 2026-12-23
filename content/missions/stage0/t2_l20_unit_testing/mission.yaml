@@ -1,0 +1,45 @@
+id: t2_l20
+number: 36
+tier: 0
+stage: 2
+title: Модульное тестирование (pytest)
+summary: 'Проверка граничных условий и надёжный валидатор паролей. Инструмент: pytest/assert.'
+xp: 160
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Автотесты проверяют твою функцию на десятках примеров за доли секунды. Если
+    ты что-то сломаешь при рефакторинге, тесты сразу предупредят.
+  bachelor: 'Напиши валидатор `is_strong_password(pwd: str) -> bool` и проверь его
+    граничные случаи.'
+  master: Дополнительно проверь отсутствие пробелов и наличие хотя бы одного спецсимвола.
+diagram: is_strong_password('Passw0rd!') ---> [len>=8, upper, lower, digit] ---> True
+goal:
+  zero: 'Реализуй `is_strong_password(pwd: str) -> bool`: длина `>= 8`, есть заглавная
+    буква, строчная буква, цифра и нет пробелов.'
+  bachelor: 'Реализуй `is_strong_password(pwd: str) -> bool`: длина `>= 8`, есть заглавная
+    буква, строчная буква, цифра и нет пробелов.'
+  master: Пустая строка и пароли со всеми требованиями, но с пробелом, должны возвращать
+    `False`.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: Unit test
+  def: Автоматическая проверка одной небольшой функции или класса.
+- term: Edge case
+  def: Граничный случай (пустая строка, 0, максимум, спецсимволы).
+hints:
+- Проверяй условия через `any(c.isupper() for c in pwd)` и т.д.
+- Не забудь `' ' not in pwd`.
+starter_code: "def is_strong_password(pwd: str) -> bool:\n    # TODO: len>=8, upper,\
+  \ lower, digit, без пробелов\n    return False\n"
+blocks:
+  simple: Чтобы быть уверенным в коде безопасности, его проверяют тестами на нормальных,
+    пустых и враждебных входах.
+  real_life: Перед каждым релизом CI запускает сотни unit-тестов (`pytest`), гарантируя,
+    что исправление одной уязвимости не открыло другую.
+  examples: "Пример:\n  assert is_strong_password('Abcdef12') is True\n  assert is_strong_password('weak')\
+    \ is False"

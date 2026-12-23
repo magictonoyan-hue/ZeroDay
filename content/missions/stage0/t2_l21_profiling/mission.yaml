@@ -1,0 +1,46 @@
+id: t2_l21
+number: 37
+tier: 0
+stage: 2
+title: Профилирование и cProfile
+summary: 'Оптимизация поиска дубликатов с O(n²) до O(n). Инструмент: cProfile/timeit.'
+xp: 160
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Если программа тормозит, сначала измерь где именно (`cProfile` или `time.perf_counter()`),
+    а потом оптимизируй. Замена поиска в списке на `set` часто ускоряет код в сотни
+    раз.
+  bachelor: Реализуй `find_duplicates(items)` за линейное время $O(n)$ с помощью двух
+    множеств.
+  master: Верни отсортированный список дубликатов, который быстро обрабатывает 100
+    000 элементов (< 0.2 сек).
+diagram: 'O(n²): 10k -> 100M ops   vs   O(n) with set: 10k -> 10k ops (в 1000x быстрее!)'
+goal:
+  zero: 'Реализуй `find_duplicates(items: list[str]) -> list[str]` — верни отсортированный
+    список значений, которые встречаются в `items` более одного раза (за $O(n)$).'
+  bachelor: 'Реализуй `find_duplicates(items: list[str]) -> list[str]` — верни отсортированный
+    список значений, которые встречаются в `items` более одного раза (за $O(n)$).'
+  master: На 100 000 элементах функция должна укладываться в 0.2 секунды.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: cProfile
+  def: Встроенный профилировщик Python для измерения времени выполнения функций.
+- term: O(n)
+  def: Линейная сложность — время работы растёт пропорционально размеру входа.
+hints:
+- Храни уже встреченные элементы в `seen = set()`.
+- Если элемент уже в `seen`, добавляй его в `dupes = set()`.
+starter_code: "def find_duplicates(items: list[str]) -> list[str]:\n    # TODO: верни\
+  \ отсортированный список дубликатов за O(n)\n    return []\n"
+blocks:
+  simple: В анализе логов наивный вложенный цикл на миллионе строк работает минутами.
+    Правильная структура данных (`set`/`Counter`) делает то же самое за секунду.
+  real_life: Профилирование помогает убрать узкие места в парсерах и защититься от
+    алгоритмических DoS-атак.
+  examples: "Пример:\n  seen, dupes = set(), set()\n  for x in items:\n      if x\
+    \ in seen: dupes.add(x)\n      else: seen.add(x)"

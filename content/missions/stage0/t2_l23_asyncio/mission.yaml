@@ -1,0 +1,48 @@
+id: t2_l23
+number: 39
+tier: 0
+stage: 2
+title: Асинхронность (asyncio)
+summary: 'Параллельный опрос нескольких хостов с asyncio.gather. Инструмент: Python
+  asyncio.'
+xp: 170
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Асинхронность (`async` / `await`) позволяет программе не ждать ответа одного
+    сервера вхолостую, а одновременно опрашивать десятки целей.
+  bachelor: Используй `asyncio.gather()` для параллельного запуска корутин `check_fn(host)`.
+  master: 'Возвращай словарь `{host: result}` для всех переданных хостов.'
+diagram: check(a) || check(b) || check(c) ---> asyncio.gather ---> [res_a, res_b,
+  res_c]
+goal:
+  zero: 'Реализуй `async def check_all(hosts: list[str], check_fn) -> dict`, которая
+    параллельно (через `asyncio.gather`) вызывает `check_fn(h)` и возвращает словарь
+    `{h: result}`.'
+  bachelor: 'Реализуй `async def check_all(hosts: list[str], check_fn) -> dict`, которая
+    параллельно (через `asyncio.gather`) вызывает `check_fn(h)` и возвращает словарь
+    `{h: result}`.'
+  master: Убедись, что корутины действительно запускаются через `asyncio.gather`,
+    а не строго по одной.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: async / await
+  def: Синтаксис кооперативной многозадачности в Python.
+- term: asyncio.gather
+  def: Запускает несколько корутин конкурентно и собирает их результаты.
+hints:
+- Сделай `results = await asyncio.gather(*(check_fn(h) for h in hosts))`.
+- Верни `dict(zip(hosts, results))`.
+starter_code: "import asyncio\n\n\nasync def check_all(hosts: list[str], check_fn)\
+  \ -> dict:\n    # TODO: параллельно вызови check_fn(h) через asyncio.gather\n  \
+  \  return {}\n"
+blocks:
+  simple: Если проверять 100 сайтов по очереди по 0.5 сек — уйдёт 50 секунд. С `asyncio.gather`
+    все 100 ответов придут примерно за 0.5 секунды.
+  real_life: Асинхронные сканеры портов, HTTP-чекеры и сборщики телеметрии написаны
+    на `asyncio`, чтобы эффективно работать с сетью.
+  examples: "Пример:\n  results = await asyncio.gather(*(check_fn(h) for h in hosts))"

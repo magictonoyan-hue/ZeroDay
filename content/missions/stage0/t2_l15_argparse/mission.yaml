@@ -1,0 +1,49 @@
+id: t2_l15
+number: 31
+tier: 0
+stage: 2
+title: Консольные утилиты (argparse)
+summary: 'Разбор флагов командной строки --host, --port и --verbose. Инструмент: Python
+  argparse.'
+xp: 150
+kind: code
+language: python
+target_file: solution.py
+theory:
+  zero: Модуль `argparse` превращает твой скрипт в настоящую консольную утилиту с
+    флагами (`--host`, `-p`, `--verbose`) и автоматической справкой `--help`.
+  bachelor: Сконфигурируй `ArgumentParser` для флагов `--host`, `-p/--port` (`int`,
+    default `443`) и `-v/--verbose` (`store_true`).
+  master: 'Функция `parse_cli(argv)` должна возвращать словарь `{''host'': ..., ''port'':
+    ..., ''verbose'': ...}`.'
+diagram: '[''--host'', ''127.0.0.1'', ''-p'', ''8080'', ''-v''] ---> Namespace(host=''127.0.0.1'',
+  port=8080, verbose=True)'
+goal:
+  zero: 'Реализуй `parse_cli(argv: list[str]) -> dict` с помощью `argparse.ArgumentParser`:
+    обязательный `--host`, необязательный `-p/--port` (int, по умолчанию `443`) и
+    флаг `-v/--verbose` (bool).'
+  bachelor: 'Реализуй `parse_cli(argv: list[str]) -> dict` с помощью `argparse.ArgumentParser`:
+    обязательный `--host`, необязательный `-p/--port` (int, по умолчанию `443`) и
+    флаг `-v/--verbose` (bool).'
+  master: Возвращай ровно ключи `host`, `port`, `verbose`.
+checklist:
+- Изучить теорию и пример
+- Дописать решение в solution.py
+- Нажать RUN и затем ПРОВЕРИТЬ (verify.py)
+glossary:
+- term: CLI
+  def: Command-Line Interface — интерфейс командной строки.
+- term: argparse
+  def: Стандартный модуль Python для разбора аргументов и флагов.
+hints:
+- Добавь `parser.add_argument('-p', '--port', type=int, default=443)`.
+- Для флага используй `action='store_true'`.
+starter_code: "import argparse\n\n\ndef parse_cli(argv: list[str]) -> dict:\n    #\
+  \ TODO: настрой ArgumentParser (--host, -p/--port, -v/--verbose)\n    return {}\n"
+blocks:
+  simple: Любой инструмент кибербезопасности (`nmap`, `sqlmap`, твои собственные сканеры)
+    принимает настройки через флаги командной строки.
+  real_life: Когда ты сохраняешь скрипт в `~/my_toolkit/`, `argparse` позволяет запускать
+    его для разных целей без правки исходного кода.
+  examples: "Пример:\n  parser = argparse.ArgumentParser()\n  parser.add_argument('--host',\
+    \ required=True)\n  ns = parser.parse_args(argv)"
