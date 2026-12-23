@@ -1,4 +1,4 @@
-"""Crossfade MusicEngine for ZERO-DAY PROTOCOL (5 royalty-free tracks + auto Red Alert switch)."""
+"""Crossfade MusicEngine for ZERO-DAY PROTOCOL (8 royalty-free tracks + auto Red Alert switch)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,6 +12,9 @@ TRACKS = [
     ("3", "Old-School Boom-Bap (Rap)", "03_old_school_rap.wav"),
     ("4", "Deep Focus (Cyber Ambient)", "04_deep_focus.wav"),
     ("5", "Red Alert (Live Attack)", "05_red_alert.wav"),
+    ("6", "Neon Drift (Night Drive)", "06_neon_drift.wav"),
+    ("7", "Street Cypher (Boom-Bap #2)", "07_street_cypher.wav"),
+    ("8", "Rooftop Chill (Midnight Pads)", "08_rooftop_chill.wav"),
 ]
 
 
@@ -44,7 +47,10 @@ class MusicEngine:
         return title
 
     def next_track(self) -> str:
-        return self.play_track((self.current_idx + 1) % 4)
+        nxt = (self.current_idx + 1) % len(TRACKS)
+        if nxt == 4:
+            nxt = 5  # Skip Red Alert in normal rotation
+        return self.play_track(nxt)
 
     def enter_alert(self) -> str:
         if self.current_idx != 4:
@@ -77,5 +83,5 @@ class MusicEngine:
         for i, (tid, title, _) in enumerate(TRACKS):
             mark = "►" if (i == self.current_idx and self.playing) else " "
             lines.append(f"  {mark} [{tid}] {title}")
-        lines.append("Cmds: music 1..5 | music next | music vol 0..100 | music off")
+        lines.append("Cmds: music 1..8 | music next | music vol 0..100 | music off")
         return lines

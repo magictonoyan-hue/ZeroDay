@@ -1,5 +1,5 @@
 """Pure-Python cross-platform POSIX shell emulator with REAL pipelines (|), redirects (> / >>),
-and core Unix utilities: grep, wc, head, tail, sort, uniq, cut, awk, sed, sha256sum, diff."""
+command substitution $(...), for-loops, xargs, and core Unix utilities."""
 from __future__ import annotations
 
 import difflib
@@ -264,6 +264,38 @@ def _run_stage(raw: str, cwd: Path, sandbox_root: Path, stdin_lines: list[str] |
                         os.chmod(fp, int(mode_s, 8))
                 else:
                     out = [f"chmod: {fname}: No such file or directory"]
+        elif head == "xargs":
+            data = stdin_lines or []
+            tokens = [tok for ln in data for tok in ln.split()]
+            n_per = None
+            replace_tok = None
+            cmd_parts: list[str] = []
+            i = 0
+            while i < len(args):
+                if args[i] == "-n" and i + 1 < len(args) and args[i + 1].isdigit():
+                    n_per = max(1, int(args[i + 1])); i += 2; continue
+                if args[i] == "-I" and i + 1 < len(args):
+                    replace_tok = args[i + 1]; i += 2; continue
+                cmd_parts = args[i:]
+                break
+            if not cmd_parts:
+                cmd_parts = ["echo"]
+            if replace_tok is not None:
+                for ln in data:
+                    if not ln.strip():
+                        continue
+                    sub_cmd = " ".join(shlex.quote(p.replace(replace_tok, ln.strip())) for p in cmd_parts)
+                    new_cwd, sub_out = _run_stage(sub_cmd, new_cwd, sandbox_root, None)
+                    out.extend(sub_out)
+            elif n_per is not None:
+                for k in range(0, len(tokens), n_per):
+                    chunk = tokens[k:k + n_per]
+                    sub_cmd = " ".join([shlex.quote(p) for p in cmd_parts] + [shlex.quote(t) for t in chunk])
+                    new_cwd, sub_out = _run_stage(sub_cmd, new_cwd, sandbox_root, None)
+                    out.extend(sub_out)
+            elif tokens:
+                sub_cmd = " ".join([shlex.quote(p) for p in cmd_parts] + [shlex.quote(t) for t in tokens])
+                new_cwd, out = _run_stage(sub_cmd, new_cwd, sandbox_root, None)
         elif head in ("python3", "python"):
             proc = subprocess.run([sys.executable, *args], cwd=str(cwd), capture_output=True, text=True, timeout=8)
             txt = (proc.stdout + proc.stderr).strip()
@@ -276,11 +308,62 @@ def _run_stage(raw: str, cwd: Path, sandbox_root: Path, stdin_lines: list[str] |
     return new_cwd, out
 
 
-def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path) -> tuple[Path, list[str]]:
-    """Execute POSIX commands with real pipelines (`|`) and redirection (`>` / `>>`) inside sandbox_root."""
+def _expand_substitutions(raw: str, cwd: Path, sandbox_root: Path, depth: int = 0) -> str:
+    """Recursively expand $(cmd) command substitutions safely inside sandbox_root."""
+    if depth > 4 or "$(" not in raw:
+        return raw
+    out = []
+    i = 0
+    while i < len(raw):
+        if raw[i] == "$" and i + 1 < len(raw) and raw[i + 1] == "(":
+            # Match balanced parentheses
+            j = i + 2
+            lvl = 1
+            while j < len(raw) and lvl > 0:
+                if raw[j] == "(":
+                    lvl += 1
+                elif raw[j] == ")":
+                    lvl -= 1
+                j += 1
+            if lvl == 0:
+                inner = raw[i + 2:j - 1]
+                _, inner_out = run_emu_command(inner, cwd, sandbox_root, _depth=depth + 1)
+                out.append(" ".join(inner_out))
+                i = j
+                continue
+        out.append(raw[i])
+        i += 1
+    return "".join(out)
+
+
+def run_emu_command(cmd: str, cwd: Path, sandbox_root: Path, _depth: int = 0) -> tuple[Path, list[str]]:
+    """Execute POSIX commands with pipelines (`|`), redirects (`>`/`>>`), `$(...)`, `for`-loops, and `xargs`."""
     raw = cmd.strip()
     if not raw:
         return cwd, []
+
+    # Support `for VAR in items; do body; done`
+    m_for = re.match(r"^for\s+([A-Za-z_][A-Za-z0-9_]*)\s+in\s+(.+?);\s*do\s+(.+?);\s*done\s*$", raw)
+    if m_for:
+        var_name, items_raw, body = m_for.groups()
+        items_exp = _expand_substitutions(items_raw, cwd, sandbox_root, _depth)
+        items: list[str] = []
+        for tok in shlex.split(items_exp, posix=True):
+            if any(ch in tok for ch in ("*", "?", "[")):
+                matches = sorted(p.name for p in cwd.glob(tok))
+                items.extend(matches if matches else [tok])
+            else:
+                items.append(tok)
+        all_out: list[str] = []
+        cur_cwd = cwd
+        for val in items[:64]:
+            sub_body = body.replace(f"${{{var_name}}}", val).replace(f"${var_name}", val)
+            cur_cwd, sub_out = run_emu_command(sub_body, cur_cwd, sandbox_root, _depth=_depth + 1)
+            all_out.extend(sub_out)
+        return cur_cwd, all_out
+
+    # Expand $(...) command substitutions
+    raw = _expand_substitutions(raw, cwd, sandbox_root, _depth)
 
     redir_mode: str | None = None
     redir_target: Path | None = None

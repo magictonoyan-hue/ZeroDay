@@ -174,6 +174,88 @@ def gen_red_alert() -> list[float]:
     return out
 
 
+def gen_neon_drift() -> list[float]:
+    """108 BPM night-drive synthwave cruiser for Neo-District street roaming."""
+    rng = random.Random(208)
+    beat = 60.0 / 108.0
+    dur = beat * 16
+    n = int(SR * dur)
+    bass_seq = [40, 40, 43, 40, 45, 45, 43, 47]
+    lead_seq = [64, 67, 71, 74, 71, 67, 69, 64]
+    out = []
+    for i in range(n):
+        t = i / SR
+        bi = int(t / (beat * 2)) % len(bass_seq)
+        bt = t % (beat * 0.5)
+        bf = _hz(bass_seq[bi])
+        bass = (math.sin(2 * math.pi * bf * t) + 0.4 * math.sin(4 * math.pi * bf * t)) * math.exp(-bt * 4.8) * 0.28
+        li = int(t / beat) % len(lead_seq)
+        lt = t % beat
+        lead = math.sin(2 * math.pi * _hz(lead_seq[li]) * t) * math.exp(-lt * 3.2) * 0.14
+        k = _kick(t % beat) * 0.48
+        sn = _snare((t - beat) % (beat * 2), rng) * 0.32 if t > beat else 0.0
+        ht = _hat(t % (beat * 0.5), rng) * 0.65
+        out.append(bass + lead + k + sn + ht)
+    return out
+
+
+def gen_street_cypher() -> list[float]:
+    """94 BPM dark underground boom-bap hip-hop beat #2 (heavy sub + swung hats + eerie bell)."""
+    rng = random.Random(940)
+    beat = 60.0 / 94.0
+    dur = beat * 16
+    n = int(SR * dur)
+    bass_notes = [38, 38, 41, 38, 36, 36, 38, 40]
+    bells = [62, 65, 69, 64, 60, 62, 67, 64]
+    out = []
+    for i in range(n):
+        t = i / SR
+        bar_pos = t % (beat * 4)
+        k = 0.0
+        for kp in (0.0, beat * 1.25, beat * 2.5, beat * 3.75):
+            dt = bar_pos - kp
+            if 0.0 <= dt < 0.26:
+                k += _kick(dt) * 0.68
+        sn = 0.0
+        for sp in (beat * 1.0, beat * 3.0):
+            dt = bar_pos - sp
+            if 0.0 <= dt < 0.18:
+                sn += _snare(dt, rng) * 0.58
+        step = int(t / (beat * 0.5))
+        swing = 0.026 if (step % 2 == 1) else 0.0
+        dt_h = (t % (beat * 0.5)) - swing
+        ht = _hat(dt_h, rng) * 0.9 if (0.0 <= dt_h < 0.05) else 0.0
+        bi = int(t / (beat * 2)) % len(bass_notes)
+        b_t = t % (beat * 2)
+        bf = _hz(bass_notes[bi])
+        bass = math.tanh(math.sin(2 * math.pi * bf * t) * 1.6) * math.exp(-b_t * 2.1) * 0.34
+        bell_t = t % (beat * 2)
+        bell = math.sin(2 * math.pi * _hz(bells[bi]) * t) * math.exp(-bell_t * 4.5) * 0.10
+        out.append(k + sn + ht + bass + bell)
+    return out
+
+
+def gen_rooftop_chill() -> list[float]:
+    """72 BPM dreamy midnight rooftop ambient pads + soft pulse."""
+    beat = 60.0 / 72.0
+    dur = beat * 16
+    n = int(SR * dur)
+    chords = [(50, 53, 57, 60), (48, 52, 55, 59), (45, 48, 52, 55), (43, 47, 50, 53)]
+    out = []
+    for i in range(n):
+        t = i / SR
+        ci = int(t / (beat * 4)) % len(chords)
+        ct = t % (beat * 4)
+        sw = math.sin(math.pi * min(1.0, ct / (beat * 4)))
+        pad = sum(math.sin(2 * math.pi * _hz(m) * t) for m in chords[ci]) * 0.075 * (0.45 + 0.55 * sw)
+        sub = math.sin(2 * math.pi * _hz(chords[ci][0] - 12) * t) * 0.16
+        arp_t = t % (beat * 1.0)
+        ai = int(t / beat) % 4
+        chime = math.sin(2 * math.pi * _hz(chords[ci][ai] + 12) * t) * math.exp(-arp_t * 2.8) * 0.09
+        out.append(pad + sub + chime)
+    return out
+
+
 def main():
     tracks = [
         ("01_terminal_rain.wav", gen_synthwave),
@@ -181,6 +263,9 @@ def main():
         ("03_old_school_rap.wav", gen_old_school_rap),
         ("04_deep_focus.wav", gen_deep_focus),
         ("05_red_alert.wav", gen_red_alert),
+        ("06_neon_drift.wav", gen_neon_drift),
+        ("07_street_cypher.wav", gen_street_cypher),
+        ("08_rooftop_chill.wav", gen_rooftop_chill),
     ]
     for fname, fn in tracks:
         p = OUT_DIR / fname
