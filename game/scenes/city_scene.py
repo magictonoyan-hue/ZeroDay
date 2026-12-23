@@ -200,7 +200,8 @@ class CityScene:
         for e in self._enemies.values():
             e["aggro"] = False
             e["windup"] = 0.0
-        self._say("Иди вправо за край экрана -> CYBER PLAZA и BLACK DOCKS!", 4.5)
+        self.bubble = ""
+        self.bubble_t = 0.0
 
     def _switch_district(self, new_d: int, enter_from: str) -> None:
         self.district = max(0, min(len(DISTRICT_NAMES) - 1, new_d))
@@ -930,12 +931,15 @@ class CityScene:
         pygame.draw.circle(target, PALETTE["green"], (mm.x + int(self.px / VIRTUAL_W * mm.w), mm.y + 24 + int((self.py - self.MIN_Y) / max(1, self.MAX_Y - self.MIN_Y) * 34)), 4)
 
         if self.bubble and not self.modal:
-            f = get_font(12, bold=True)
-            bw = min(760, f.size(self.bubble)[0] + 28)
-            bx = VIRTUAL_W // 2 - bw // 2
-            pygame.draw.rect(target, (10, 16, 26), (bx, 20, bw, 32), border_radius=8)
-            pygame.draw.rect(target, PALETTE["cyan"], (bx, 20, bw, 32), 1, border_radius=8)
-            target.blit(f.render(self.bubble, True, PALETTE["text"]), (bx + 14, 28))
+            # Clean borderless GTA-style subtitle at bottom-left with soft shadow (no box!)
+            f = get_font(13, bold=True)
+            alpha = min(255, int(self.bubble_t * 255 * 1.6))
+            sh = f.render(self.bubble, True, (0, 0, 0))
+            tx = f.render(self.bubble, True, PALETTE["text"])
+            sh.set_alpha(alpha)
+            tx.set_alpha(alpha)
+            target.blit(sh, (25, VIRTUAL_H - 31))
+            target.blit(tx, (24, VIRTUAL_H - 32))
 
         if self.modal:
             self._draw_modal(target)
