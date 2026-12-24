@@ -148,7 +148,7 @@ class DesktopScene:
 
         # Windows (z-order: last element is topmost/focused)
         self.windows: list[GameWindow] = [
-            GameWindow("missions", "Missions · All 15 Stages (271)", "Missions", pygame.Rect(146, 26, 780, 590)),
+            GameWindow("missions", "Missions · All 16 Stages (283)", "Missions", pygame.Rect(146, 26, 780, 590)),
             GameWindow("files", "Files · ~/lab", "Files", pygame.Rect(174, 48, 540, 470)),
             GameWindow("editor", "Editor", "Editor", pygame.Rect(126, 20, 696, 628)),
             GameWindow("browser", "Browser · Local Lab", "Browser", pygame.Rect(210, 44, 680, 490)),
@@ -189,8 +189,8 @@ class DesktopScene:
         # Terminal state
         self.cwd: Path = (engine.active_workspace or Path.cwd()).resolve()
         self.term_lines: list[str] = [
-            f"ATX-OS v2.5 (271 missions · diff: {self.difficulty})",
-            "Try: missions | start 01 | start 254 | exam 6 | dirty auth | career | tools",
+            f"ATX-OS v9.0 (283 missions · diff: {self.difficulty})",
+            "Try: basics | blitz | missions | start 01 | netscan | tools | music",
             "",
         ]
         self.term_input = ""
@@ -241,7 +241,7 @@ class DesktopScene:
         self.palette_query = ""
         self.remote_host = None
         self.palette_actions = [
-            ("Open Missions (271)", lambda: self._focus_win(self._get_win("missions"))),
+            ("Open Missions (283)", lambda: self._focus_win(self._get_win("missions"))),
             ("Open Terminal", lambda: self._focus_win(self._get_win("terminal"))),
             ("Open Code Editor", lambda: self._focus_win(self._get_win("editor"))),
             ("Open Files", lambda: self._focus_win(self._get_win("files"))),
@@ -1656,7 +1656,10 @@ class DesktopScene:
         draw_resize_grip(surf, w.rect, focused)
 
     def _draw_files(self, surf: pygame.Surface, b: pygame.Rect) -> None:
-        surf.blit(get_font(12, bold=True).render(f"Path: {self.cwd}", True, PALETTE["cyan"]), (b.x + 14, b.y + 12))
+        p_str = str(self.cwd)
+        if len(p_str) > 52:
+            p_str = "…" + p_str[-51:]
+        surf.blit(get_font(12, bold=True).render(f"Path: {p_str}", True, PALETTE["cyan"]), (b.x + 14, b.y + 12))
         pygame.draw.line(surf, PALETTE["border"], (b.x, b.y + 38), (b.right, b.y + 38))
         f13 = get_font(13)
         surf.blit(f13.render("[UP]   ..", True, PALETTE["cyan"]), (b.x + 14, b.y + 46))

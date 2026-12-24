@@ -378,6 +378,6 @@ def build_desktop_wallpaper(w: int = VIRTUAL_W, h: int = VIRTUAL_H) -> pygame.Su
     # Sleek watermark emblem bottom-right
     wm = get_font(58, bold=True).render("ATX-OS", True, (18, 34, 52))
     surf.blit(wm, (w - 252, h - 126))
-    sub = get_font(12, bold=True).render("ZERO-DAY PROTOCOL  //  KERNEL v2.2", True, (28, 52, 74))
+    sub = get_font(12, bold=True).render("ZERO-DAY PROTOCOL  //  KERNEL v9.0", True, (28, 52, 74))
     surf.blit(sub, (w - 250, h - 66))
     return surf

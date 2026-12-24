@@ -94,7 +94,7 @@ class TitleScene:
         for b in (self.btn_continue, self.btn_new, self.btn_endless, self.btn_lang):
             b.draw(surf)
 
-        v_surf = get_font(12, bold=True).render("NATIVE HD 1280×720  ·  257 LESSONS  ·  OFFLINE RAG", True, PALETTE["dim"])
+        v_surf = get_font(12, bold=True).render("NATIVE HD 1280×720  ·  283 MISSIONS  ·  OFFLINE RAG", True, PALETTE["dim"])
         surf.blit(v_surf, (24, VIRTUAL_H - 28))
-        r_surf = get_font(12, bold=True).render("BUILD v2.2", True, PALETTE["dim"])
+        r_surf = get_font(12, bold=True).render("BUILD v9.0", True, PALETTE["dim"])
         surf.blit(r_surf, (VIRTUAL_W - 102, VIRTUAL_H - 28))
