@@ -276,19 +276,58 @@ EXPLAIN: dict[str, list[str]] = {
 
 def format_basics() -> list[str]:
     return [
-        "=== ШПАРГАЛКА С НУЛЯ (для полного новичка) ===",
-        "Формула команды:   КОМАНДА  -ФЛАГ  АРГУМЕНТ",
-        "Пример:            grep     -i     error auth.log",
-        "Файлы:   ls | cd | pwd | cat | echo | mkdir | touch | rm | cp | mv | find",
-        "Текст:   grep | wc -l | head | tail | sort | uniq -c | cut | awk | sed",
-        "Символы: / (папки) | . (здесь) | .. (назад) | ~ (дом) | * (всё)",
-        '         " " (фраза) | \' \' (буквально) | | (труба) | > / >> / < (файлы)',
-        "         $(...) (подстановка) | for..do..done | xargs | && | ; | 2>&1",
-        "Флаги:   -n (число) | -c (счёт) | -r (обратно) | -i (регистр) | -v (кроме)",
-        "Клавиши: Tab (дополнить) | ↑/↓ (история) | Ctrl+L (очистка) | Ctrl+K (меню)",
-        "Разобрать ЛЮБОЕ слово:  explain cat  |  explain >  |  explain -n",
-        "Полный список тем:      explain list",
+        "=== 5 ГЛАВНЫХ ВЕЩЕЙ (для старта с нуля) ===",
+        "  ls         — показать файлы в папке",
+        "  cat файл   — прочитать, что внутри файла",
+        "  grep слово — найти строки с нужным словом (как Ctrl+F)",
+        "  echo текст — просто напечатать текст",
+        "  >  /  >>   — записать в файл (перезаписать / дописать)",
+        "  |          — передать результат одной команды в следующую",
+        "Хочешь подробнее? Напиши:  explain cat   (или  explain > )",
+        "Все 80 тем сразу:          explain list",
     ]
+
+
+def explain_command_line(cmd: str) -> list[tuple[str, str]]:
+    """Return short (token, plain-Russian meaning) pairs for every known command/flag in a command line."""
+    import shlex
+    if not cmd:
+        return []
+    try:
+        toks = shlex.split(cmd, posix=True)
+    except ValueError:
+        toks = cmd.split()
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    head = toks[0].lower() if toks else ""
+    short_overrides = {
+        ("ls", "-l"): "подробный список (права, размер, дата)",
+        ("ls", "-la"): "подробный список + скрытые файлы",
+        ("wc", "-l"): "посчитать только количество строк",
+        ("grep", "-i"): "не важно Большие/маленькие буквы",
+        ("grep", "-c"): "только посчитать кол-во совпадений",
+        ("grep", "-v"): "всё, КРОМЕ указанного слова",
+        ("sort", "-n"): "сортировать как числа (2 < 10)",
+        ("sort", "-r"): "в обратном порядке (Я→А)",
+        ("uniq", "-c"): "посчитать повторения строк",
+        ("head", "-n"): "показать первые N строк",
+        ("tail", "-n"): "показать последние N строк",
+        ("rm", "-r"): "удалить папку со всем внутри",
+        ("chmod", "+x"): "разрешить запуск как программы",
+    }
+    for tok in toks:
+        tl = tok.lower()
+        if tl in seen:
+            continue
+        if (head, tl) in short_overrides:
+            seen.add(tl)
+            out.append((tok, short_overrides[(head, tl)]))
+        elif tl in EXPLAIN:
+            seen.add(tl)
+            first = EXPLAIN[tl][0]
+            meaning = first.split("—", 1)[1].strip() if "—" in first else first
+            out.append((tok, meaning.strip(" .«»\"")))
+    return out[:4]
 
 
 def explain_topic(topic: str) -> list[str]:

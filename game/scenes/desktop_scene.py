@@ -1511,11 +1511,13 @@ class DesktopScene:
             pygame.draw.rect(surf, PALETTE["term_bg"], b)
             ft = get_font(14)
             for i, ln in enumerate(self.term_lines):
-                col = PALETTE["green"]
-                if ln.startswith("==="):
+                col = PALETTE["text"]
+                if ln.startswith("===") or ln.startswith("Вопрос"):
                     col = PALETTE["amber"]
-                elif ln.startswith("[FAIL]") or "error" in ln.lower() or "not found" in ln.lower():
+                elif ln.startswith("[FAIL]") or ln.startswith("✗") or "not found" in ln.lower() or ln.startswith("Traceback"):
                     col = PALETTE["red"]
+                elif ln.startswith("✓") or ln.startswith("[PASS]"):
+                    col = PALETTE["green"]
                 elif ln.startswith("atx@"):
                     col = PALETTE["cyan"]
                 surf.blit(ft.render(ln, True, col), (b.x + 14, b.y + 12 + i * 22))
@@ -1746,6 +1748,19 @@ class DesktopScene:
                 for ln in wrap_text(ht, get_font(13), b.w - 36)[:4]:
                     surf.blit(get_font(13).render(ln, True, PALETTE["text"]), (b.x + 18, hy))
                     hy += 20
+            elif cmd:
+                from app.core.basics_ru import explain_command_line
+                pairs = explain_command_line(cmd)
+                if pairs:
+                    eb = pygame.Rect(b.x + 14, hr.bottom + 10, b.w - 28, 28 + len(pairs) * 21)
+                    pygame.draw.rect(surf, (11, 18, 28), eb, border_radius=6)
+                    pygame.draw.rect(surf, PALETTE["border"], eb, 1, border_radius=6)
+                    surf.blit(get_font(11, bold=True).render("РАЗБОР КОМАНД ЭТОГО ШАГА:", True, PALETTE["cyan"]), (eb.x + 12, eb.y + 6))
+                    for i, (tok, mean) in enumerate(pairs):
+                        ey = eb.y + 24 + i * 21
+                        surf.blit(get_font(12, bold=True).render(tok, True, PALETTE["amber"]), (eb.x + 12, ey))
+                        tx_x = eb.x + 16 + max(58, get_font(12, bold=True).size(tok)[0] + 6)
+                        surf.blit(get_font(12).render(f"— {mean[:40]}", True, PALETTE["text"]), (tx_x, ey))
 
             for r, lbl, acc in (
                 (pygame.Rect(b.x + 18, b.bottom - 52, 74, 36), "←", PALETTE["muted"]),
