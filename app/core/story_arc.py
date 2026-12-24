@@ -164,20 +164,41 @@ def get_story_state(db) -> tuple[int, list[str]]:
     return min(ch, len(CHAPTERS) - 1), choices
 
 
+def get_completed_count(db) -> int:
+    try:
+        return len(db.get_completed_modules())
+    except Exception:
+        return 0
+
+
+def is_chapter_unlocked(db, ch_idx: int) -> tuple[bool, int]:
+    """Chapter 1 (idx 0) is open from start; each next chapter requires +1 real completed mission."""
+    done = get_completed_count(db)
+    need = max(0, ch_idx)
+    return done >= need, max(0, need - done)
+
+
 def format_story_mail(db) -> list[str]:
     ch_idx, choices = get_story_state(db)
     c = CHAPTERS[ch_idx]
     rep = get_reputation(db)
     done_all = len(choices) >= len(CHAPTERS)
+    unlocked, left = is_chapter_unlocked(db, ch_idx)
     lines = [
-        f"=== ATX-MAIL · ACT {c.act} · CH {ch_idx + 1}/{len(CHAPTERS)} {'[DONE]' if done_all else '[NEW]'} ===",
+        f"=== ATX-MAIL · ACT {c.act} · CH {ch_idx + 1}/{len(CHAPTERS)} {'[DONE]' if done_all else ('[LOCKED]' if not unlocked else '[NEW]')} ===",
         f"From: {c.sender}  |  {c.subject}  (REP V:{rep['vex']} K:{rep['kira']} G:{rep['ghost']})",
-        f"  {c.body[:64]}",
     ]
-    if not done_all:
-        lines.extend([f"  [1] {c.choice1}", f"  [2] {c.choice2}", "Reply: story choose 1  or  story choose 2"])
-    else:
+    if done_all:
         lines.append(get_ending(db))
+    elif not unlocked:
+        lines.append(f"  🔒 Закрыто: пройди ещё {left} миссию (missions -> start 01 -> verify)!")
+    else:
+        lines.extend([
+            f"  {c.body[:64]}",
+            f"  [1] {c.choice1}",
+            f"  [2] {c.choice2}",
+            "Reply: story choose 1  or  story choose 2",
+        ])
     return lines
 
 
@@ -185,6 +206,9 @@ def make_story_choice(db, choice_num: int) -> tuple[bool, str, int, int]:
     ch_idx, choices = get_story_state(db)
     if len(choices) >= len(CHAPTERS):
         return False, get_ending(db), 0, 0
+    unlocked, left = is_chapter_unlocked(db, ch_idx)
+    if not unlocked:
+        return False, f"Закрыто! Пройди ещё {left} миссию в терминале (missions -> start 01 -> verify).", 0, 0
     c = CHAPTERS[ch_idx]
     reply = c.res1 if choice_num == 1 else c.res2
     who, pts = c.rep1 if choice_num == 1 else c.rep2

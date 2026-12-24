@@ -477,11 +477,22 @@ class DesktopScene:
             return
         if low == "help":
             self.term_lines.extend([
-                "Missions: missions | start <1..271|id> | hint | verify | notes",
+                "С НУЛЯ:   basics | explain <слово>  (cat, grep, echo, >, \", -n, |...)",
+                "Missions: missions | start <1..283|id> | hint | verify | notes",
                 "Story/Net: story | story choose 1/2 | netscan | ssh <host> | exit",
                 "Shop/Pro: shop | buy <id> | outfit <color> | exam [1-13] | career",
-                "20/30:    attack | block <ip> | ask <q> | export | stats | daily | Ctrl+K",
+                "More:     attack | block <ip> | ask <q> | export | music | Ctrl+K",
             ])
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low in ("basics", "abc", "шпаргалка"):
+            from app.core.basics_ru import format_basics
+            self.term_lines.extend(format_basics())
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("explain "):
+            from app.core.basics_ru import explain_topic
+            self.term_lines.extend(explain_topic(cmd[8:].strip()))
             self.term_lines = self.term_lines[-24:]
             return
         if low in ("story", "mail"):
@@ -1275,37 +1286,10 @@ class DesktopScene:
                             self.toast_text = f"{msg} (+{dxp} XP, +{crb} CR)"
                             self.toast_timer = 3.5
                             self.engine.sfx.play("level_up")
-                        return
-        elif w.app_id == "shop":
-            owned = get_owned_items(self.engine.db)
-            for i, it in enumerate(SHOP_ITEMS):
-                btn_r = pygame.Rect(b.right - 134, b.y + 56 + i * 56, 114, 34)
-                if btn_r.collidepoint(mpos):
-                    if it.id in owned:
-                        if it.id.startswith("hoodie_"):
-                            col = it.id.split("_", 1)[1]
-                            self.engine.db.set_setting("outfit", col)
-                            self.toast_text = f"Outfit changed to {col}!"
-                            self.toast_timer = 2.5
-                    else:
-                        ok, msg = buy_item(self.engine.db, it.id)
-                        self.toast_text = msg
-                        self.toast_timer = 3.0
-                        self.engine.sfx.play("level_up" if ok else "error")
-                    return
-        elif w.app_id == "mail":
-            ch_idx, choices = get_story_state(self.engine.db)
-            if len(choices) < len(STORY_CHAPTERS):
-                for num, y_off in ((1, 210), (2, 260)):
-                    cr = pygame.Rect(b.x + 20, b.y + y_off, b.w - 40, 38)
-                    if cr.collidepoint(mpos):
-                        ok, msg, xpb, crb = make_story_choice(self.engine.db, num)
-                        if ok:
-                            dxp = self._award_xp("story_ch", xpb)
-                            self.engine.db.add_credits(crb)
-                            self.toast_text = f"{msg} (+{dxp} XP, +{crb} CR)"
+                        else:
+                            self.toast_text = msg
                             self.toast_timer = 3.5
-                            self.engine.sfx.play("level_up")
+                            self.engine.sfx.play("error")
                         return
         elif w.app_id == "editor":
             if pygame.Rect(b.right - 92, b.y + 6, 80, 24).collidepoint(mpos):
@@ -1651,23 +1635,30 @@ class DesktopScene:
                 draw_game_button(surf, btn_r, f"Buy {it.cost_cr} CR", PALETTE["amber"] if can else PALETTE["dim"], hovered=btn_r.collidepoint(mpos) and can, primary=can, font_size=11)
 
     def _draw_mail(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
+        from app.core.story_arc import is_chapter_unlocked
         ch_idx, choices = get_story_state(self.engine.db)
         c = STORY_CHAPTERS[ch_idx]
         done_all = len(choices) >= len(STORY_CHAPTERS)
+        unlocked, left = is_chapter_unlocked(self.engine.db, ch_idx)
         surf.blit(get_font(14, bold=True).render(f"CHAPTER {ch_idx + 1}/{len(STORY_CHAPTERS)}  ·  From: {c.sender}", True, PALETTE["cyan"]), (b.x + 20, b.y + 18))
-        surf.blit(get_font(16, bold=True).render(c.subject, True, PALETTE["green"]), (b.x + 20, b.y + 46))
+        surf.blit(get_font(16, bold=True).render(c.subject if unlocked or done_all else "🔒 Следующее письмо закрыто", True, PALETTE["green"] if unlocked or done_all else PALETTE["amber"]), (b.x + 20, b.y + 46))
         pygame.draw.line(surf, PALETTE["border"], (b.x + 20, b.y + 78), (b.right - 20, b.y + 78))
+        if done_all:
+            surf.blit(get_font(14, bold=True).render("✓ PROTOCOL: ZERO story complete!", True, PALETTE["green"]), (b.x + 20, b.y + 120))
+            return
+        if not unlocked:
+            surf.blit(get_font(14, bold=True).render(f"Чтобы открыть главу {ch_idx + 1}, пройди ещё {left} миссию(й).", True, PALETTE["amber"]), (b.x + 20, b.y + 114))
+            surf.blit(get_font(13).render("Открой Terminal → missions → start 01 → verify", True, PALETTE["cyan"]), (b.x + 20, b.y + 150))
+            surf.blit(get_font(13).render("Не знаешь команды? Введи:  basics  или  explain cat", True, PALETTE["muted"]), (b.x + 20, b.y + 182))
+            return
         y = b.y + 96
         for ln in wrap_text(c.body, get_font(14), b.w - 40)[:5]:
             surf.blit(get_font(14).render(ln, True, PALETTE["text"]), (b.x + 20, y))
             y += 24
-        if not done_all:
-            for num, y_off, text in ((1, 210, c.choice1), (2, 260, c.choice2)):
-                cr = pygame.Rect(b.x + 20, b.y + y_off, b.w - 40, 38)
-                draw_game_button(surf, cr, f"[{num}]  {text}", PALETTE["cyan"] if num == 1 else PALETTE["amber"], hovered=cr.collidepoint(mpos), primary=(num == 1), font_size=12)
-            surf.blit(get_font(12).render(f"Reward: +{c.xp_bonus} XP  ·  +{c.cr_bonus} CR", True, PALETTE["muted"]), (b.x + 20, b.y + 320))
-        else:
-            surf.blit(get_font(14, bold=True).render("✓ PROTOCOL: ZERO story complete!", True, PALETTE["green"]), (b.x + 20, b.y + 230))
+        for num, y_off, text in ((1, 210, c.choice1), (2, 260, c.choice2)):
+            cr = pygame.Rect(b.x + 20, b.y + y_off, b.w - 40, 38)
+            draw_game_button(surf, cr, f"[{num}]  {text}", PALETTE["cyan"] if num == 1 else PALETTE["amber"], hovered=cr.collidepoint(mpos), primary=(num == 1), font_size=12)
+        surf.blit(get_font(12).render(f"Reward: +{c.xp_bonus} XP  ·  +{c.cr_bonus} CR", True, PALETTE["muted"]), (b.x + 20, b.y + 320))
 
     def _draw_guide(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
         m = self.engine.active_mission
