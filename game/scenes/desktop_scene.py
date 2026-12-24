@@ -140,6 +140,8 @@ class DesktopScene:
         self.exam_gen = ExamGenerator()
         self.active_exam = None
         self.active_dirty: DirtyDataset | None = None
+        from app.core.blitz import HackerBlitz
+        self.blitz = HackerBlitz()
         self.difficulty = engine.db.get_setting("difficulty", "zero") or "zero"
         if self.difficulty not in ("zero", "bachelor", "master"):
             self.difficulty = "zero"
@@ -472,6 +474,25 @@ class DesktopScene:
         self.term_lines.append(f"atx@lab:~$ {cmd}")
         low = cmd.lower()
 
+        if self.blitz.active:
+            ok, xp_b, cr_b, b_lines = self.blitz.check(cmd)
+            if xp_b:
+                self._award_xp("blitz", xp_b)
+                self.engine.db.add_credits(cr_b)
+                self.engine.sfx.play("level_up")
+                self.engine.spawn_sparks(420, 320, PALETTE["green"], 18)
+            elif "■ BLITZ" in (b_lines[0] if b_lines else ""):
+                self.engine.music.exit_alert()
+            else:
+                self.engine.sfx.play("error")
+            self.term_lines.extend(b_lines)
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low == "blitz":
+            self.engine.music.enter_alert()
+            self.term_lines.extend(self.blitz.start())
+            self.term_lines = self.term_lines[-24:]
+            return
         if low == "clear":
             self.term_lines = []
             return
@@ -481,7 +502,7 @@ class DesktopScene:
                 "Missions: missions | start <1..283|id> | hint | verify | notes",
                 "Story/Net: story | story choose 1/2 | netscan | ssh <host> | exit",
                 "Shop/Pro: shop | buy <id> | outfit <color> | exam [1-13] | career",
-                "More:     attack | block <ip> | ask <q> | export | music | Ctrl+K",
+                "More:     blitz | attack | block <ip> | ask <q> | export | music | Ctrl+K",
             ])
             self.term_lines = self.term_lines[-24:]
             return

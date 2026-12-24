@@ -7,14 +7,14 @@ import pygame
 from app.core.paths import resource_path
 
 TRACKS = [
-    ("1", "Terminal Rain (Synthwave)", "01_terminal_rain.wav"),
-    ("2", "Late Night Lo-Fi", "02_late_night_lofi.wav"),
-    ("3", "Old-School Boom-Bap (Rap)", "03_old_school_rap.wav"),
-    ("4", "Deep Focus (Cyber Ambient)", "04_deep_focus.wav"),
-    ("5", "Red Alert (Live Attack)", "05_red_alert.wav"),
-    ("6", "Neon Drift (Night Drive)", "06_neon_drift.wav"),
-    ("7", "Street Cypher (Boom-Bap #2)", "07_street_cypher.wav"),
-    ("8", "Rooftop Chill (Midnight Pads)", "08_rooftop_chill.wav"),
+    ("1", "OVERDRIVE (128 BPM Synthwave)", "01_terminal_rain.wav"),
+    ("2", "Lo-Fi Bounce (102 BPM Groove)", "02_late_night_lofi.wav"),
+    ("3", "Phonk Boom-Bap (112 BPM Rap)", "03_old_school_rap.wav"),
+    ("4", "Focus Pulse (120 BPM Techno)", "04_deep_focus.wav"),
+    ("5", "Red Alert (142 BPM Attack)", "05_red_alert.wav"),
+    ("6", "Neon Drift (132 BPM Outrun)", "06_neon_drift.wav"),
+    ("7", "Street Cypher (118 BPM Phonk)", "07_street_cypher.wav"),
+    ("8", "Rooftop Wave (116 BPM Synth)", "08_rooftop_chill.wav"),
 ]
 
 

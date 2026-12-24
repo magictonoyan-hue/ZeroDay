@@ -54,7 +54,7 @@ class GameEngine:
         vol_pct = int(self.db.get_setting("music_volume", "35") or 35)
         self.music = MusicEngine(initial_volume=vol_pct / 100.0)
         if self.sfx.enabled and not headless:
-            self.music.play_track(2, fade_ms=900)  # Default vibe: Old-School Boom-Bap / chill!
+            self.music.play_track(0, fade_ms=600)  # Default vibe: 128 BPM OVERDRIVE Synthwave!
 
         self.active_mission = self.loader.load_mission(
             self.db.get_profile().get("active_module_id", "m01_files_and_paths")
