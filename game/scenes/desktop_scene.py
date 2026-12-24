@@ -882,6 +882,21 @@ class DesktopScene:
             self.term_lines = self.term_lines[-24:]
             return
 
+        head_tok = low.split()[0] if low.split() else ""
+        if head_tok in (
+            "sqlmap", "ffuf", "gobuster", "nikto", "subfinder", "curl",
+            "tcpdump", "tshark", "nc", "netcat", "openssl", "john", "hashcat",
+            "hydra", "file", "strings", "objdump", "gdb", "strace", "r2", "radare2",
+        ):
+            from app.core.tool_runner import ToolRunner
+            res = ToolRunner().execute(cmd)
+            for ln in res.output.splitlines()[:18]:
+                self.term_lines.append(ln[:70])
+            if res.hint:
+                self.term_lines.append("HINT: " + res.hint[:64])
+            self.term_lines = self.term_lines[-24:]
+            return
+
         sandbox_root = (self.engine.active_workspace or self.cwd).resolve()
         new_cwd, lines = run_emu_command(cmd, self.cwd, sandbox_root)
         self.cwd = new_cwd

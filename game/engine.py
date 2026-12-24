@@ -67,6 +67,7 @@ class GameEngine:
         self._fade_alpha: float = 0.0
         self._fade_dir: int = 0
         self.particles: list[Particle] = []
+        self._vsurf: pygame.Surface = pygame.Surface((VIRTUAL_W, VIRTUAL_H), 0, 32)
 
     def register_scene(self, name: str, scene: object) -> None:
         self.scenes[name] = scene
@@ -130,9 +131,9 @@ class GameEngine:
                 self._fade_dir = 0
 
     def render(self) -> None:
-        # Render DIRECTLY at native HD 1280x720 (zero blocky upscaling!)
+        # Always render onto the single persistent 1280x720 surface so small/resized/fullscreen look 100% identical
         sw, sh = self.screen.get_size()
-        target = self.screen if (sw == VIRTUAL_W and sh == VIRTUAL_H) else pygame.Surface((VIRTUAL_W, VIRTUAL_H)).convert()
+        target = self._vsurf
         target.fill((7, 10, 15))
         if self.current_scene is not None:
             self.current_scene.draw(target)
@@ -149,7 +150,9 @@ class GameEngine:
             fade.set_alpha(int(self._fade_alpha))
             target.blit(fade, (0, 0))
 
-        if target is not self.screen:
+        if sw == VIRTUAL_W and sh == VIRTUAL_H:
+            self.screen.blit(target, (0, 0))
+        else:
             scaled = pygame.transform.smoothscale(target, (sw, sh))
             self.screen.blit(scaled, (0, 0))
         pygame.display.flip()
