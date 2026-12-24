@@ -128,10 +128,10 @@ class CityScene:
         # Active NPCs/enemies per district (deep copies for patrol state)
         self._npcs_by_d = [[dict(n) for n in grp] for grp in DISTRICT_NPCS]
         self._enemies = {
-            0: {"name": "KAI", "x": 1110.0, "y": 564.0, "home_x": 1110.0, "facing": -1, "hp": 100, "max_hp": 100, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (14, 22), "reward": 120, "col": PALETTE["red"]},
-            2: {"name": "VEXER", "x": 1080.0, "y": 564.0, "home_x": 1080.0, "facing": -1, "hp": 140, "max_hp": 140, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (18, 26), "reward": 180, "col": (255, 80, 40)},
-            3: {"name": "RAZOR", "x": 1100.0, "y": 564.0, "home_x": 1100.0, "facing": -1, "hp": 130, "max_hp": 130, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (16, 24), "reward": 160, "col": PALETTE["purple"]},
-            4: {"name": "CIPHER", "x": 1090.0, "y": 564.0, "home_x": 1090.0, "facing": -1, "hp": 160, "max_hp": 160, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (20, 28), "reward": 240, "col": PALETTE["cyan"]},
+            0: {"name": "KAI", "x": 1110.0, "y": 564.0, "home_x": 1110.0, "facing": -1, "hp": 100, "max_hp": 100, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (14, 22), "reward": 35, "col": PALETTE["red"]},
+            2: {"name": "VEXER", "x": 1080.0, "y": 564.0, "home_x": 1080.0, "facing": -1, "hp": 140, "max_hp": 140, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (18, 26), "reward": 55, "col": (255, 80, 40)},
+            3: {"name": "RAZOR", "x": 1100.0, "y": 564.0, "home_x": 1100.0, "facing": -1, "hp": 130, "max_hp": 130, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (16, 24), "reward": 45, "col": PALETTE["purple"]},
+            4: {"name": "CIPHER", "x": 1090.0, "y": 564.0, "home_x": 1090.0, "facing": -1, "hp": 160, "max_hp": 160, "alive": True, "respawn": 0.0, "aggro": False, "cd": 0.0, "windup": 0.0, "flash": 0.0, "pdir": -1, "dmg": (20, 28), "reward": 75, "col": PALETTE["cyan"]},
         }
 
         # Ambient pedestrians & traffic
@@ -196,10 +196,19 @@ class CityScene:
         try:
             cp = resource_path("assets", "character", "operator.png")
             if cp.exists():
-                self._char_png = pygame.image.load(str(cp)).convert_alpha()
-                self._char_flip = pygame.transform.flip(self._char_png, True, False)
-                self._player_walk_r = self._build_walk_frames(self._char_png, n=6)
-                self._player_walk_l = [pygame.transform.flip(fr, True, False) for fr in self._player_walk_r]
+                from game.gfx_outfit import recolor_operator_sprite
+                base_op = pygame.image.load(str(cp)).convert_alpha()
+                self._outfit_cache: dict[str, tuple[pygame.Surface, pygame.Surface]] = {}
+                self._outfit_walk: dict[str, tuple[list[pygame.Surface], list[pygame.Surface]]] = {}
+                for col_k in ("green", "cyan", "amber", "purple"):
+                    rec = recolor_operator_sprite(base_op, col_k)
+                    self._outfit_cache[col_k] = (rec, pygame.transform.flip(rec, True, False))
+                    wf = self._build_walk_frames(rec, n=6)
+                    self._outfit_walk[col_k] = (wf, [pygame.transform.flip(fr, True, False) for fr in wf])
+                self._char_png = base_op
+                self._char_flip = pygame.transform.flip(base_op, True, False)
+                self._player_walk_r = self._outfit_walk["green"][0]
+                self._player_walk_l = self._outfit_walk["green"][1]
             for sname, base_file, tint in (
                 ("kira", "npc_kira.png", None),
                 ("kai", "npc_kai.png", None),
@@ -344,6 +353,7 @@ class CityScene:
 
     # --- Dialogues ---
     def _open_npc_dialog(self, npc: dict) -> None:
+        self.attack_anim = 0.0
         self.dialog_npc = npc
         self.modal = "dialog"
         nid = npc["id"]
@@ -566,7 +576,13 @@ class CityScene:
         e["alive"] = False
         e["aggro"] = False
         e["respawn"] = 24.0
-        reward = e["reward"]
+        first_key = f"beat_{e['name'].lower()}"
+        is_first = self.engine.db.get_setting(first_key, "0") != "1"
+        if is_first:
+            self.engine.db.set_setting(first_key, "1")
+            reward = e["reward"]
+        else:
+            reward = 10  # modest repeat-fight reward (no easy infinite CR farming!)
         self.engine.db.add_credits(reward)
         self.engine.db.set_setting("player_hp", str(self.player_hp))
         needs = self.engine.db.get_needs()
@@ -1284,10 +1300,13 @@ class CityScene:
         surf.blit(sh, (px - 36, py - 8))
         bob = int(math.sin(self._t * (13.0 if self.sprinting else 9.0 if self.walking else 2.2)) * (5 if self.sprinting else 3 if self.walking else 2))
         if self._char_png is not None:
-            if self.walking and self._player_walk_r:
+            ok = self.engine.db.get_setting("outfit", "green") or "green"
+            cur_pair = getattr(self, "_outfit_cache", {}).get(ok, (self._char_png, self._char_flip))
+            cur_walk = getattr(self, "_outfit_walk", {}).get(ok, (self._player_walk_r, self._player_walk_l))
+            if self.walking and cur_walk[0]:
                 rate = 11.5 if self.sprinting else 7.8
                 fi = int(self._t * rate) % 6
-                sp = self._player_walk_r[fi] if self.facing >= 0 else self._player_walk_l[fi]
+                sp = cur_walk[0][fi] if self.facing >= 0 else cur_walk[1][fi]
                 if fi in (1, 4) and fi != self._last_walk_step:
                     self._last_walk_step = fi
                     self.engine.spawn_sparks(px - self.facing * 6, py - 2, (160, 190, 210), 2)
@@ -1296,7 +1315,7 @@ class CityScene:
                 if self.sprinting:
                     sp = pygame.transform.rotate(sp, -4.5 * self.facing)
             else:
-                sp = self._char_png if self.facing >= 0 else self._char_flip
+                sp = cur_pair[0] if self.facing >= 0 else cur_pair[1]
             if self.dodge_anim > 0:
                 sp = sp.copy()
                 sp.set_alpha(175)

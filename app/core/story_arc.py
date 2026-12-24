@@ -17,8 +17,8 @@ class StoryChapter:
     res2: str
     rep1: tuple[str, int]
     rep2: tuple[str, int]
-    xp_bonus: int = 120
-    cr_bonus: int = 90
+    xp_bonus: int = 60
+    cr_bonus: int = 25
 
 
 CHAPTERS: list[StoryChapter] = [

@@ -9,7 +9,7 @@ from game.theme import PALETTE, VIRTUAL_W, get_font
 
 
 class RoomScene:
-    FLOOR_Y = 540
+    FLOOR_Y = 582
 
     def __init__(self, engine) -> None:
         self.engine = engine
@@ -28,8 +28,10 @@ class RoomScene:
         self._bg_png: pygame.Surface | None = None
         self._char_png: pygame.Surface | None = None
         self._char_png_flip: pygame.Surface | None = None
+        self._outfit_cache: dict[str, tuple[pygame.Surface, pygame.Surface]] = {}
         try:
             from app.core.paths import resource_path
+            from game.gfx_outfit import recolor_operator_sprite
             bg_p = resource_path("assets", "room", "room_bg.png")
             if bg_p.exists():
                 self._bg_png = pygame.transform.smoothscale(pygame.image.load(str(bg_p)).convert_alpha(), (VIRTUAL_W, 720))
@@ -37,6 +39,9 @@ class RoomScene:
             if ch_p.exists():
                 self._char_png = pygame.image.load(str(ch_p)).convert_alpha()
                 self._char_png_flip = pygame.transform.flip(self._char_png, True, False)
+                for col_k in ("green", "cyan", "amber", "purple"):
+                    rec = recolor_operator_sprite(self._char_png, col_k)
+                    self._outfit_cache[col_k] = (rec, pygame.transform.flip(rec, True, False))
         except Exception:
             pass
 
@@ -183,52 +188,34 @@ class RoomScene:
                 ry = 178 + (dy % 224)
                 pygame.draw.line(surf, (120, 200, 230), (int(dx), int(ry)), (int(dx) - 4, int(ry) + 14), 1)
             surf.set_clip(prev_clip)
-            # Live glowing achievement stickers on right wall
-            for i, stk in enumerate(stickers[:6]):
-                sr = pygame.Rect(1040 + (i % 3) * 58, 134 + (i // 3) * 32, 50, 22)
-                pygame.draw.rect(surf, (14, 34, 42), sr, border_radius=4)
-                pygame.draw.rect(surf, PALETTE["green"], sr, 1, border_radius=4)
-                st_t = get_font(10, bold=True).render(stk, True, PALETTE["green"])
-                surf.blit(st_t, st_t.get_rect(center=sr.center))
+            # Draw REAL PC setup on the desk (1, 2, or 3 monitors + stands + keyboard + mouse!)
+            self._draw_pc_setup(surf, monitors)
         else:
             draw_pixel_room(surf, self._t, self._rain, self._steam, monitors=monitors, stickers=stickers, hover_zone=self.hover)
 
-        # Warm synth ambient lamp glow (purchased in ATX-Shop!)
+        # Subtle warm glow on coffee station (no giant orange circle!)
         if "synth_lamp" in owned:
-            lg = pygame.Surface((320, 320), pygame.SRCALPHA)
-            for rad, alpha in ((150, 14), (105, 18), (65, 22), (32, 26)):
-                pygame.draw.circle(lg, (255, 168, 40, alpha), (160, 160), rad)
-            surf.blit(lg, (780, 260))
+            lg = pygame.Surface((180, 120), pygame.SRCALPHA)
+            pygame.draw.ellipse(lg, (255, 178, 60, 22), (0, 0, 180, 120))
+            surf.blit(lg, (935, 360))
 
-        # Soft floor reflection under PC monitors
-        refl = pygame.Surface((420, 70), pygame.SRCALPHA)
-        pygame.draw.ellipse(refl, (0, 210, 255, 18), (0, 0, 420, 70))
-        surf.blit(refl, (400, self.FLOOR_Y - 10))
-
-        # Animated cyber cat pet walking near the bed/desk!
+        # Clean, recognizable cyber cat walking on the floor in front of the bed
         if "neon_cat" in owned:
-            cx = int(280 + math.sin(self._t * 0.45) * 90)
-            cy = self.FLOOR_Y - 6
-            pygame.draw.ellipse(surf, (18, 28, 44), (cx - 18, cy - 10, 36, 18))
-            pygame.draw.ellipse(surf, PALETTE["cyan"], (cx - 18, cy - 10, 36, 18), 1)
-            pygame.draw.circle(surf, (18, 28, 44), (cx + 16, cy - 12), 8)
-            pygame.draw.circle(surf, PALETTE["green"], (cx + 18, cy - 13), 2)
-            tail_y = cy - 18 + int(math.sin(self._t * 4.5) * 5)
-            pygame.draw.line(surf, PALETTE["cyan"], (cx - 16, cy - 4), (cx - 28, tail_y), 2)
+            self._draw_cat(surf, int(290 + math.sin(self._t * 0.42) * 72), self.FLOOR_Y + 46)
 
-        # Custom hoodie rim accent around character
-        outfit_map = {"green": PALETTE["green"], "cyan": PALETTE["cyan"], "amber": PALETTE["amber"], "purple": PALETTE["purple"]}
-        outfit_col = outfit_map.get(self.engine.db.get_setting("outfit", "green") or "green", PALETTE["green"])
-        halo = pygame.Surface((96, 196), pygame.SRCALPHA)
-        pygame.draw.ellipse(halo, (*outfit_col, 24), (8, 12, 80, 172))
-        surf.blit(halo, (int(self.char_x) - 48, self.FLOOR_Y - 190))
-        if self._char_png is not None:
+        # Real pixel-recolored hoodie sprite (NO colored oval halo!)
+        outfit_key = self.engine.db.get_setting("outfit", "green") or "green"
+        pair = self._outfit_cache.get(outfit_key)
+        if pair is not None:
+            sp = pair[0] if self.facing >= 0 else pair[1]
+            bob = int(math.sin(self._t * (9.0 if self.state == "walking" else 2.2)) * (3 if self.state == "walking" else 1))
+            sh = pygame.Surface((68, 16), pygame.SRCALPHA)
+            pygame.draw.ellipse(sh, (0, 0, 0, 145), sh.get_rect())
+            surf.blit(sh, (int(self.char_x) - 34, self.FLOOR_Y - 5))
+            surf.blit(sp, (int(self.char_x) - sp.get_width() // 2, self.FLOOR_Y - sp.get_height() + bob + 2))
+        elif self._char_png is not None:
             sp = self._char_png if self.facing >= 0 else self._char_png_flip
-            bob = int(math.sin(self._t * (9.0 if self.state == "walking" else 2.2)) * (4 if self.state == "walking" else 2))
-            sh = pygame.Surface((76, 18), pygame.SRCALPHA)
-            pygame.draw.ellipse(sh, (0, 0, 0, 115), sh.get_rect())
-            surf.blit(sh, (int(self.char_x) - 38, self.FLOOR_Y - 6))
-            surf.blit(sp, (int(self.char_x) - sp.get_width() // 2, self.FLOOR_Y - sp.get_height() + bob + 4))
+            surf.blit(sp, (int(self.char_x) - sp.get_width() // 2, self.FLOOR_Y - sp.get_height() + 2))
         else:
             draw_pixel_character(surf, self.char_x, self.FLOOR_Y, state=self.state, t=self._t, facing=self.facing)
 
@@ -270,3 +257,80 @@ class RoomScene:
         out_r = pygame.Rect(VIRTUAL_W - 196, 16, 178, 36)
         from game.gfx import draw_game_button
         draw_game_button(surf, out_r, "▸ Улица [G]", PALETTE["amber"], font_size=12)
+
+    def _draw_pc_setup(self, surf: pygame.Surface, monitors: int) -> None:
+        """Draw crisp 1/2/3 monitor hacker workstation sitting squarely on the desk (y=440)."""
+        desk_y = 460
+        cx = 684
+        # PC tower under/on right side of desk
+        tower = pygame.Rect(816, desk_y - 96, 48, 96)
+        pygame.draw.rect(surf, (14, 19, 28), tower, border_radius=4)
+        pygame.draw.rect(surf, (46, 62, 82), tower, 2, border_radius=4)
+        pygame.draw.circle(surf, PALETTE["cyan"], (tower.x + 12, tower.y + 14), 3)
+        pygame.draw.line(surf, PALETTE["green"], (tower.x + 10, tower.bottom - 14), (tower.right - 10, tower.bottom - 14), 2)
+        # Monitor positions (centered above desk)
+        if monitors == 1:
+            xs = (cx,)
+        elif monitors == 2:
+            xs = (cx - 66, cx + 66)
+        else:
+            xs = (cx - 128, cx, cx + 128)
+        for idx, mx in enumerate(xs):
+            mw, mh = 114, 68
+            # Stand base & neck
+            pygame.draw.rect(surf, (22, 30, 42), (mx - 22, desk_y - 6, 44, 6), border_radius=2)
+            pygame.draw.rect(surf, (28, 38, 52), (mx - 5, desk_y - 22, 10, 18))
+            # Soft screen glow
+            gl = pygame.Surface((mw + 30, mh + 24), pygame.SRCALPHA)
+            pygame.draw.rect(gl, (0, 210, 255, 22), gl.get_rect(), border_radius=8)
+            surf.blit(gl, (mx - mw // 2 - 15, desk_y - 22 - mh - 12))
+            # Bezel & screen
+            mr = pygame.Rect(mx - mw // 2, desk_y - 22 - mh, mw, mh)
+            pygame.draw.rect(surf, (12, 16, 24), mr, border_radius=5)
+            pygame.draw.rect(surf, (60, 82, 108), mr, 2, border_radius=5)
+            scr = mr.inflate(-8, -8)
+            pygame.draw.rect(surf, (6, 14, 22), scr, border_radius=2)
+            # Live scrolling terminal code lines
+            scroll = int(self._t * 2.5 + idx * 3)
+            for ln in range(5):
+                lw = 24 + ((scroll + ln * 17 + idx * 11) % 62)
+                col = PALETTE["green"] if (ln + idx) % 2 == 0 else PALETTE["cyan"]
+                pygame.draw.line(surf, col, (scr.x + 6, scr.y + 8 + ln * 10), (scr.x + 6 + lw, scr.y + 8 + ln * 10), 2)
+        # Mechanical keyboard & mouse on desk
+        kb = pygame.Rect(cx - 56, desk_y + 2, 112, 12)
+        pygame.draw.rect(surf, (18, 24, 34), kb, border_radius=3)
+        pygame.draw.line(surf, PALETTE["cyan"], (kb.x + 6, kb.centery), (kb.right - 6, kb.centery), 2)
+        pygame.draw.ellipse(surf, (24, 32, 46), (cx + 70, desk_y + 2, 18, 12))
+        pygame.draw.ellipse(surf, PALETTE["green"], (cx + 70, desk_y + 2, 18, 12), 1)
+
+    def _draw_cat(self, surf: pygame.Surface, cx: int, cy: int) -> None:
+        """Cute, clearly recognizable pixel-art cat sitting/walking on the floor."""
+        import math
+        facing = 1 if math.cos(self._t * 0.42) >= 0 else -1
+        # Shadow
+        sh = pygame.Surface((46, 10), pygame.SRCALPHA)
+        pygame.draw.ellipse(sh, (0, 0, 0, 145), sh.get_rect())
+        surf.blit(sh, (cx - 23, cy - 4))
+        # Wagging tail
+        tx = cx - 18 * facing
+        ty = cy - 18 + int(math.sin(self._t * 4.5) * 6)
+        pygame.draw.line(surf, (46, 56, 72), (cx - 12 * facing, cy - 10), (tx, ty), 4)
+        # Body + darker tabby stripes
+        pygame.draw.ellipse(surf, (42, 52, 68), (cx - 18, cy - 22, 36, 20))
+        pygame.draw.line(surf, (24, 30, 42), (cx - 6, cy - 21), (cx - 6, cy - 12), 2)
+        pygame.draw.line(surf, (24, 30, 42), (cx + 2, cy - 21), (cx + 2, cy - 12), 2)
+        # Paws
+        pygame.draw.circle(surf, (220, 226, 234), (cx - 10, cy - 3), 4)
+        pygame.draw.circle(surf, (220, 226, 234), (cx + 10, cy - 3), 4)
+        # Head + pointed ears
+        hx = cx + 12 * facing
+        hy = cy - 24
+        pygame.draw.circle(surf, (48, 58, 76), (hx, hy), 10)
+        pygame.draw.polygon(surf, (48, 58, 76), [(hx - 8, hy - 6), (hx - 5, hy - 18), (hx - 1, hy - 9)])
+        pygame.draw.polygon(surf, (48, 58, 76), [(hx + 1, hy - 9), (hx + 5, hy - 18), (hx + 8, hy - 6)])
+        # Bright cat eyes + nose + whiskers
+        pygame.draw.circle(surf, PALETTE["green"], (hx + 3 * facing, hy - 1), 2)
+        pygame.draw.circle(surf, PALETTE["green"], (hx - 3 * facing, hy - 1), 2)
+        pygame.draw.circle(surf, (255, 130, 150), (hx + 1 * facing, hy + 3), 2)
+        pygame.draw.line(surf, (190, 200, 215), (hx + 5 * facing, hy + 3), (hx + 13 * facing, hy + 1), 1)
+        pygame.draw.line(surf, (190, 200, 215), (hx + 5 * facing, hy + 4), (hx + 13 * facing, hy + 6), 1)
