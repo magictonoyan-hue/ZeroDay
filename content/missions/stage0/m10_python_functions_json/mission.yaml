@@ -51,3 +51,11 @@ starter_code: "import json\nfrom pathlib import Path\n\n\ndef build_report(input
   \ summary = {'INFO': 0, 'WARN': 0, 'ERROR': 0}\n    # TODO: прочитай input_path,\
   \ обнови summary и сохрани в output_path\n    return summary\n\n\nif __name__ ==\
   \ '__main__':\n    print(build_report())\n"
+blocks:
+  simple: Функция (`def`) — это именованный кусок кода, который можно вызывать сколько
+    угодно раз. JSON — стандартный формат передачи структурированных данных (как словарь
+    Python в тексте).
+  real_life: 'Почти любой современный API и SIEM обмениваются событиями в JSON: `json.loads()`
+    превращает текст в словарь, а `json.dumps()` — обратно в текст.'
+  examples: "Пример:\n  import json\n  def parse_event(raw):\n      return json.loads(raw)\n\
+    \nТипичная ошибка новичка: забыть `return` в функции (тогда она возвращает `None`)."

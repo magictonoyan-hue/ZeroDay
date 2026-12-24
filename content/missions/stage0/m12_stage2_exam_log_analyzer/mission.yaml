@@ -57,3 +57,11 @@ starter_code: "import json\nfrom pathlib import Path\n\n\ndef analyze_log(log_pa
   \        'error_count': error_count,\n        'top_ip': top_ip,\n    }\n    Path(out_path).write_text(json.dumps(result,\
   \ indent=2), encoding='utf-8')\n    return result\n\n\nif __name__ == '__main__':\n\
   \    print(analyze_log())\n"
+blocks:
+  simple: 'Финальный экзамен Этапа 2 объединяет всё: чтение файла, циклы, словари,
+    условия, функции и безопасную обработку ошибок в одном реальном анализаторе логов.'
+  real_life: Именно такие небольшие Python-скрипты пишут инженеры безопасности и бэкенда
+    для быстрого триажа инцидентов без тяжёлых систем.
+  examples: "Пример:\n  with open(\"auth.log\") as f:\n      for line in f:\n    \
+    \      if \"FAIL\" in line:\n              ...\n\nТипичная ошибка новичка: не\
+    \ учитывать пустые строки или переносы `\\n` в конце."

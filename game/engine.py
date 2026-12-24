@@ -30,6 +30,7 @@ class Particle:
 class GameEngine:
     def __init__(self, window_w: int = VIRTUAL_W, window_h: int = VIRTUAL_H, headless: bool = False) -> None:
         pygame.init()
+        pygame.key.set_repeat(320, 42)
         flags = 0 if headless else (pygame.RESIZABLE | pygame.DOUBLEBUF)
         self.screen = pygame.display.set_mode((window_w, window_h), flags)
         pygame.display.set_caption("ZERO-DAY PROTOCOL // ATX-OS HD")

@@ -305,6 +305,17 @@ class DesktopScene:
         if w.app_id == "files":
             self._refresh_files()
 
+    def _get_clipboard_text(self) -> str:
+        try:
+            if not pygame.scrap.get_init():
+                pygame.scrap.init()
+            raw = pygame.scrap.get(pygame.SCRAP_TEXT)
+            if raw:
+                return raw.decode("utf-8", errors="ignore").replace("\x00", "")
+        except Exception:
+            pass
+        return ""
+
     def _refresh_files(self) -> None:
         try:
             self._file_entries = sorted(self.cwd.iterdir(), key=lambda p: (not p.is_dir(), p.name.lower()))
@@ -1027,7 +1038,11 @@ class DesktopScene:
             top = self.windows[-1] if self.windows else None
             if top and top.visible and not top.minimized:
                 if top.app_id == "missions":
-                    self.missions_scroll = max(0, self.missions_scroll - event.y * 2)
+                    max_s = max(0, len(self._all_stages()[self.stage_idx % len(self._all_stages())].modules) - 12)
+                    self.missions_scroll = max(0, min(max_s, self.missions_scroll - event.y * 2))
+                elif top.app_id == "arsenal":
+                    from app.core.arsenal_catalog import TOOLS
+                    self.arsenal_scroll = max(0, min(max(0, len(TOOLS) - 12), self.arsenal_scroll - event.y * 2))
                 elif top.app_id == "files":
                     self.files_scroll = max(0, min(max(0, len(self._file_entries) - 8), self.files_scroll - event.y * 2))
                 elif top.app_id == "editor":
@@ -1035,7 +1050,7 @@ class DesktopScene:
             return
 
         if event.type == pygame.KEYDOWN:
-            mods = pygame.key.get_mods()
+            mods = getattr(event, "mod", 0) | pygame.key.get_mods()
             # Global Ctrl+K / F1 Command Palette!
             if ((mods & pygame.KMOD_CTRL) and event.key == pygame.K_k) or event.key == pygame.K_F1:
                 self.palette_open = not self.palette_open
@@ -1063,6 +1078,14 @@ class DesktopScene:
             if self.active_input == "terminal":
                 if (mods & pygame.KMOD_CTRL) and event.key == pygame.K_l:
                     self.term_lines = []
+                elif (mods & pygame.KMOD_CTRL) and event.key == pygame.K_c:
+                    self.term_lines.append(f"atx@lab:~$ {self.term_input}^C")
+                    self.term_input = ""
+                    self.term_lines = self.term_lines[-24:]
+                elif (mods & pygame.KMOD_CTRL) and event.key == pygame.K_v:
+                    clip = self._get_clipboard_text()
+                    if clip:
+                        self.term_input += clip.splitlines()[0][:120]
                 elif event.key == pygame.K_UP and self.term_history:
                     self.hist_idx = max(0, self.hist_idx - 1)
                     self.term_input = self.term_history[self.hist_idx]
@@ -1090,6 +1113,25 @@ class DesktopScene:
                     self._pop_undo()
                 elif (mods & pygame.KMOD_CTRL) and event.key == pygame.K_r:
                     self._run_editor_file()
+                elif (mods & pygame.KMOD_CTRL) and event.key == pygame.K_v:
+                    clip = self._get_clipboard_text()
+                    if clip:
+                        self._push_undo()
+                        ln = self.editor_lines[self.ed_row]
+                        ins = clip.splitlines()[0][:140]
+                        self.editor_lines[self.ed_row] = ln[:self.ed_col] + ins + ln[self.ed_col:]
+                        self.ed_col += len(ins)
+                        self.editor_dirty = True
+                elif event.key == pygame.K_DELETE:
+                    ln = self.editor_lines[self.ed_row]
+                    if self.ed_col < len(ln):
+                        self._push_undo()
+                        self.editor_lines[self.ed_row] = ln[:self.ed_col] + ln[self.ed_col + 1:]
+                        self.editor_dirty = True
+                    elif self.ed_row + 1 < len(self.editor_lines):
+                        self._push_undo()
+                        self.editor_lines[self.ed_row] = ln + self.editor_lines.pop(self.ed_row + 1)
+                        self.editor_dirty = True
                 elif event.key == pygame.K_LEFT:
                     if self.ed_col > 0:
                         self.ed_col -= 1

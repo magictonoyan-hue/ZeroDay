@@ -44,3 +44,11 @@ hints:
 starter_code: "def classify_risk(score: int) -> str:\n    # TODO: верни 'INVALID',\
   \ 'HIGH', 'MEDIUM' или 'LOW'\n    pass\n\n\nif __name__ == '__main__':\n    for\
   \ val in (-5, 10, 40, 85, 120):\n        print(val, '->', classify_risk(val))\n"
+blocks:
+  simple: 'Условия `if / elif / else` позволяют программе принимать решения: «если
+    пароль неверный — записать тревогу, иначе — пустить внутрь».'
+  real_life: 'Антифрод-сервис проверяет каждую попытку входа: `if attempts >= 5: block(ip)`
+    — и автоматически блокирует перебор.'
+  examples: "Пример:\n  if fails >= 5:\n      print(\"BLOCK\")\n  else:\n      print(\"\
+    OK\")\n\nТипичная ошибка новичка: написать `=` вместо `==` или забыть двоеточие\
+    \ `:` и отступ в 4 пробела."

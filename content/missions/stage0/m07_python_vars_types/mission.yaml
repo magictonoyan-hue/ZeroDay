@@ -52,3 +52,13 @@ starter_code: "def format_node(host: str, port: int, is_active: bool) -> str:\n 
   \  # TODO: верни строку вида 'node-01:443 [ONLINE]' или '[OFFLINE]'\n    status\
   \ = 'ONLINE' if is_active else 'OFFLINE'\n    return ''\n\n\nif __name__ == '__main__':\n\
   \    print(format_node('atx-01', 443, True))\n"
+blocks:
+  simple: 'Переменная — это коробка с именем, в которую кладут данные: число (`int`),
+    текст (`str`), дробь (`float`) или Да/Нет (`bool`). Тип нужен, чтобы Python понимал,
+    что с данными можно делать (числа складывают, текст склеивают).'
+  real_life: В скрипте разбора логов программист хранит порт как `int` (`port = 443`),
+    имя сервера как `str` (`host = "web.lab"`), а флаг тревоги как `bool` (`alert
+    = True`).
+  examples: "Пример:\n  port = 443\n  host = \"web.lab\"\n  print(f\"{host}:{port}\"\
+    )\n\nТипичная ошибка новичка: забыть кавычки вокруг текста или пытаться сложить\
+    \ число и строку (`\"443\" + 1`)."

@@ -40,3 +40,12 @@ hints:
 starter_code: "def count_ips(ips: list[str]) -> dict[str, int]:\n    counts: dict[str,\
   \ int] = {}\n    # TODO: посчитай количество каждого непустого IP\n    return counts\n\
   \n\nif __name__ == '__main__':\n    print(count_ips(['10.0.0.1', '10.0.0.2', '10.0.0.1']))\n"
+blocks:
+  simple: 'Список (`list`) хранит много элементов по порядку, словарь (`dict`) — пары
+    «ключ: значение». Цикл `for` проходит по каждому элементу автоматически, не заставляя
+    писать один и тот же код 1000 раз.'
+  real_life: SOC-аналитик загружает тысячи IP из `auth.log` в словарь счётчиков `counts[ip]
+    = counts.get(ip, 0) + 1`, чтобы мгновенно найти атакующего.
+  examples: "Пример:\n  counts = {}\n  for ip in ips:\n      counts[ip] = counts.get(ip,\
+    \ 0) + 1\n\nТипичная ошибка новичка: обратиться к несуществующему ключу словаря\
+    \ вместо `.get(key, 0)`."

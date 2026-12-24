@@ -44,3 +44,12 @@ starter_code: "class LogEntry:\n    def __init__(self, ip: str, status: int) -> 
   \ bool:\n        # TODO: True, если status >= 400\n        return False\n\n\ndef\
   \ parse_line(line: str) -> LogEntry | None:\n    # TODO: разбери строку вида '10.0.0.1\
   \ 404', на ошибке верни None\n    return None\n"
+blocks:
+  simple: Исключения (`try / except`) не дают программе упасть при ошибке (например,
+    если файл не найден). Класс (`class`) объединяет данные и функции в один удобный
+    объект.
+  real_life: 'Парсер логов оборачивает разбор битых строк в `try/except ValueError:
+    continue`, чтобы одна испорченная запись не остановила анализ миллиона строк.'
+  examples: "Пример:\n  try:\n      val = int(raw)\n  except ValueError:\n      val\
+    \ = 0\n\nТипичная ошибка новичка: писать пустой `except: pass`, скрывающий реальные\
+    \ баги."
