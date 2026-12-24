@@ -43,7 +43,7 @@ goal:
 checklist:
 - Запустить `pwd` и `ls` в терминале
 - Прочитать `welcome.txt` командой `cat welcome.txt`
-- Создать файл `report.txt` со строкой `READY_ATX`
+- 'Создать файл `report.txt`: `echo "READY_ATX" > report.txt`'
 - Нажать «ПРОВЕРИТЬ МИССИЮ»
 glossary:
 - term: Файл

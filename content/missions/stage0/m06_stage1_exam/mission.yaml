@@ -48,9 +48,9 @@ starter_code: '#!/bin/bash
 
   # TODO: посчитай ERROR в logs/auth.log и прочитай .env.meta
 
-  err_count=$(grep -c "ERROR" logs/auth.log)
+  err_count=0
 
-  svc=$(cat .env.meta)
+  svc="UNKNOWN"
 
   echo "ERRORS=$err_count" > audit_summary.txt
 

@@ -260,6 +260,7 @@ class DesktopScene:
             ("Open ATX-Shop (CR Upgrades)", lambda: self._run_terminal_cmd("shop")),
             ("Scan Virtual Lab (netscan)", lambda: self._run_terminal_cmd("netscan")),
             ("Export GitHub Portfolio", lambda: self._run_terminal_cmd("export")),
+            ("Export Bug Report (~/ZeroDay_BugReport.txt)", lambda: self._run_terminal_cmd("bugreport")),
             ("Toggle Rain Ambient", lambda: self._run_terminal_cmd("sound rain")),
             ("Next Music Track (ATX-Radio)", lambda: self._run_terminal_cmd("music next")),
             ("Play Old-School Rap Beat", lambda: self._run_terminal_cmd("music 3")),
@@ -487,6 +488,17 @@ class DesktopScene:
             self.term_lines.append("  ".join(sorted(set(candidates))[:8]))
 
     def _run_terminal_cmd(self, cmd: str) -> None:
+        try:
+            self._run_terminal_cmd_inner(cmd)
+        except Exception as exc:
+            from app.core.safety import log_crash
+            lp = log_crash(f"terminal:{cmd[:80]}", exc)
+            self.term_lines.append(f"[!] Ошибка команды ({type(exc).__name__}). Лог записан в {lp.name}")
+            self.term_lines.append("    Введите 'bugreport', чтобы сохранить отчёт в ~/ZeroDay_BugReport.txt")
+            self.term_lines = self.term_lines[-24:]
+            self.engine.sfx.play("error")
+
+    def _run_terminal_cmd_inner(self, cmd: str) -> None:
         cmd = cmd.strip()
         if not cmd:
             return
@@ -523,9 +535,20 @@ class DesktopScene:
                 "Missions: missions | start <1..283|id> | hint | verify | notes",
                 "Story/Net: story | story choose 1/2 | netscan | ssh <host> | exit",
                 "Shop/Pro: shop | buy <id> | outfit <color> | exam [1-13] | career",
-                "More:     blitz | attack | block <ip> | ask <q> | export | music | Ctrl+K",
+                "More:     blitz | attack | block <ip> | ask <q> | export | bugreport | music | Ctrl+K",
             ])
             self.term_lines = self.term_lines[-24:]
+            return
+        if low in ("bugreport", "report"):
+            from app.core.safety import export_bug_report
+            mid = self.engine.active_mission.id if self.engine.active_mission else ""
+            out = export_bug_report(mid, self.engine.db.db_path)
+            self.term_lines.extend([
+                f"[OK] Баг-репорт сохранён: {out}",
+                "Прикрепите этот файл, если нашли ошибку в миссии или UI.",
+            ])
+            self.term_lines = self.term_lines[-24:]
+            self.engine.sfx.play("click")
             return
         if low in ("basics", "abc", "шпаргалка"):
             from app.core.basics_ru import format_basics
@@ -938,7 +961,17 @@ class DesktopScene:
         code = ""
         if m.target_file and (ws / m.target_file).exists():
             code = (ws / m.target_file).read_text(encoding="utf-8")
-        res = self.engine.runner.verify(m, ws, code or m.starter_code, self.difficulty)
+        try:
+            res = self.engine.runner.verify(m, ws, code or m.starter_code, self.difficulty)
+        except Exception as exc:
+            from app.core.safety import log_crash
+            lp = log_crash(f"verify:{m.id}", exc)
+            self.verify_ok = False
+            self.verify_msg = f"Verify error -> {lp.name} (run: bugreport)"
+            self.term_lines.append(f"[!] Ошибка проверки {m.id} ({type(exc).__name__}). Лог: {lp.name}")
+            self.term_lines = self.term_lines[-24:]
+            self.engine.sfx.play("error")
+            return
         self.verify_ok = res.passed
         if res.passed:
             needs = self.engine.db.get_needs()

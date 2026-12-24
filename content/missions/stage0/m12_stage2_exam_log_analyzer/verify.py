@@ -18,9 +18,7 @@ try:
     checks.append({"name": "summary.json записан корректно", "passed": saved == res, "message": "OK" if saved == res else f"Несовпадение: {saved}"})
     if diff == "master":
         empty = ws / "empty.log"
-        empty.write_text("CORRUPT
-
-", encoding="utf-8")
+        empty.write_text("CORRUPT\n\n", encoding="utf-8")
         er = mod.analyze_log(str(empty), str(ws / "empty_summary.json"))
         checks.append({"name": "[MASTER] Полностью битый лог", "passed": er.get("total_valid") == 0 and er.get("top_ip") is None, "message": f"Получено: {er}"})
 except Exception as e:

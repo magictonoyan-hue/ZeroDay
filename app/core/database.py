@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +22,15 @@ class Database:
         self.conn = sqlite3.connect(str(self.db_path))
         self.conn.row_factory = sqlite3.Row
         self._init_schema()
+
+    def _backup_db(self) -> None:
+        """Create a simple progress.db.bak snapshot before saving progress."""
+        try:
+            if self.db_path.exists():
+                self.conn.commit()
+                shutil.copy2(self.db_path, self.db_path.with_suffix(".db.bak"))
+        except Exception:
+            pass
 
     def _init_schema(self) -> None:
         self.conn.executescript(
@@ -437,6 +447,7 @@ class Database:
         checks_data: list[dict[str, Any]],
     ) -> int:
         """Record verification attempt. Return newly awarded XP (0 if already awarded >= this)."""
+        self._backup_db()
         now = _utc_now()
         prog = self.get_module_progress(module_id)
         attempts = int(prog["attempts"]) + 1

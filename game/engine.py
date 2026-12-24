@@ -98,12 +98,29 @@ class GameEngine:
         vy = int(pos[1] * VIRTUAL_H / max(1, sh))
         return max(0, min(VIRTUAL_W - 1, vx)), max(0, min(VIRTUAL_H - 1, vy))
 
+    def _handle_scene_error(self, context: str, exc: BaseException) -> None:
+        import time
+        now = time.monotonic()
+        last = getattr(self, "_last_crash_log_ts", 0.0)
+        if now - last < 2.0:
+            return
+        self._last_crash_log_ts = now
+        from app.core.safety import log_crash
+        lp = log_crash(context, exc)
+        sc = self.current_scene
+        if sc is not None and hasattr(sc, "toast_text"):
+            sc.toast_text = f"ERROR ({type(exc).__name__}) -> {lp.name} (bugreport)"
+            sc.toast_timer = 5.0
+
     def step(self, dt: float) -> None:
         dt = min(0.05, max(0.001, dt))
         if hasattr(self, "music"):
             self.music.tick()
         if self.current_scene is not None:
-            self.current_scene.update(dt)
+            try:
+                self.current_scene.update(dt)
+            except Exception as exc:
+                self._handle_scene_error("scene.update", exc)
 
         alive = []
         for p in self.particles:
@@ -137,7 +154,10 @@ class GameEngine:
         target = self._vsurf
         target.fill((7, 10, 15))
         if self.current_scene is not None:
-            self.current_scene.draw(target)
+            try:
+                self.current_scene.draw(target)
+            except Exception as exc:
+                self._handle_scene_error("scene.draw", exc)
 
         for p in self.particles:
             pygame.draw.circle(target, p.color, (int(p.x), int(p.y)), p.size)
@@ -166,7 +186,10 @@ class GameEngine:
                 if event.type == pygame.QUIT:
                     self.running = False
                 elif self.current_scene is not None:
-                    self.current_scene.handle_event(event, mpos)
+                    try:
+                        self.current_scene.handle_event(event, mpos)
+                    except Exception as exc:
+                        self._handle_scene_error("scene.event", exc)
             self.step(dt)
             self.render()
         self.db.close()
