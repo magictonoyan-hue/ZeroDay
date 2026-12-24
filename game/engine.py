@@ -98,6 +98,8 @@ class GameEngine:
 
     def step(self, dt: float) -> None:
         dt = min(0.05, max(0.001, dt))
+        if hasattr(self, "music"):
+            self.music.tick()
         if self.current_scene is not None:
             self.current_scene.update(dt)
 

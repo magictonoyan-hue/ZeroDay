@@ -136,30 +136,34 @@ def draw_app_icon(
     size: int = 38,
     hovered: bool = False,
 ) -> None:
-    """Bespoke crisp vector icons for ATX-OS desktop apps."""
+    """Clean Linux/OS-style desktop icons (borderless solid matte silhouettes, zero browser-card glow)."""
     accents = {
-        "terminal": PALETTE["green"],
-        "missions": PALETTE["cyan"],
-        "files": PALETTE["amber"],
-        "editor": (86, 182, 255),
-        "browser": PALETTE["teal"],
-        "netmap": (140, 120, 255),
-        "vex": PALETTE["green"],
-        "shop": PALETTE["amber"],
-        "mail": PALETTE["cyan"],
+        "terminal": (80, 220, 140),
+        "missions": (76, 194, 232),
+        "files": (224, 178, 72),
+        "editor": (96, 165, 235),
+        "browser": (64, 196, 188),
+        "netmap": (148, 130, 228),
+        "vex": (80, 210, 165),
+        "shop": (232, 176, 78),
+        "mail": (92, 188, 228),
+        "arsenal": (92, 208, 152),
+        "blitz": (240, 194, 62),
+        "attack": (226, 72, 92),
+        "radio": (168, 128, 232),
+        "city": (86, 192, 218),
     }
     acc = accents.get(app_id, PALETTE["cyan"])
+    # Subtle soft drop shadow only (no glossy rounded browser box!)
+    sh = pygame.Surface((size, size), pygame.SRCALPHA)
+    pygame.draw.circle(sh, (0, 0, 0, 95), (size // 2, size // 2 + 2), size // 2 - 4)
+    surf.blit(sh, (cx - size // 2, cy - size // 2))
     box = pygame.Rect(cx - size // 2, cy - size // 2, size, size)
-
     if hovered:
-        draw_glow_rect(surf, box, acc, radius=9, layers=3, spread=3, max_alpha=48)
-
-    # Icon tile background with subtle top gloss
-    tile = pygame.Surface((size, size), pygame.SRCALPHA)
-    pygame.draw.rect(tile, (12, 18, 28, 235), (0, 0, size, size), border_radius=9)
-    pygame.draw.rect(tile, (*acc, 24 if not hovered else 48), (0, 0, size, size // 2), border_top_left_radius=9, border_top_right_radius=9)
-    pygame.draw.rect(tile, (*acc, 130 if not hovered else 245), (0, 0, size, size), 1, border_radius=9)
-    surf.blit(tile, box.topleft)
+        # Clean OS selection highlight ring
+        sel = pygame.Surface((size + 6, size + 6), pygame.SRCALPHA)
+        pygame.draw.rect(sel, (255, 255, 255, 20), sel.get_rect(), border_radius=5)
+        surf.blit(sel, (box.x - 3, box.y - 3))
 
     if app_id == "terminal":
         # Mini console prompt >_

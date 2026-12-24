@@ -37,7 +37,8 @@ class MusicEngine:
         try:
             pygame.mixer.music.load(str(p))
             pygame.mixer.music.set_volume(self.volume)
-            pygame.mixer.music.play(loops=-1, fade_ms=fade_ms)
+            # Alert track (idx 4) loops continuously; normal tracks play ~45-55s then auto-advance!
+            pygame.mixer.music.play(loops=-1 if idx == 4 else 3, fade_ms=fade_ms)
             self.current_idx = idx
             if idx != 4:
                 self.prev_chill_idx = idx
@@ -45,6 +46,15 @@ class MusicEngine:
         except Exception:
             pass
         return title
+
+    def tick(self) -> None:
+        """Auto-advance playlist when current track finishes (~45-55s per track)."""
+        if self.ready and self.playing and self.current_idx != 4:
+            try:
+                if not pygame.mixer.music.get_busy():
+                    self.next_track()
+            except Exception:
+                pass
 
     def next_track(self) -> str:
         nxt = (self.current_idx + 1) % len(TRACKS)
