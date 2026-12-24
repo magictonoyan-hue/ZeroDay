@@ -226,6 +226,35 @@ def draw_app_icon(
         pygame.draw.rect(surf, (14, 30, 44), (cx - 11, cy - 8, 22, 16), border_radius=3)
         pygame.draw.rect(surf, acc, (cx - 11, cy - 8, 22, 16), 2, border_radius=3)
         pygame.draw.lines(surf, acc, False, [(cx - 10, cy - 7), (cx, cy + 1), (cx + 10, cy - 7)], 2)
+    elif app_id == "arsenal":
+        # Security shield + sword tick
+        pts = [(cx, cy - 11), (cx + 10, cy - 6), (cx + 8, cy + 5), (cx, cy + 12), (cx - 8, cy + 5), (cx - 10, cy - 6)]
+        pygame.draw.polygon(surf, (14, 36, 34), pts)
+        pygame.draw.polygon(surf, PALETTE["green"], pts, 2)
+        pygame.draw.line(surf, PALETTE["cyan"], (cx - 4, cy + 4), (cx + 5, cy - 5), 2)
+    elif app_id == "blitz":
+        # Electric lightning bolt
+        pts = [(cx + 2, cy - 12), (cx - 6, cy + 1), (cx, cy + 1), (cx - 2, cy + 12), (cx + 6, cy - 1), (cx, cy - 1)]
+        pygame.draw.polygon(surf, PALETTE["amber"], pts)
+    elif app_id == "attack":
+        # Red alert warning triangle
+        pts = [(cx, cy - 11), (cx + 11, cy + 9), (cx - 11, cy + 9)]
+        pygame.draw.polygon(surf, (46, 12, 22), pts)
+        pygame.draw.polygon(surf, PALETTE["red"], pts, 2)
+        pygame.draw.line(surf, PALETTE["red"], (cx, cy - 4), (cx, cy + 3), 2)
+        pygame.draw.circle(surf, PALETTE["red"], (cx, cy + 6), 1)
+    elif app_id == "radio":
+        # Neon music note
+        pygame.draw.circle(surf, PALETTE["purple"], (cx - 5, cy + 6), 4)
+        pygame.draw.circle(surf, PALETTE["cyan"], (cx + 6, cy + 4), 4)
+        pygame.draw.line(surf, PALETTE["purple"], (cx - 1, cy + 6), (cx - 1, cy - 8), 2)
+        pygame.draw.line(surf, PALETTE["cyan"], (cx + 10, cy + 4), (cx + 10, cy - 10), 2)
+        pygame.draw.line(surf, PALETTE["text"], (cx - 1, cy - 8), (cx + 10, cy - 10), 2)
+    elif app_id == "city":
+        # Skyline silhouette
+        pygame.draw.rect(surf, PALETTE["cyan"], (cx - 10, cy - 4, 6, 15), 1)
+        pygame.draw.rect(surf, PALETTE["green"], (cx - 3, cy - 11, 7, 22), 1)
+        pygame.draw.rect(surf, PALETTE["amber"], (cx + 5, cy - 1, 6, 12), 1)
 
 
 def draw_glass_window_chrome(

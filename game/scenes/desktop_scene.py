@@ -156,12 +156,15 @@ class DesktopScene:
             GameWindow("vex", "VEX Notes · Local RAG", "VEX", pygame.Rect(270, 54, 620, 480)),
             GameWindow("shop", "ATX-Shop · Upgrades", "Shop", pygame.Rect(220, 46, 660, 510)),
             GameWindow("mail", "ATX-Mail · PROTOCOL: ZERO", "Mail", pygame.Rect(240, 62, 640, 430)),
+            GameWindow("arsenal", "Arsenal · 21 Security Tools", "Arsenal", pygame.Rect(164, 34, 820, 560)),
             GameWindow("guide", "Mission Guide", "Guide", pygame.Rect(838, 20, 424, 628)),
             GameWindow("terminal", ">_  Terminal", "Terminal", pygame.Rect(126, 20, 696, 628)),
         ]
         self._get_win("terminal").visible = True
+        self.arsenal_idx = 0
+        self.arsenal_scroll = 0
 
-        # Left desktop icon column
+        # 2 full desktop icon columns (real Kali/ATX-OS workstation feel!)
         self.icons = [
             ("terminal", ">_", "Terminal", pygame.Rect(14, 18, 92, 74)),
             ("missions", "◈", "Missions", pygame.Rect(14, 102, 92, 74)),
@@ -170,6 +173,13 @@ class DesktopScene:
             ("browser", "◎", "Browser", pygame.Rect(14, 354, 92, 74)),
             ("netmap", "⬡", "NetMap", pygame.Rect(14, 438, 92, 74)),
             ("vex", "✦", "VEX Notes", pygame.Rect(14, 522, 92, 74)),
+            ("arsenal", "⚔", "Arsenal", pygame.Rect(114, 18, 92, 74)),
+            ("shop", "◆", "ATX-Shop", pygame.Rect(114, 102, 92, 74)),
+            ("mail", "✉", "ATX-Mail", pygame.Rect(114, 186, 92, 74)),
+            ("blitz", "⚡", "Blitz", pygame.Rect(114, 270, 92, 74)),
+            ("attack", "!", "Attack", pygame.Rect(114, 354, 92, 74)),
+            ("radio", "♪", "Radio", pygame.Rect(114, 438, 92, 74)),
+            ("city", "▸", "Street", pygame.Rect(114, 522, 92, 74)),
         ]
 
         # Missions browser state (ALL 15 stages, scrollable!)
@@ -509,6 +519,41 @@ class DesktopScene:
         if low in ("basics", "abc", "шпаргалка"):
             from app.core.basics_ru import format_basics
             self.term_lines.extend(format_basics())
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("nmap"):
+            from app.core.virtual_net import find_host, format_netscan
+            toks = cmd.split()[1:]
+            target_ref = next((t for t in reversed(toks) if not t.startswith("-")), "")
+            if not target_ref or "/24" in target_ref:
+                self.term_lines.extend(format_netscan())
+            else:
+                h = find_host(target_ref)
+                if h:
+                    self.term_lines.extend([
+                        f"Starting Nmap (ATX sandbox) against {h.hostname} ({h.ip})",
+                        f"PORT/SERVICE : {h.ports}",
+                        f"BANNER       : {h.banner}",
+                        f"Connect: ssh {h.hostname}",
+                    ])
+                else:
+                    self.term_lines.append(f"nmap: host '{target_ref}' not found in 10.10.0.0/24")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith(("whois ", "dig ")):
+            from app.core.virtual_net import find_host
+            ref = cmd.split(None, 1)[1].strip()
+            h = find_host(ref)
+            if h:
+                self.term_lines.append(f"[{cmd.split()[0]}] {h.hostname} -> {h.ip} | {h.banner}")
+            else:
+                self.term_lines.append(f"[{cmd.split()[0]}] local sandbox record for '{ref}' (use netscan)")
+            self.term_lines = self.term_lines[-24:]
+            return
+        if low.startswith("iptables"):
+            self.firewall_blocking = True
+            self.netmap_note = "FIREWALL: RULE ADDED — Blocking BOT/SRC!"
+            self.term_lines.append("[iptables] DROP rule added for BOT/SRC -> FIREWALL ON!")
             self.term_lines = self.term_lines[-24:]
             return
         if low.startswith("explain "):
@@ -1201,7 +1246,20 @@ class DesktopScene:
             for app_id, _, _, r in self.icons:
                 if r.collidepoint(mpos):
                     if self._last_click_id == app_id and now_ms - self._last_click_ts < 450:
-                        self._focus_win(self._get_win(app_id))
+                        if app_id == "blitz":
+                            self._focus_win(self._get_win("terminal"))
+                            self._run_terminal_cmd("blitz")
+                        elif app_id == "attack":
+                            self._focus_win(self._get_win("netmap"))
+                            self._run_terminal_cmd("attack")
+                        elif app_id == "radio":
+                            tr = self.engine.music.next_track()
+                            self.toast_text = f"♫ {tr}"
+                            self.toast_timer = 2.6
+                        elif app_id == "city":
+                            self.engine.switch_scene("city")
+                        else:
+                            self._focus_win(self._get_win(app_id))
                         self.engine.sfx.play("click")
                     self._last_click_id = app_id
                     self._last_click_ts = now_ms
@@ -1294,6 +1352,41 @@ class DesktopScene:
                         self.toast_timer = 3.0
                         self.engine.sfx.play("level_up" if ok else "error")
                     return
+        elif w.app_id == "netmap":
+            if pygame.Rect(b.x + 177, b.y + 173, 116, 44).collidepoint(mpos):
+                self.firewall_blocking = not self.firewall_blocking
+                self.netmap_note = "FIREWALL: BLOCKING BOT/SRC traffic!" if self.firewall_blocking else "FIREWALL: ALLOWING all traffic (vulnerable!)"
+                self.engine.sfx.play("click")
+                return
+            for hx, hy, ip, hn in (
+                (b.x + 410, b.y + 82, "10.10.0.1", "gateway.lab"),
+                (b.x + 560, b.y + 82, "10.10.0.10", "web.lab"),
+                (b.x + 410, b.y + 165, "10.10.0.20", "api.lab"),
+                (b.x + 560, b.y + 165, "10.10.0.30", "db.lab"),
+                (b.x + 410, b.y + 248, "10.10.0.55", "rival.lab"),
+                (b.x + 560, b.y + 248, "10.10.0.99", "vault.lab"),
+            ):
+                if pygame.Rect(hx - 62, hy - 22, 124, 44).collidepoint(mpos):
+                    self._focus_win(self._get_win("terminal"))
+                    self._run_terminal_cmd(f"nmap {ip}")
+                    self.engine.sfx.play("click")
+                    return
+            return
+        elif w.app_id == "arsenal":
+            from app.core.arsenal_catalog import TOOLS
+            idx = (mpos[1] - (b.y + 44)) // 26 + self.arsenal_scroll
+            if b.x + 12 <= mpos[0] <= b.x + 228 and 0 <= idx < len(TOOLS):
+                self.arsenal_idx = idx
+                self.engine.sfx.play("click")
+                return
+            run_r = pygame.Rect(b.x + 250, b.bottom - 54, b.w - 270, 38)
+            if run_r.collidepoint(mpos):
+                t = TOOLS[self.arsenal_idx % len(TOOLS)]
+                self._focus_win(self._get_win("terminal"))
+                self.term_input = t.sample_cmd
+                self.active_input = "terminal"
+                self.engine.sfx.play("click")
+                return
         elif w.app_id == "mail":
             ch_idx, choices = get_story_state(self.engine.db)
             if len(choices) < len(STORY_CHAPTERS):
@@ -1540,6 +1633,8 @@ class DesktopScene:
             self._draw_netmap(surf, b)
         elif w.app_id == "vex":
             self._draw_vex(surf, b)
+        elif w.app_id == "arsenal":
+            self._draw_arsenal(surf, b, mpos)
         elif w.app_id == "shop":
             self._draw_shop(surf, b, mpos)
         elif w.app_id == "mail":
@@ -1595,38 +1690,77 @@ class DesktopScene:
 
     def _draw_netmap(self, surf: pygame.Surface, b: pygame.Rect) -> None:
         fw_col = PALETTE["green"] if self.firewall_blocking else PALETTE["amber"]
-        nodes = [
-            (b.x + 110, b.y + 180, "BOT / SRC", PALETTE["red"]),
-            (b.x + 280, b.y + 180, "FIREWALL", fw_col),
-            (b.x + 470, b.y + 110, "web.lab.local", PALETTE["cyan"]),
-            (b.x + 470, b.y + 250, "auth-db", PALETTE["green"]),
+        fw_pt = (b.x + 235, b.y + 195)
+        bot_pt = (b.x + 88, b.y + 195)
+        host_nodes = [
+            (b.x + 410, b.y + 82, "10.10.0.1", "gateway.lab", PALETTE["cyan"]),
+            (b.x + 560, b.y + 82, "10.10.0.10", "web.lab", PALETTE["cyan"]),
+            (b.x + 410, b.y + 165, "10.10.0.20", "api.lab", PALETTE["purple"]),
+            (b.x + 560, b.y + 165, "10.10.0.30", "db.lab", PALETTE["green"]),
+            (b.x + 410, b.y + 248, "10.10.0.55", "rival.lab", PALETTE["red"]),
+            (b.x + 560, b.y + 248, "10.10.0.99", "vault.lab", PALETTE["amber"]),
         ]
         line_col = PALETTE["red"] if (self.attack_active or not self.firewall_blocking) else PALETTE["dim"]
-        pygame.draw.line(surf, line_col, (nodes[0][0], nodes[0][1]), (nodes[1][0], nodes[1][1]), 2)
-        pygame.draw.line(surf, PALETTE["border_hi"], (nodes[1][0], nodes[1][1]), (nodes[2][0], nodes[2][1]), 2)
-        pygame.draw.line(surf, PALETTE["border_hi"], (nodes[1][0], nodes[1][1]), (nodes[3][0], nodes[3][1]), 2)
-        # Animated live red attack pulses!
+        pygame.draw.line(surf, line_col, bot_pt, fw_pt, 2)
+        for hx, hy, _ip, _hn, _col in host_nodes:
+            pygame.draw.line(surf, PALETTE["border_hi"], fw_pt, (hx, hy), 1)
         for p in self.pulses:
-            px = int(nodes[0][0] + (nodes[1][0] - nodes[0][0]) * p)
-            py = int(nodes[0][1] + (nodes[1][1] - nodes[0][1]) * p)
+            px = int(bot_pt[0] + (fw_pt[0] - bot_pt[0]) * p)
+            py = int(bot_pt[1] + (fw_pt[1] - bot_pt[1]) * p)
             pygame.draw.circle(surf, PALETTE["red"], (px, py), 6)
             pygame.draw.circle(surf, (255, 220, 220), (px, py), 2)
-        # UPTIME bar
-        if self.attack_active or self.uptime < 100.0:
-            ub = pygame.Rect(b.x + 20, b.y + 18, b.w - 40, 14)
-            pygame.draw.rect(surf, (24, 16, 22), ub, border_radius=5)
-            up_col = PALETTE["green"] if self.uptime > 60 else (PALETTE["amber"] if self.uptime > 30 else PALETTE["red"])
-            fw = int(ub.w * self.uptime / 100.0)
-            if fw > 0:
-                pygame.draw.rect(surf, up_col, (ub.x, ub.y, fw, ub.h), border_radius=5)
-            surf.blit(get_font(11, bold=True).render(f"UPTIME: {self.uptime:.0f}%", True, (8, 12, 18) if self.uptime > 20 else PALETTE["text"]), (ub.x + 10, ub.y + 1))
-        for nx, ny, lbl, col in nodes:
-            nr = pygame.Rect(nx - 66, ny - 24, 132, 48)
+        ub = pygame.Rect(b.x + 20, b.y + 14, b.w - 40, 16)
+        pygame.draw.rect(surf, (18, 24, 34), ub, border_radius=5)
+        up_col = PALETTE["green"] if self.uptime > 60 else (PALETTE["amber"] if self.uptime > 30 else PALETTE["red"])
+        fw = int(ub.w * self.uptime / 100.0)
+        if fw > 0:
+            pygame.draw.rect(surf, up_col, (ub.x, ub.y, fw, ub.h), border_radius=5)
+        surf.blit(get_font(11, bold=True).render(f"CORP LAB 10.10.0.0/24  ·  6 HOSTS  ·  UPTIME: {self.uptime:.0f}%", True, (8, 12, 18) if self.uptime > 35 else PALETTE["text"]), (ub.x + 10, ub.y + 1))
+        for nx, ny, lbl, col in ((bot_pt[0], bot_pt[1], "BOT / SRC", PALETTE["red"]), (fw_pt[0], fw_pt[1], "FIREWALL", fw_col)):
+            nr = pygame.Rect(nx - 58, ny - 22, 116, 44)
             pygame.draw.rect(surf, PALETTE["panel_alt"], nr, border_radius=8)
             pygame.draw.rect(surf, col, nr, 2, border_radius=8)
             t = get_font(12, bold=True).render(lbl, True, col)
             surf.blit(t, t.get_rect(center=nr.center))
-        surf.blit(get_font(13, bold=True).render(self.netmap_note, True, fw_col), (b.x + 20, b.bottom - 38))
+        for hx, hy, ip, hn, col in host_nodes:
+            nr = pygame.Rect(hx - 62, hy - 22, 124, 44)
+            pygame.draw.rect(surf, (14, 21, 32), nr, border_radius=7)
+            pygame.draw.rect(surf, col, nr, 2, border_radius=7)
+            t1 = get_font(11, bold=True).render(hn, True, col)
+            t2 = get_font(10).render(ip, True, PALETTE["muted"])
+            surf.blit(t1, t1.get_rect(center=(nr.centerx, nr.y + 14)))
+            surf.blit(t2, t2.get_rect(center=(nr.centerx, nr.y + 30)))
+        surf.blit(get_font(12, bold=True).render(self.netmap_note, True, fw_col), (b.x + 20, b.bottom - 34))
+
+    def _draw_arsenal(self, surf: pygame.Surface, b: pygame.Rect, mpos: tuple[int, int] = (0, 0)) -> None:
+        from app.core.arsenal_catalog import TOOLS
+        surf.blit(get_font(12, bold=True).render(f"SECURITY ARSENAL ({len(TOOLS)} инструментов)", True, PALETTE["cyan"]), (b.x + 16, b.y + 12))
+        pygame.draw.line(surf, PALETTE["border"], (b.x + 236, b.y), (b.x + 236, b.bottom))
+        f12 = get_font(12, bold=True)
+        for i, t in enumerate(TOOLS[self.arsenal_scroll:self.arsenal_scroll + 18]):
+            real_i = self.arsenal_scroll + i
+            ry = b.y + 44 + i * 26
+            rr = pygame.Rect(b.x + 12, ry, 214, 24)
+            sel = real_i == self.arsenal_idx
+            if sel or rr.collidepoint(mpos):
+                pygame.draw.rect(surf, (22, 36, 52) if sel else (16, 26, 38), rr, border_radius=5)
+            surf.blit(f12.render(f"▸ {t.name}" if sel else f"  {t.name}", True, PALETTE["green"] if sel else PALETTE["text"]), (rr.x + 8, rr.y + 4))
+        cur = TOOLS[self.arsenal_idx % len(TOOLS)]
+        surf.blit(get_font(18, bold=True).render(f"{cur.name}  ·  {cur.level}", True, PALETTE["green"]), (b.x + 254, b.y + 40))
+        surf.blit(get_font(12, bold=True).render(cur.stage_ref, True, PALETTE["amber"]), (b.x + 254, b.y + 68))
+        y = b.y + 98
+        for ln in wrap_text(cur.summary + " " + cur.deep_dive, get_font(13), b.w - 280)[:5]:
+            surf.blit(get_font(13).render(ln, True, PALETTE["text"]), (b.x + 254, y))
+            y += 22
+        y += 12
+        surf.blit(get_font(12, bold=True).render("ГЛАВНЫЕ ФЛАГИ:", True, PALETTE["cyan"]), (b.x + 254, y))
+        y += 24
+        for fl, desc in cur.flags[:6]:
+            surf.blit(get_font(12, bold=True).render(fl, True, PALETTE["amber"]), (b.x + 254, y))
+            surf.blit(get_font(12).render(f"— {desc[:48]}", True, PALETTE["muted"]), (b.x + 340, y))
+            y += 22
+        run_r = pygame.Rect(b.x + 250, b.bottom - 54, b.w - 270, 38)
+        draw_game_button(surf, run_r, f"▸ Вставить в Terminal: {cur.sample_cmd}", PALETTE["green"], hovered=run_r.collidepoint(mpos), primary=True, font_size=12)
 
     def _draw_vex(self, surf: pygame.Surface, b: pygame.Rect) -> None:
         ib = pygame.Rect(b.x + 14, b.y + 12, b.w - 28, 32)
