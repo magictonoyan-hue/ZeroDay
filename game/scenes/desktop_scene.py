@@ -522,7 +522,6 @@ class DesktopScene:
             self.term_lines = self.term_lines[-24:]
             return
         if low.startswith("nmap"):
-            from app.core.virtual_net import find_host, format_netscan
             toks = cmd.split()[1:]
             target_ref = next((t for t in reversed(toks) if not t.startswith("-")), "")
             if not target_ref or "/24" in target_ref:
@@ -541,7 +540,6 @@ class DesktopScene:
             self.term_lines = self.term_lines[-24:]
             return
         if low.startswith(("whois ", "dig ")):
-            from app.core.virtual_net import find_host
             ref = cmd.split(None, 1)[1].strip()
             h = find_host(ref)
             if h:

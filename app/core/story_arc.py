@@ -166,7 +166,8 @@ def get_story_state(db) -> tuple[int, list[str]]:
 
 def get_completed_count(db) -> int:
     try:
-        return len(db.get_completed_modules())
+        prog = db.get_all_progress()
+        return sum(1 for v in prog.values() if isinstance(v, dict) and v.get("status") == "completed")
     except Exception:
         return 0
 
